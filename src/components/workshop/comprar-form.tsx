@@ -1,12 +1,15 @@
 "use client";
 
 import { useActionState, useState } from "react";
-import { comprarWorkshop } from "./actions";
 import { CamposRastreo } from "@/components/rastreo";
 
 // El país decide el precio: Colombia paga en COP (PSE, Nequi o tarjeta, IVA incluido); los demás en USD con tarjeta, sin IVA.
-export function ComprarForm({ cop, usd, paises, inicial, notaCop }: { cop: string | null; usd: string | null; paises: string[]; inicial: string; notaCop: string }) {
-  const [error, action, pending] = useActionState(comprarWorkshop, null);
+// Formulario de compra de cualquier curso: cada landing le pasa su server action (que llama a procesarCompra con su slug).
+export function ComprarForm({ accion, cop, usd, paises, inicial, notaCop }: {
+  accion: (prev: string | null, f: FormData) => Promise<string | null>;
+  cop: string | null; usd: string | null; paises: string[]; inicial: string; notaCop: string;
+}) {
+  const [error, action, pending] = useActionState(accion, null);
   const [pais, setPais] = useState(inicial);
   const enCop = pais === "Colombia" && Boolean(cop);
   const precio = enCop ? cop : usd;

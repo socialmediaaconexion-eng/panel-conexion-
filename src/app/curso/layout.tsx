@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { playfair } from "@/lib/fuentes-alma";
+import { fuentesHoySi } from "@/lib/fuentes-hoysi";
 
 // Área del alumno: manifiesto propio para que "Instalar en mi celular" abra el curso (y no el panel del equipo).
 export const metadata: Metadata = {
@@ -10,5 +11,6 @@ export const metadata: Metadata = {
 };
 
 export default function CursoLayout({ children }: { children: React.ReactNode }) {
-  return <div className={`alu alma ${playfair.variable}`}>{children}</div>;
+  // Las fuentes de HOY SÍ se cargan aquí para que sus cursos (clase .hoysi dentro del área) usen su propia marca.
+  return <div className={`alu alma ${playfair.variable} ${fuentesHoySi}`}>{children}</div>;
 }

@@ -3,6 +3,12 @@ import { requireAlumno } from "@/lib/alumno";
 import { cursoDelAlumno } from "@/lib/curso-alumno";
 import { Comunidad } from "@/components/workshop/comunidad";
 import { fecha } from "@/lib/format";
+import { WORKSHOP } from "@/lib/workshop";
+import { configCurso, esCursoConocido } from "@/lib/cursos-embudo";
+import { MarcaCurso } from "@/components/workshop/marca";
+
+// Cursos con marca propia (HOY SÍ) se ven con su tema dentro de la lista.
+const hoySi = (slug: string) => esCursoConocido(slug) && configCurso(slug).tema === "hoysi";
 
 type Insc = { id: string; estado: string; cursos: { slug: string; titulo: string; descripcion: string | null } | { slug: string; titulo: string; descripcion: string | null }[] | null };
 
@@ -31,7 +37,8 @@ export default async function MisCursos() {
           if (!c) return null;
           const pct = c.total ? Math.round((c.hechas / c.total) * 100) : 0;
           return (
-            <article key={i.id} className="alu-card alu-curso">
+            <article key={i.id} className={`alu-card alu-curso${hoySi(c.curso.slug) ? " hoysi" : ""}`}>
+              {hoySi(c.curso.slug) && <MarcaCurso cfg={configCurso(c.curso.slug)} className="hs-curso-logo" decorativa />}
               <span className="alu-tag">{c.hechas === c.total && c.total ? "Completado" : pct ? "En curso" : "Nuevo"}</span>
               <h2>{c.curso.titulo}</h2>
               {c.curso.descripcion && <p className="muted">{c.curso.descripcion}</p>}
@@ -49,7 +56,7 @@ export default async function MisCursos() {
         })}
       </div>
 
-      {activas.some(({ c }) => c?.activa) && <Comunidad />}
+      {activas.some(({ i, c }) => c?.activa && i.curso!.slug === WORKSHOP.slug) && <Comunidad />}
     </>
   );
 }

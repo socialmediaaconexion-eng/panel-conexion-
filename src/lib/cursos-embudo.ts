@@ -1,0 +1,63 @@
+// Registro de embudos de cursos: lo que cambia entre ALMA y HOY SÍ (marca, ruta, eventos, tema, bandera de venta).
+// El flujo es el mismo para todos: landing → /comprar (país → moneda) → link de Bold → /gracias → activación
+// automática (cron o gracias) o manual (panel) → área del alumno /curso. Agregar un curso = agregar una entrada aquí.
+import { WORKSHOP } from "@/lib/workshop";
+import { HOYSI } from "@/lib/hoysi";
+
+export type TemaCurso = "alma" | "hoysi";
+
+export type ConfigCurso = {
+  slug: string;            // fila de `cursos`
+  nombre: string;
+  marca: string;
+  ruta: string;            // landing (comprar y gracias cuelgan de aquí)
+  embudo: string;          // embudo_eventos.embudo
+  prefijo: string;         // prefijo de los eventos: `${prefijo}_vista`, `${prefijo}_pago`, …
+  tema: TemaCurso;
+  logo: string | null;     // null = la marca se dibuja con texto (HOY SÍ)
+  refBold: string;         // prefijo de la referencia del link de Bold
+  paises: string[];
+  notaCop: string;
+  garantia: string;
+  soporteWhatsapp: string;
+  ventaAbierta: boolean;   // false = checkout cerrado (lista de espera)
+};
+
+export const CURSOS_EMBUDO: Record<string, ConfigCurso> = {
+  [WORKSHOP.slug]: {
+    slug: WORKSHOP.slug, nombre: WORKSHOP.nombre, marca: WORKSHOP.marca, ruta: "/workshop", embudo: WORKSHOP.embudo, prefijo: "workshop",
+    tema: "alma", logo: "/logo-alma.png", refBold: "CXWS", paises: WORKSHOP.paises, notaCop: WORKSHOP.notaCop,
+    garantia: WORKSHOP.garantia, soporteWhatsapp: WORKSHOP.soporteWhatsapp, ventaAbierta: true,
+  },
+  [HOYSI.slug]: {
+    slug: HOYSI.slug, nombre: HOYSI.nombre, marca: HOYSI.marca, ruta: HOYSI.ruta, embudo: HOYSI.embudo, prefijo: "hoysi",
+    tema: "hoysi", logo: null, refBold: "CXHS", paises: HOYSI.paises, notaCop: HOYSI.notaCop,
+    garantia: HOYSI.garantia, soporteWhatsapp: HOYSI.soporteWhatsapp, ventaAbierta: HOYSI.ventaAbierta,
+  },
+};
+
+// Curso por defecto (ALMA) para lo que no trae curso: compras viejas, enlaces sin ?curso.
+export const configCurso = (slug?: string | null): ConfigCurso => (slug && CURSOS_EMBUDO[slug]) || CURSOS_EMBUDO[WORKSHOP.slug];
+export const configPorEmbudo = (embudo?: string | null) => Object.values(CURSOS_EMBUDO).find((c) => c.embudo === embudo) ?? null;
+export const esCursoConocido = (slug?: string | null) => Boolean(slug && CURSOS_EMBUDO[slug]);
+
+// Pasos del embudo, en orden. Los del navegador los manda rastrear(); los del servidor, registrarEventoCurso().
+export const PASOS_EMBUDO = [
+  ["vista", "Visitaron la landing"],
+  ["video_play", "Le dieron play al video"],
+  ["cta", "Clic en el botón de compra"],
+  ["comprar", "Abrieron el formulario de compra"],
+  ["checkout", "Se creó su link de Bold"],
+  ["pago", "Pagaron"],
+  ["gracias", "Vieron la página de gracias"],
+  ["acceso", "Entraron al curso"],
+] as const;
+export type PasoEmbudo = (typeof PASOS_EMBUDO)[number][0];
+export const PASOS_NAVEGADOR: PasoEmbudo[] = ["vista", "video_play", "cta", "comprar", "gracias"];
+export const evento = (c: ConfigCurso, paso: PasoEmbudo | "espera") => `${c.prefijo}_${paso}`;
+
+// Eventos que acepta /api/eventos desde el navegador, con el embudo al que pertenecen.
+export const EVENTOS_NAVEGADOR_CURSOS = new Map<string, string>(
+  Object.values(CURSOS_EMBUDO).flatMap((c) => PASOS_NAVEGADOR.map((p) => [evento(c, p), c.embudo] as [string, string])),
+);
+

@@ -4,10 +4,12 @@ import { createClient } from "@/lib/supabase/server";
 import { LoginCursoForm } from "./form";
 import { salirCurso } from "./actions";
 import { Instalar } from "@/components/workshop/instalar";
+import { MarcaCurso } from "@/components/workshop/marca";
+import { configCurso, esCursoConocido } from "@/lib/cursos-embudo";
 
 export const dynamic = "force-dynamic";
 
-type Props = { searchParams: Promise<{ e?: string }> };
+type Props = { searchParams: Promise<{ e?: string; curso?: string }> };
 
 const AVISOS: Record<string, string> = {
   "ya-activo": "Ya tienes acceso a este curso. Entra con tu correo y tu contraseña.",
@@ -15,7 +17,9 @@ const AVISOS: Record<string, string> = {
 };
 
 export default async function LoginCurso({ searchParams }: Props) {
-  const { e } = await searchParams;
+  const { e, curso } = await searchParams;
+  // ?curso=hoy-si: mismo login (una sola cuenta de alumno), con la marca del curso que compró.
+  const cfg = configCurso(esCursoConocido(curso) ? curso : null);
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (user) {
@@ -24,10 +28,9 @@ export default async function LoginCurso({ searchParams }: Props) {
   }
 
   return (
-    <main className="public alu-login">
+    <main className={`public alu-login${cfg.tema === "alma" ? "" : ` ${cfg.tema}`}`}>
       <div className="public-card">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/logo-alma.png" alt="ALMA by Conexión" />
+        <MarcaCurso cfg={cfg} className={cfg.logo ? "" : "embudo-logo"} />
         <h1>Entra a tu curso</h1>
         <p className="muted">Usa el correo y la contraseña que te llegaron después de la compra.</p>
         {user && (
@@ -41,7 +44,7 @@ export default async function LoginCurso({ searchParams }: Props) {
         <LoginCursoForm />
         <Instalar />
       </div>
-      <p className="muted small" style={{ textAlign: "center", marginTop: 16 }}>¿Aún no tienes el curso? <Link href="/workshop">Conócelo aquí</Link></p>
+      <p className="muted small" style={{ textAlign: "center", marginTop: 16 }}>¿Aún no tienes el curso? <Link href={cfg.ruta}>Conócelo aquí</Link></p>
     </main>
   );
 }

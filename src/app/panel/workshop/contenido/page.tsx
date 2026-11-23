@@ -2,6 +2,7 @@ import Link from "next/link";
 import { requireGestor } from "@/lib/auth";
 import { ActionForm } from "@/components/action-form";
 import { WORKSHOP } from "@/lib/workshop";
+import { configCurso, esCursoConocido } from "@/lib/cursos-embudo";
 import { fuenteVideo, recursosATexto, recursosDe } from "@/lib/video";
 import { Confirmar } from "../ui";
 import { borrarLeccion, borrarModulo, crearCurso, crearLeccion, crearModulo, guardarCurso, guardarLeccion, guardarModulo } from "../actions";
@@ -69,7 +70,7 @@ export default async function ContenidoWorkshop({ searchParams }: Props) {
       {curso && (
         <>
           <h2>Curso</h2>
-          <p className="muted small" style={{ marginTop: -4 }}>{total} lecciones · {minutos} min · {sinVideo} sin video · se ve en <Link href={`/curso/${curso.slug}`}>/curso/{curso.slug}</Link>{curso.slug === WORKSHOP.slug && <> y se vende en <Link href="/workshop">/workshop</Link></>}</p>
+          <p className="muted small" style={{ marginTop: -4 }}>{total} lecciones · {minutos} min · {sinVideo} sin video · se ve en <Link href={`/curso/${curso.slug}`}>/curso/{curso.slug}</Link>{esCursoConocido(curso.slug) && <> y se vende en <Link href={configCurso(curso.slug).ruta}>{configCurso(curso.slug).ruta}</Link>{!configCurso(curso.slug).ventaAbierta && " (venta cerrada: lista de espera)"}</>}</p>
           <div className="card">
             <ActionForm action={guardarCurso.bind(null, curso.id)} submit="Guardar curso" className="cobro-form">
               <div className="grid">

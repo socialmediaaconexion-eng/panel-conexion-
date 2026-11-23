@@ -4,6 +4,7 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { estadoLinkBold } from "@/lib/bold";
 import { enviarEmail } from "@/lib/notificaciones";
 import { WORKSHOP, siteUrl } from "@/lib/workshop";
+import { configCurso, evento as eventoDe, type PasoEmbudo } from "@/lib/cursos-embudo";
 
 // Accesos del workshop: activar inscripciones pagadas, crear el usuario del alumno en Supabase Auth
 // (separado del equipo) y enviar el correo de acceso. Todo con la clave de servicio: solo se llama desde
@@ -15,7 +16,7 @@ type Inscripcion = {
   id: string; alumno_id: string; curso_id: string; estado: string; origen: string; cobro_id: string | null;
   sesion: string | null; utm_source: string | null; utm_medium: string | null; utm_campaign: string | null; utm_content: string | null;
 };
-export type Credenciales = { correo: string; clave: string | null; url: string; envio: string };
+export type Credenciales = { correo: string; clave: string | null; url: string; envio: string; curso?: string };
 export type ResultadoAcceso = { ok: true; credenciales: Credenciales } | { ok: false; error: string };
 
 const ALFABETO = "abcdefghjkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789";
@@ -66,14 +67,14 @@ async function asegurarUsuario(admin: Admin, alumno: AlumnoFila, clave?: string)
 }
 
 // Correo de acceso. Usa Resend (RESEND_API_KEY + EMAIL_REMITENTE); si falta, devuelve el motivo para dejarlo registrado.
-export async function enviarCorreoAcceso(p: { email: string; nombre: string; curso: string; clave: string | null }) {
-  const url = `${siteUrl()}/curso/login`;
+export async function enviarCorreoAcceso(p: { email: string; nombre: string; curso: string; clave: string | null; slug?: string | null }) {
+  const url = urlLogin(p.slug);
   const primer = esc(p.nombre.split(" ")[0] || p.nombre);
   // COPY PROVISIONAL
   const html = `<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.6;color:#0d0d0f">
 <p>Hola ${primer},</p>
 <p>Ya tienes acceso a <strong>${esc(p.curso)}</strong>.</p>
-<p>Entra aquí: <a href="${url}" style="color:#b8924a">${url}</a></p>
+<p>Entra aquí: <a href="${url}" style="color:${configCurso(p.slug).tema === "hoysi" ? "#c2410c" : "#b8924a"}">${url}</a></p>
 <p>Usuario: <strong>${esc(p.email)}</strong><br>${p.clave ? `Contraseña temporal: <strong>${esc(p.clave)}</strong>` : "Contraseña: la que ya usas en Conexión (si no la recuerdas, toca «Olvidé mi contraseña»)."}</p>
 ${p.clave ? "<p>Te recomendamos cambiarla la primera vez que entres (menú → Cambiar contraseña).</p>" : ""}
 <p>Desde el celular puedes instalar el curso como una app con el botón «Instalar en mi celular».</p>
@@ -85,20 +86,39 @@ ${p.clave ? "<p>Te recomendamos cambiarla la primera vez que entres (menú → C
   return { enviado: r.estado === "enviado", detalle };
 }
 
-// Evento del embudo desde el servidor, con la sesión y los UTMs que trajo la compra.
-export async function registrarEventoWorkshop(evento: "workshop_checkout" | "workshop_pago" | "workshop_acceso", insc: Pick<Inscripcion, "sesion" | "utm_source" | "utm_medium" | "utm_campaign" | "utm_content">, admin: Admin = createAdminClient()) {
+// Login del área del alumno con el tema del curso (?curso=hoy-si); ALMA conserva la URL de siempre.
+export function urlLogin(slug?: string | null) {
+  const c = configCurso(slug);
+  return `${siteUrl()}/curso/login${c.slug === WORKSHOP.slug ? "" : `?curso=${c.slug}`}`;
+}
+
+const slugCache = new Map<string, string>();
+async function slugDeCurso(admin: Admin, cursoId: string) {
+  if (!slugCache.has(cursoId)) {
+    const { data } = await admin.from("cursos").select("slug").eq("id", cursoId).maybeSingle();
+    if (data?.slug) slugCache.set(cursoId, data.slug);
+  }
+  return slugCache.get(cursoId) ?? null;
+}
+
+// Evento del embudo desde el servidor, con la sesión y los UTMs que trajo la compra. El curso decide el embudo
+// y el prefijo (ALMA: workshop_pago en "workshop"; HOY SÍ: hoysi_pago en "hoy-si").
+type InscRastreo = Pick<Inscripcion, "sesion" | "utm_source" | "utm_medium" | "utm_campaign" | "utm_content"> & { curso_id?: string | null };
+export async function registrarEventoCurso(paso: Extract<PasoEmbudo, "checkout" | "pago" | "acceso"> | "espera", insc: InscRastreo, admin: Admin = createAdminClient(), slug?: string | null) {
   if (!insc.sesion) return; // accesos manuales: no son parte del embudo
+  const c = configCurso(slug ?? (insc.curso_id ? await slugDeCurso(admin, insc.curso_id) : null));
   await admin.from("embudo_eventos").insert({
-    evento, sesion: insc.sesion, embudo: WORKSHOP.embudo,
+    evento: eventoDe(c, paso), sesion: insc.sesion, embudo: c.embudo,
     utm_source: insc.utm_source, utm_medium: insc.utm_medium, utm_campaign: insc.utm_campaign, utm_content: insc.utm_content,
   });
 }
 
 async function cargar(admin: Admin, id: string) {
-  const { data } = await admin.from("inscripciones").select("*, alumnos(*), cursos(titulo)").eq("id", id).maybeSingle();
+  const { data } = await admin.from("inscripciones").select("*, alumnos(*), cursos(titulo, slug)").eq("id", id).maybeSingle();
   if (!data) return null;
   const uno = <T,>(r: T | T[] | null): T | null => (Array.isArray(r) ? r[0] ?? null : r);
-  return { insc: data as Inscripcion, alumno: uno(data.alumnos) as AlumnoFila | null, curso: (uno(data.cursos) as { titulo: string } | null)?.titulo ?? WORKSHOP.nombre };
+  const curso = uno(data.cursos) as { titulo: string; slug: string } | null;
+  return { insc: data as Inscripcion, alumno: uno(data.alumnos) as AlumnoFila | null, curso: curso?.titulo ?? WORKSHOP.nombre, slug: curso?.slug ?? null };
 }
 
 // Da (o vuelve a dar) las credenciales de una inscripción activa y envía el correo.
@@ -110,9 +130,9 @@ async function entregarAcceso(admin: Admin, id: string, clave?: string): Promise
     await admin.from("inscripciones").update({ acceso_detalle: u.error }).eq("id", id);
     return u;
   }
-  const envio = await enviarCorreoAcceso({ email: c.alumno.email, nombre: c.alumno.nombre, curso: c.curso, clave: u.clave });
+  const envio = await enviarCorreoAcceso({ email: c.alumno.email, nombre: c.alumno.nombre, curso: c.curso, clave: u.clave, slug: c.slug });
   await admin.from("inscripciones").update({ acceso_detalle: envio.detalle, ...(envio.enviado ? { acceso_enviado_at: ahora() } : {}) }).eq("id", id);
-  return { ok: true, credenciales: { correo: c.alumno.email, clave: u.clave, url: `${siteUrl()}/curso/login`, envio: envio.detalle } };
+  return { ok: true, credenciales: { correo: c.alumno.email, clave: u.clave, url: urlLogin(c.slug), envio: envio.detalle, curso: c.curso } };
 }
 
 // Fin del acceso: hoy + cursos.meses_acceso (ALMA: 12 meses). null = sin vencimiento.
@@ -133,7 +153,7 @@ export async function activarInscripcion(id: string, admin: Admin = createAdminC
     .select("*").maybeSingle();
   if (!tomada) return { ok: true, yaActiva: true };
   await admin.from("inscripciones").update({ vence_at: await venceAt(admin, tomada.curso_id) }).eq("id", id);
-  if (tomada.origen === "pago_bold") await registrarEventoWorkshop("workshop_pago", tomada as Inscripcion, admin);
+  if (tomada.origen === "pago_bold") await registrarEventoCurso("pago", tomada as Inscripcion, admin);
   return entregarAcceso(admin, id);
 }
 
@@ -211,8 +231,8 @@ export async function marcarPrimerAcceso(alumnoId: string) {
   const { data } = await admin.from("inscripciones")
     .update({ primer_acceso_at: ahora() })
     .eq("alumno_id", alumnoId).eq("estado", "activa").is("primer_acceso_at", null)
-    .select("sesion, utm_source, utm_medium, utm_campaign, utm_content");
-  for (const i of data ?? []) await registrarEventoWorkshop("workshop_acceso", i as Inscripcion, admin);
+    .select("sesion, utm_source, utm_medium, utm_campaign, utm_content, curso_id");
+  for (const i of data ?? []) await registrarEventoCurso("acceso", i as Inscripcion, admin);
 }
 
 // Panel: genera una contraseña temporal nueva y reenvía el correo (reemplaza la contraseña actual del alumno).

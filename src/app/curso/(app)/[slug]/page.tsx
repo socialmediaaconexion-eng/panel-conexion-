@@ -5,6 +5,8 @@ import { cursoDelAlumno } from "@/lib/curso-alumno";
 import { fecha } from "@/lib/format";
 import { SiguientePaso } from "@/components/workshop/siguiente-paso";
 import { Comunidad } from "@/components/workshop/comunidad";
+import { WORKSHOP } from "@/lib/workshop";
+import { configCurso } from "@/lib/cursos-embudo";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -14,6 +16,8 @@ export default async function CursoPage({ params }: Props) {
   const c = await cursoDelAlumno(supabase, alumno.id, slug);
   if (!c) notFound();
   const pct = c.total ? Math.round((c.hechas / c.total) * 100) : 0;
+  const esAlma = slug === WORKSHOP.slug; // comunidad y siguiente paso son bonos de ALMA
+  const ruta = configCurso(slug).ruta;
   let n = 0;
 
   return (
@@ -30,7 +34,7 @@ export default async function CursoPage({ params }: Props) {
         <div className="alu-card alu-vacio">
           <strong>{c.vencida ? "Tu acceso a este curso venció" : "Este curso no está activo en tu cuenta"}</strong>
           <p className="muted">{c.vencida ? "Escríbenos si quieres renovarlo. Mientras tanto puedes ver las lecciones de vista previa." : "Puedes ver las lecciones de vista previa. Para ver todo, compra el curso."}</p>
-          {!c.vencida && <Link href="/workshop" className="btn">Ver el taller</Link>}
+          {!c.vencida && <Link href={ruta} className="btn">Ver el taller</Link>}
         </div>
       )}
 
@@ -65,8 +69,8 @@ export default async function CursoPage({ params }: Props) {
         ))}
       </ol>
 
-      {c.activa && <Comunidad />}
-      {c.activa && <SiguientePaso />}
+      {c.activa && esAlma && <Comunidad />}
+      {c.activa && esAlma && <SiguientePaso />}
     </>
   );
 }

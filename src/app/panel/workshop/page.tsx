@@ -3,10 +3,11 @@ import { boldConfigurado } from "@/lib/bold";
 import { activarPendientes } from "@/lib/workshop-acceso";
 import { fecha, fechaHora } from "@/lib/format";
 import { AccionesInscripcion, ESTADO_INSC } from "./acciones";
+import { CURSOS_EMBUDO } from "@/lib/cursos-embudo";
 
 export const dynamic = "force-dynamic";
 
-type Props = { searchParams: Promise<{ dias?: string }> };
+type Props = { searchParams: Promise<{ dias?: string; curso?: string }> };
 type Rel<T> = T | T[] | null;
 const uno = <T,>(r: Rel<T>): T | null => (Array.isArray(r) ? r[0] ?? null : r);
 const dinero = (n: number, m: string) => new Intl.NumberFormat("es-CO", { style: "currency", currency: m, maximumFractionDigits: m === "COP" ? 0 : 2 }).format(n);
@@ -14,23 +15,30 @@ const diaBog = (d: string | number) => new Date(new Date(d).getTime() - 5 * 3600
 
 type Fila = {
   id: string; estado: string; origen: string; moneda: string | null; monto: number | null; pais: string | null;
-  utm_source: string | null; utm_campaign: string | null; created_at: string; activada_at: string | null; vence_at: string | null;
+  curso_id: string; utm_source: string | null; utm_campaign: string | null; created_at: string; activada_at: string | null; vence_at: string | null;
   reembolsada_at: string | null; acceso_detalle: string | null;
   alumnos: Rel<{ nombre: string; email: string; whatsapp: string | null }>;
   cobros: Rel<{ estado: string; monto: number; moneda: string; pagado_at: string | null }>;
 };
 
-// Ventas de ALMA: cobros de Bold e inscripciones, ingresos por moneda, por día y devoluciones.
+// Ventas de los workshops (ALMA, HOY SÍ): cobros de Bold e inscripciones, ingresos por moneda, por día y devoluciones.
+// ?curso=<slug> filtra un curso; sin filtro suma todos.
 export default async function VentasWorkshop({ searchParams }: Props) {
   const { supabase } = await requireGestor();
   if (boldConfigurado()) await activarPendientes(); // al abrir, revisa en Bold los pagos pendientes (como Cobros)
-  const { dias = "30" } = await searchParams;
+  const { dias = "30", curso = "" } = await searchParams;
   const n = [7, 30, 90].includes(Number(dias)) ? Number(dias) : 30;
   const desde = Date.now() - n * 86400_000;
 
-  const { data } = await supabase.from("inscripciones")
-    .select("id, estado, origen, moneda, monto, pais, utm_source, utm_campaign, created_at, activada_at, vence_at, reembolsada_at, acceso_detalle, alumnos(nombre, email, whatsapp), cobros(estado, monto, moneda, pagado_at)")
+  const { data: cursos } = await supabase.from("cursos").select("id, slug, titulo").order("created_at");
+  const cursoSel = (cursos ?? []).find((c) => c.slug === curso);
+  const tituloCurso = new Map((cursos ?? []).map((c) => [c.id, c.titulo]));
+  const qs = (d: number, c: string) => `/panel/workshop?dias=${d}${c ? `&curso=${c}` : ""}`;
+  let consulta = supabase.from("inscripciones")
+    .select("id, estado, origen, moneda, monto, pais, curso_id, utm_source, utm_campaign, created_at, activada_at, vence_at, reembolsada_at, acceso_detalle, alumnos(nombre, email, whatsapp), cobros(estado, monto, moneda, pagado_at)")
     .order("created_at", { ascending: false }).limit(1000);
+  if (cursoSel) consulta = consulta.eq("curso_id", cursoSel.id);
+  const { data } = await consulta;
   const filas = (data ?? []) as Fila[];
 
   // Venta = inscripción pagada por Bold (cobro pagado). Las manuales no suman ingresos.
@@ -56,7 +64,11 @@ export default async function VentasWorkshop({ searchParams }: Props) {
     <>
       {!boldConfigurado() && <div className="alert error">Bold no está conectado (falta BOLD_API_KEY): no se pueden crear links ni confirmar pagos automáticamente. Usa «Dar acceso manual» en Alumnos.</div>}
       <div className="row" style={{ margin: "10px 0 14px" }}>
-        {[7, 30, 90].map((d) => <a key={d} href={`/panel/workshop?dias=${d}`} className={`pill ${n === d ? "red" : ""}`}>Últimos {d} días</a>)}
+        {[7, 30, 90].map((d) => <a key={d} href={qs(d, cursoSel?.slug ?? "")} className={`pill ${n === d ? "red" : ""}`}>Últimos {d} días</a>)}
+      </div>
+      <div className="row" style={{ margin: "0 0 14px" }}>
+        <a href={qs(n, "")} className={`pill ${!cursoSel ? "red" : ""}`}>Todos los cursos</a>
+        {(cursos ?? []).filter((c) => CURSOS_EMBUDO[c.slug]).map((c) => <a key={c.id} href={qs(n, c.slug)} className={`pill ${cursoSel?.id === c.id ? "red" : ""}`}>{c.titulo}</a>)}
       </div>
 
       <div className="grid">
@@ -69,7 +81,7 @@ export default async function VentasWorkshop({ searchParams }: Props) {
 
       <h2>Ventas por día</h2>
       <div className="card">
-        <div className="dias" role="img" aria-label="Ventas de ALMA por día">
+        <div className="dias" role="img" aria-label="Ventas por día">
           {serie.map((d) => {
             const x = porDia.get(d);
             const v = (x?.nCop ?? 0) + (x?.nUsd ?? 0);
@@ -98,7 +110,7 @@ export default async function VentasWorkshop({ searchParams }: Props) {
             const vencida = Boolean(f.vence_at && new Date(f.vence_at).getTime() <= Date.now());
             return (
               <tr key={f.id}>
-                <td><strong>{a?.nombre}</strong><div className="muted small">{a?.email}</div><div className="muted small">{fechaHora(f.created_at)}{f.pais ? ` · ${f.pais}` : ""}</div></td>
+                <td><strong>{a?.nombre}</strong>{!cursoSel && <div className="small">{tituloCurso.get(f.curso_id)}</div>}<div className="muted small">{a?.email}</div><div className="muted small">{fechaHora(f.created_at)}{f.pais ? ` · ${f.pais}` : ""}</div></td>
                 <td><span className={`pill ${pill}`}>{vencida && f.estado === "activa" ? "Vencida" : label}</span></td>
                 <td>{c ? <>{dinero(Number(c.monto), c.moneda)}<div className="muted small">Bold: {c.estado}</div></> : <span className="muted small">—</span>}</td>
                 <td>{f.origen === "manual" ? "Manual" : "Bold"}{f.utm_source && <div className="muted small">{f.utm_source}{f.utm_campaign ? ` · ${f.utm_campaign}` : ""}</div>}</td>

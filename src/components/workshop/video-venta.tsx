@@ -5,13 +5,17 @@ import { rastrear } from "@/components/rastreo";
 
 // Video de venta del workshop (16:9) con portada de marca. Mientras `listo` sea false (no se ha subido
 // public/workshop-vsl.mp4), la portada no intenta reproducir: lleva a la sección "Qué aprenderás".
-export function VideoVenta({ src, poster, listo, titulo }: { src: string; poster: string; listo: boolean; titulo: string }) {
+// ALMA usa los valores por defecto; otros cursos pasan su evento, su marca y el ancla a la que lleva la portada.
+export function VideoVenta({ src, poster, listo, titulo, eventoPlay = "workshop_video_play", logo = "/logo-alma.png", marca, ancla = "aprenderas", pendiente = "El video llega muy pronto · mira qué vas a aprender" }: {
+  src: string; poster: string; listo: boolean; titulo: string;
+  eventoPlay?: string; logo?: string | null; marca?: React.ReactNode; ancla?: string; pendiente?: string;
+}) {
   const video = useRef<HTMLVideoElement>(null);
   const [iniciado, setIniciado] = useState(false);
   const [hecho, setHecho] = useState(false);
 
   function play() {
-    if (!listo) { document.getElementById("aprenderas")?.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
+    if (!listo) { document.getElementById(ancla)?.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
     setIniciado(true);
     requestAnimationFrame(() => video.current?.play().catch(() => {}));
   }
@@ -21,7 +25,7 @@ export function VideoVenta({ src, poster, listo, titulo }: { src: string; poster
       {listo && (
         <video
           ref={video} controls={iniciado} preload="metadata" playsInline poster={poster}
-          onPlay={() => { setIniciado(true); if (!hecho) { setHecho(true); rastrear("workshop_video_play"); } }}
+          onPlay={() => { setIniciado(true); if (!hecho) { setHecho(true); rastrear(eventoPlay); } }}
         >
           <source src={src} type="video/mp4" />
         </video>
@@ -36,11 +40,11 @@ export function VideoVenta({ src, poster, listo, titulo }: { src: string; poster
         >
           <span className="vsl-grano" aria-hidden="true" />
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/logo-alma.png" alt="" className="vsl-logo" />
+          {marca ?? (logo && <img src={logo} alt="" className="vsl-logo" />)}
           <span className="vsl-play" aria-hidden="true"><span /></span>
           <span className="vsl-texto">
             <strong>{titulo}</strong>
-            <span>{listo ? "Video · activa el sonido" : "El video llega muy pronto · mira qué vas a aprender"}</span>
+            <span>{listo ? "Video · activa el sonido" : pendiente}</span>
           </span>
         </button>
       )}

@@ -10,6 +10,7 @@ const SECCIONES = [
   { href: "/panel/workshop/alumnos", label: "Alumnos" },
   { href: "/panel/workshop/embudo", label: "Embudo" },
   { href: "/panel/workshop/contenido", label: "Contenido" },
+  { href: "/panel/workshop/espera", label: "Lista de espera" },
 ];
 
 export function SubNav() {
@@ -39,7 +40,7 @@ export function CredForm({ action, submit, children, className = "stack", fantas
 }) {
   const [st, formAction, pending] = useActionState(action, null);
   const c = st?.credenciales;
-  const mensaje = c ? `Hola, este es tu acceso a ALMA by Conexión:\n${c.url}\nUsuario: ${c.correo}\n${c.clave ? `Contraseña: ${c.clave}\n(Cámbiala al entrar: menú → Cambiar contraseña)` : "Contraseña: la que ya tienes (si no la recuerdas, toca «Olvidé mi contraseña»)."}` : "";
+  const mensaje = c ? `Hola, este es tu acceso a ${c.curso ?? "ALMA by Conexión"}:\n${c.url}\nUsuario: ${c.correo}\n${c.clave ? `Contraseña: ${c.clave}\n(Cámbiala al entrar: menú → Cambiar contraseña)` : "Contraseña: la que ya tienes (si no la recuerdas, toca «Olvidé mi contraseña»)."}` : "";
   const wa = c && st?.whatsapp ? `https://wa.me/${st.whatsapp.replace(/\D/g, "")}?text=${encodeURIComponent(mensaje)}` : null;
   return (
     <form action={formAction} className={className}>

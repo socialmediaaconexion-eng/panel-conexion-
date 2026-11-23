@@ -1,40 +1,42 @@
 import { requireGestor } from "@/lib/auth";
 import { WORKSHOP } from "@/lib/workshop";
+import { CURSOS_EMBUDO, PASOS_EMBUDO, configCurso, esCursoConocido, evento } from "@/lib/cursos-embudo";
 
 export const dynamic = "force-dynamic";
 
-type Props = { searchParams: Promise<{ dias?: string; por?: string }> };
+type Props = { searchParams: Promise<{ dias?: string; por?: string; curso?: string }> };
 type Ev = { evento: string; sesion: string; utm_source: string | null; utm_campaign: string | null; utm_content: string | null; dispositivo: string | null };
 
 const pct = (a: number, b: number) => (b > 0 ? `${Math.round((a / b) * 100)}%` : "—");
-const PASOS = [
-  ["workshop_vista", "Visitaron la landing"],
-  ["workshop_video_play", "Le dieron play al video"],
-  ["workshop_cta", "Clic en «Quiero entrar»"],
-  ["workshop_checkout", "Llegaron al pago (Bold)"],
-  ["workshop_pago", "Pagaron"],
-  ["workshop_acceso", "Entraron al curso"],
-] as const;
 const DIMENSIONES = { utm_source: "Fuente", utm_campaign: "Campaña", utm_content: "Anuncio" } as const;
 
-// Embudo de ALMA: personas únicas (sesión del navegador) por paso, conversión entre pasos y por UTM,
+// Embudo de cada curso (?curso=alma | hoy-si): personas únicas (sesión del navegador) por paso, conversión entre pasos y por UTM,
 // y el puente ALMA → 5 preguntas → diagnóstico → implementación.
 export default async function EmbudoWorkshop({ searchParams }: Props) {
   const { supabase } = await requireGestor();
-  const { dias = "30", por = "utm_source" } = await searchParams;
-  const n = [7, 30, 90].includes(Number(dias)) ? Number(dias) : 30;
-  const dim = (por in DIMENSIONES ? por : "utm_source") as keyof typeof DIMENSIONES;
+  const sp = await searchParams;
+  const n = [7, 30, 90].includes(Number(sp.dias)) ? Number(sp.dias) : 30;
+  const dim = (sp.por && sp.por in DIMENSIONES ? sp.por : "utm_source") as keyof typeof DIMENSIONES;
+  const curso = sp.curso ?? WORKSHOP.slug;
+  const cfg = configCurso(esCursoConocido(curso) ? curso : WORKSHOP.slug);
+  // Pasos en orden: visita, play, CTA, formulario de compra, link de Bold, pago, gracias, primer ingreso al curso.
+  const PASOS = PASOS_EMBUDO.map(([p, nombre]) => [evento(cfg, p), nombre] as const);
+  const iPago = PASOS_EMBUDO.findIndex(([p]) => p === "pago");
+  const url = (q: Record<string, string | number>) => `/panel/workshop/embudo?${new URLSearchParams({ dias: String(n), por: dim, curso: cfg.slug, ...Object.fromEntries(Object.entries(q).map(([k, v]) => [k, String(v)])) })}`;
+
   const desde = new Date(Date.now() - n * 86400_000).toISOString();
 
-  const [{ data: evs }, { data: insc }] = await Promise.all([
-    supabase.from("embudo_eventos").select("evento, sesion, utm_source, utm_campaign, utm_content, dispositivo").eq("embudo", WORKSHOP.embudo).gte("created_at", desde).limit(50000),
-    supabase.from("inscripciones").select("estado, origen, activada_at, alumnos(email)").eq("estado", "activa").gte("activada_at", desde),
+  const [{ data: evs }, { data: insc }, { count: enEspera }] = await Promise.all([
+    supabase.from("embudo_eventos").select("evento, sesion, utm_source, utm_campaign, utm_content, dispositivo").eq("embudo", cfg.embudo).gte("created_at", desde).limit(50000),
+    supabase.from("inscripciones").select("estado, origen, activada_at, alumnos(email), cursos!inner(slug)").eq("estado", "activa").eq("cursos.slug", cfg.slug).gte("activada_at", desde),
+    supabase.from("lista_espera").select("id", { count: "exact", head: true }).eq("curso_slug", cfg.slug),
   ]);
   const E = (evs ?? []) as Ev[];
   const ses = (ev: string, filtro?: (e: Ev) => boolean) => new Set(E.filter((e) => e.evento === ev && (!filtro || filtro(e))).map((e) => e.sesion)).size;
   const pasos = PASOS.map(([ev, nombre]) => ({ ev, nombre, n: ses(ev) }));
   const tope = Math.max(1, ...pasos.map((p) => p.n));
-  const vistas = E.filter((e) => e.evento === "workshop_vista");
+  const vistas = E.filter((e) => e.evento === evento(cfg, "vista"));
+  const espera = enEspera ?? 0; // total de la lista de espera (no depende del periodo)
   const movil = vistas.filter((e) => e.dispositivo === "movil").length;
   const fuga = pasos.slice(1)
     .map((p, i) => ({ de: pasos[i].nombre, a: p.nombre, perdida: pasos[i].n - p.n, tasa: pasos[i].n ? p.n / pasos[i].n : 1 }))
@@ -45,7 +47,7 @@ export default async function EmbudoWorkshop({ searchParams }: Props) {
   const filas = [...valores].map((v) => {
     const f = (e: Ev) => (e[dim] ?? "") === v;
     return { v: v || "(directo / sin UTM)", pasos: PASOS.map(([ev]) => ses(ev, f)) };
-  }).sort((a, b) => b.pasos[0] - a.pasos[0] || b.pasos[4] - a.pasos[4]);
+  }).sort((a, b) => b.pasos[0] - a.pasos[0] || b.pasos[iPago] - a.pasos[iPago]);
 
   // Puente a la agencia: alumnos activados en el periodo cuyo correo aplicó (5 preguntas), agendó o compró.
   const correos = [...new Set((insc ?? []).map((i) => {
@@ -78,13 +80,17 @@ export default async function EmbudoWorkshop({ searchParams }: Props) {
   return (
     <>
       <div className="row" style={{ margin: "10px 0 14px" }}>
-        {[7, 30, 90].map((d) => <a key={d} href={`/panel/workshop/embudo?dias=${d}&por=${dim}`} className={`pill ${n === d ? "red" : ""}`}>Últimos {d} días</a>)}
+        {Object.values(CURSOS_EMBUDO).map((c) => <a key={c.slug} href={url({ curso: c.slug })} className={`pill ${cfg.slug === c.slug ? "red" : ""}`}>{c.nombre}</a>)}
+      </div>
+      <div className="row" style={{ margin: "0 0 14px" }}>
+        {[7, 30, 90].map((d) => <a key={d} href={url({ dias: d })} className={`pill ${n === d ? "red" : ""}`}>Últimos {d} días</a>)}
       </div>
 
-      <h2 style={{ marginTop: 6 }}>Embudo de ALMA paso a paso</h2>
+      <h2 style={{ marginTop: 6 }}>Embudo de {cfg.nombre} paso a paso</h2>
       <p className="muted small" style={{ marginTop: -4 }}>
         Personas únicas en cada paso · {vistas.length ? `${Math.round((movil / vistas.length) * 100)}% entra desde el celular` : "aún sin visitas en este periodo"}
         {manuales ? ` · ${manuales} accesos manuales no cuentan en el embudo` : ""}
+        {!cfg.ventaAbierta ? ` · venta cerrada: ${espera} ${espera === 1 ? "persona" : "personas"} en la lista de espera` : espera ? ` · ${espera} en la lista de espera` : ""}
       </p>
       <div className="card embudo-pasos">
         {pasos.map((p, i) => (
@@ -96,25 +102,25 @@ export default async function EmbudoWorkshop({ searchParams }: Props) {
             <div className="paso-barra"><span style={{ width: `${p.n ? Math.max(2, (p.n / tope) * 100) : 0}%` }} /></div>
           </div>
         ))}
-        <p className="muted small" style={{ margin: 0 }}>Conversión total visita → pago: <strong>{pct(pasos[4].n, pasos[0].n)}</strong></p>
+        <p className="muted small" style={{ margin: 0 }}>Conversión total visita → pago: <strong>{pct(pasos[iPago].n, pasos[0].n)}</strong></p>
         {fuga && <p className="paso-alerta">Donde más gente se va: de <strong>{fuga.de.toLowerCase()}</strong> a <strong>{fuga.a.toLowerCase()}</strong> (sigue el {Math.round(fuga.tasa * 100)}%, se pierden {fuga.perdida}).</p>}
       </div>
 
       <h2>Por UTM</h2>
       <div className="row" style={{ marginBottom: 10 }}>
-        {Object.entries(DIMENSIONES).map(([k, l]) => <a key={k} href={`/panel/workshop/embudo?dias=${n}&por=${k}`} className={`pill ${dim === k ? "red" : ""}`}>{l}</a>)}
+        {Object.entries(DIMENSIONES).map(([k, l]) => <a key={k} href={url({ por: k })} className={`pill ${dim === k ? "red" : ""}`}>{l}</a>)}
       </div>
       <div className="table-wrap"><table>
-        <thead><tr><th>{DIMENSIONES[dim]}</th><th>Visitas</th><th>Play</th><th>CTA</th><th>Checkout</th><th>Pagos</th><th>Acceso</th><th>Visita → pago</th></tr></thead>
+        <thead><tr><th>{DIMENSIONES[dim]}</th><th>Visitas</th><th>Play</th><th>CTA</th><th>Formulario</th><th>Link Bold</th><th>Pagos</th><th>Gracias</th><th>Acceso</th><th>Visita → pago</th></tr></thead>
         <tbody>
-          {filas.length === 0 && <tr><td colSpan={8} className="muted">Sin datos en este periodo.</td></tr>}
+          {filas.length === 0 && <tr><td colSpan={10} className="muted">Sin datos en este periodo.</td></tr>}
           {filas.map((f) => (
-            <tr key={f.v}><td>{f.v}</td>{f.pasos.map((x, i) => <td key={i} className="num">{x}</td>)}<td className="num">{pct(f.pasos[4], f.pasos[0])}</td></tr>
+            <tr key={f.v}><td>{f.v}</td>{f.pasos.map((x, i) => <td key={i} className="num">{x}</td>)}<td className="num">{pct(f.pasos[iPago], f.pasos[0])}</td></tr>
           ))}
         </tbody>
       </table></div>
 
-      <h2>De ALMA a la agencia</h2>
+      <h2>De {cfg.nombre} a la agencia</h2>
       <p className="muted small" style={{ marginTop: -4 }}>Alumnos activados en el periodo cuyo correo aparece en las aplicaciones (5 preguntas), las citas y las ventas del embudo de Conexión.</p>
       <div className="card embudo-pasos">
         {puente.map((p, i) => (
