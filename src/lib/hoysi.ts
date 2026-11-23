@@ -21,8 +21,8 @@ export const HOYSI = {
   indexar: false, // noindex hasta el lanzamiento
 
   // Precio de referencia de la landing mientras la fila del curso no esté activa (la base de datos manda cuando lo esté).
-  precioBetaUsd: 27,
-  precioGrabadoUsd: 37,
+  precioBetaUsd: 45,
+  precioGrabadoUsd: 45,
   cupos: 30, // límite operativo real de la edición en vivo (role-plays): no es urgencia inventada
   fechaEnVivo: "[POR DEFINIR]", // fecha y hora de la edición en vivo (Colombia / México)
   duracion: "2 horas en vivo",
@@ -136,7 +136,7 @@ export const HOYSI = {
     "La grabación del taller.",
     `Cupo para ${p.cupos} personas, para que haya role-plays en vivo.`,
   ],
-  notaBeta: (p: { grabado: string | null }) => `Precio de la primera edición en vivo. Después, el taller queda grabado${p.grabado ? ` a ${p.grabado}` : ""}.`,
+  notaBeta: (p: { grabado: string | null }) => `Pago único${p.grabado ? ` de ${p.grabado}` : ""}, el mismo precio de ALMA. Primero en vivo; después queda grabado al mismo precio.`,
   botonCop: "Pagar en pesos (PSE, Nequi o tarjeta)",
   botonUsd: "Pagar en dólares (tarjeta)",
 

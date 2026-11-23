@@ -38,8 +38,8 @@ grant all on lista_espera to service_role;
 grant select, update, delete on lista_espera to authenticated;
 
 -- ───────────────────────── Curso HOY SÍ (siembra) ─────────────────────────
--- Fuente: "Alex - Workshop HOY SI\2 - Diseño del workshop.md" (23-nov-2026). Edición en vivo (beta) a USD 27,
--- pago único, solo USD (precio_cop vacío = todos pagan en dólares con tarjeta). Después: grabado a USD 37.
+-- Fuente: "Alex - Workshop HOY SI\2 - Diseño del workshop.md" (23-nov-2026). Precio único USD 45 (igual a ALMA, decidido por Fer el 23-nov),
+-- pago único, solo USD (precio_cop vacío = todos pagan en dólares con tarjeta). Grabado al mismo precio.
 -- Queda INACTIVO: se activa en Panel → Workshops → Contenido cuando Fer y Alex confirmen fecha, precio y contrato
 -- (y a la vez HOYSI.ventaAbierta = true en src/lib/hoysi.ts). meses_acceso = 12 como ALMA [CONFIRMAR CON FER].
 -- Los prompts son el borrador del diseño del taller: Alex los valida antes de publicarlos.
@@ -47,7 +47,7 @@ with c as (
   insert into cursos (slug, titulo, descripcion, precio_usd, precio_cop, meses_acceso, activo)
   values ('hoy-si', 'HOY SÍ',
           'Taller de cierre de ventas con IA y corazón, por Alex Cuna. Tu guion de cierre, tus respuestas a las 5 objeciones de tu negocio y tus mensajes de seguimiento.',
-          27, null, 12, false)
+          45, null, 12, false)
   on conflict (slug) do nothing
   returning id
 ), mods(orden, numerado, titulo, descripcion, entregable) as (
