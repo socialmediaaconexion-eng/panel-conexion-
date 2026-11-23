@@ -1210,3 +1210,142 @@ label.ws-check { flex-direction: row; align-items: center; gap: 8px; font-size: 
 .pl-linea-nota b, .pl-nota b { color: var(--strong); }
 .ent-rodaje { position: absolute; left: 50%; bottom: -12px; transform: translateX(-50%); z-index: 3; display: inline-flex; align-items: center; gap: 7px; padding: 7px 13px; border-radius: 99px; background: #0d0d0f; color: #fff; font-size: 11px; font-weight: 600; white-space: nowrap; box-shadow: 0 12px 22px -12px rgba(13,13,15,.6); }
 .ent-rodaje i { width: 8px; height: 8px; border-radius: 50%; background: var(--red); box-shadow: 0 0 0 3px rgba(252,30,42,.3); }
+
+/* ───────────────────────── HOY SÍ (taller de Alex Cuna · by Conexión) ─────────────────────────
+   Marca propia, derivada del arquetipo "Cuidador Valiente": azul noche (confianza del closer) + amanecer
+   (ámbar y naranja: energía de "hoy") sobre blanco cálido. Titulares en Bricolage Grotesque, texto en Figtree.
+   El rojo de Conexión solo aparece en el sello "by Conexión". Va después de .alma para ganarle en el área del alumno. */
+.hoysi, .hoysi .lp, .hoysi .ws-pagina, .hoysi .alu-shell, .alma .hoysi {
+  --hs-noche: #14213d; --hs-sol: #ffb81c; --hs-naranja: #ff8a1f; --hs-tinta-acento: #b4500a;
+  --bg: #fffbf4; --surface: #ffffff; --surface-2: #fff4e3; --line: #f0e4cf; --line-hover: #e6d2ae;
+  --fg: #14213d; --strong: #14213d; --muted: #566079; --placeholder: #8a92a6;
+  --cx-acento: #ff8a1f; --cx-acento-hover: #ffb81c; --cx-acento-tint: rgba(255,138,31,.12);
+  --cx-texto-acento: #b4500a;
+  --red: #ff8a1f; --red-btn: #ff8a1f; --red-deep: #b4500a; --red-tint: rgba(255,138,31,.12);
+  --good: #17784a;
+  --ripple: #ff8a1f; --ring: 0 0 0 4px rgba(255,138,31,.25);
+  --shadow: 0 18px 40px -24px rgba(20,33,61,.32);
+  --display: var(--font-hs-display), "Bricolage Grotesque", system-ui, sans-serif;
+  --text: var(--font-hs-text), "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+.hoysi { background: #fffbf4; color: #14213d; font-family: var(--text); min-height: 100vh; min-height: 100dvh; }
+.hoysi .lp { background: #fffbf4; }
+.hoysi .lp-h1, .hoysi .lp-h2, .hoysi h1, .hoysi h2, .hoysi h3, .hoysi .plan-precio, .hoysi .alu-h1 { font-family: var(--display); letter-spacing: -0.02em; }
+.hoysi .lp-h1, .hoysi .lp-h2 { font-weight: 800; }
+.hoysi .eyebrow { color: #b4500a; }
+.hoysi ::selection { background: rgba(255,184,28,.45); }
+.hoysi .lp a:not(.btn):not(.pill), .hoysi .typ a:not(.btn), .hoysi .embudo a:not(.btn), .alu-login.hoysi a:not(.btn) { color: #b4500a; text-decoration-color: rgba(180,80,10,.4); }
+/* Botones: amanecer con texto azul noche (contraste alto) */
+.hoysi .btn, .hoysi .btn-big, .hoysi button[type="submit"]:not(.ghost) { background: linear-gradient(135deg, #ffc43d, #ff8a1f); color: #14213d; font-weight: 700; box-shadow: 0 12px 26px -14px rgba(255,120,20,.75); border: 0; }
+.hoysi .btn:hover, .hoysi .btn-big:hover, .hoysi button[type="submit"]:not(.ghost):hover { background: linear-gradient(135deg, #ffd060, #ff9a33); color: #14213d; }
+.hoysi .btn:focus-visible, .hoysi .btn-big:focus-visible { outline: 3px solid #14213d; outline-offset: 3px; }
+.hoysi .ws-btn-usd { background: #fff !important; color: #14213d !important; border: 1px solid #e6d2ae !important; }
+.hoysi .alu-btn-sec { background: #fff; color: #14213d; border: 1px solid var(--line); box-shadow: none; }
+.hoysi .lp-top { background: color-mix(in srgb, #fffbf4 84%, transparent); border-bottom-color: #f0e4cf; }
+/* Logotipo tipográfico */
+.hs-logo { display: inline-flex; align-items: baseline; gap: .12em; font-family: var(--display); font-weight: 800; letter-spacing: -0.03em; line-height: 1; color: #14213d; text-decoration: none; }
+.hs-logo-hoy { background: linear-gradient(120deg, #ff8a1f, #ffb81c); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hoysi .lp-top-logo.hs-logo { width: auto; font-size: 24px; }
+.hoysi .embudo-logo.hs-logo { width: auto; font-size: 40px; }
+.hs-foot-logo { font-size: 26px; }
+.hs-by b { color: #e0141f; font-weight: 700; }
+/* Hero */
+.hoysi .lp-hero::before { background: radial-gradient(70% 60% at 50% 0%, rgba(255,184,28,.22) 0%, rgba(255,138,31,.08) 40%, transparent 70%), #fffbf4; }
+.hs-h1 { font-size: clamp(30px, 4vw, 52px); line-height: 1.06; max-width: 21ch; letter-spacing: -0.03em; }
+.hs-marca { background: linear-gradient(transparent 58%, rgba(255,184,28,.65) 58%, rgba(255,184,28,.65) 92%, transparent 92%); padding: 0 .08em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.hoysi .lp-video { border-radius: 24px; background: #14213d; }
+.hoysi .vsl-play { background: linear-gradient(135deg, #ffc43d, #ff8a1f); box-shadow: 0 0 0 0 rgba(255,184,28,.55), 0 20px 40px -12px rgba(255,120,20,.7); animation-name: latido-sol; }
+.hoysi .vsl-play span { border-color: transparent transparent transparent #14213d; }
+.hoysi .vsl-grano { background: radial-gradient(circle at 25% 80%, rgba(255,184,28,.22), transparent 40%), radial-gradient(circle at 70% 20%, rgba(255,138,31,.12), transparent 40%); }
+.hoysi .vsl-texto span { color: #e7dcc8; }
+.hs-vsl-logo { display: inline-flex; gap: .12em; width: auto !important; font-family: var(--display); font-weight: 800; font-size: clamp(18px, 3vw, 28px); color: #fff; letter-spacing: -0.03em; }
+@keyframes latido-sol { 0% { box-shadow: 0 0 0 0 rgba(255,184,28,.55), 0 20px 40px -12px rgba(255,120,20,.7); } 70% { box-shadow: 0 0 0 22px rgba(255,184,28,0), 0 20px 40px -12px rgba(255,120,20,.7); } 100% { box-shadow: 0 0 0 0 rgba(255,184,28,0), 0 20px 40px -12px rgba(255,120,20,.7); } }
+/* Problema: burbujas de chat que se quedan en visto */
+.hs-chats { list-style: none; padding: 0; margin: 8px 0 4px; width: 100%; max-width: 520px; display: flex; flex-direction: column; gap: 10px; }
+.hs-chats li { display: flex; }
+.hs-chats li:nth-child(even) { justify-content: flex-end; }
+.hs-chats span { position: relative; max-width: 86%; padding: 12px 16px 22px; border-radius: 18px 18px 18px 6px; background: #fff; border: 1px solid var(--line); text-align: left; font-size: 15px; box-shadow: var(--shadow); }
+.hs-chats li:nth-child(even) span { border-radius: 18px 18px 6px 18px; background: #fff4e3; }
+.hs-chats span::after { content: "Visto ✓✓"; position: absolute; right: 12px; bottom: 5px; font-size: 10.5px; color: var(--muted); letter-spacing: .02em; }
+/* Bloque azul noche */
+.hs-noche { width: 100%; max-width: 980px; padding: clamp(28px, 5vw, 56px) clamp(18px, 4vw, 48px); border-radius: 30px; background: radial-gradient(90% 120% at 10% 110%, rgba(255,170,40,.35), transparent 55%), #14213d; color: #fff; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.hs-noche .eyebrow { color: #ffc43d; }
+.hs-noche .lp-h2 { color: #fff; }
+.hs-noche > p { color: #d6dbe6; max-width: 62ch; margin: 0; }
+.hs-noche .hs-regla { color: #ffd27a; font-weight: 600; font-size: 16.5px; }
+.hs-enemigos { width: 100%; display: grid; grid-template-columns: 1fr 1.15fr 1fr; gap: 10px; margin: 6px 0; }
+.hs-enemigos > div { display: flex; flex-direction: column; gap: 4px; padding: 16px; border-radius: 18px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); text-align: left; }
+.hs-enemigos span { color: #c3cadb; font-size: 14px; }
+.hs-enemigos .hs-enemigos-medio { background: linear-gradient(135deg, #ffc43d, #ff8a1f); border: 0; color: #14213d; }
+.hs-enemigos .hs-enemigos-medio span { color: #14213d; }
+@media (max-width: 720px) { .hs-enemigos { grid-template-columns: 1fr; } .hs-enemigos .hs-enemigos-medio { order: 3; } }
+/* Método HOY */
+.hs-metodo { list-style: none; padding: 0; margin: 10px 0 4px; width: 100%; max-width: 980px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 12px; text-align: left; }
+.hs-metodo li { display: flex; gap: 14px; align-items: flex-start; padding: 20px; border-radius: 22px; background: #fff; border: 1px solid var(--line); }
+.hs-c { flex-shrink: 0; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(135deg, #ffc43d, #ff8a1f); color: #14213d; font-family: var(--display); font-weight: 800; font-size: 20px; }
+.hs-metodo h3 { margin: 2px 0 6px; font-size: 19px; }
+.hs-metodo h3 small { font-family: var(--text); font-weight: 500; font-size: 14px; color: var(--muted); letter-spacing: 0; }
+.hs-metodo p { margin: 0 0 6px; color: var(--muted); font-size: 14.5px; }
+.hs-metodo .hs-ia { margin: 0; padding: 8px 12px; border-radius: 12px; background: #fff4e3; color: #14213d; font-size: 14px; }
+.hs-foto-frase { width: 100%; max-width: 760px; display: grid; grid-template-columns: minmax(0, 240px) 1fr; gap: 22px; align-items: center; margin-top: 18px; text-align: left; }
+.hs-foto, .hs-foto img { display: block; width: 100%; height: auto; }
+.hs-foto-frase .hs-foto img { aspect-ratio: 4 / 5; object-fit: cover; border-radius: 22px; box-shadow: var(--shadow); }
+.hs-foto-frase p { margin: 0; font-family: var(--display); font-weight: 800; font-size: clamp(22px, 3.4vw, 34px); line-height: 1.12; letter-spacing: -0.02em; }
+.hs-foto-frase p span { display: block; margin-top: 10px; font-size: .62em; color: #c2560a; }
+@media (max-width: 560px) { .hs-foto-frase { grid-template-columns: 42% 1fr; gap: 14px; } }
+/* Agenda */
+.hs-agenda { list-style: none; padding: 0; margin: 8px 0 6px; width: 100%; max-width: 780px; display: flex; flex-direction: column; gap: 10px; text-align: left; }
+.hs-agenda li { display: grid; grid-template-columns: 74px 1fr; gap: 14px; padding: 16px 18px; border-radius: 20px; background: #fff; border: 1px solid var(--line); }
+.hs-tiempo { align-self: start; text-align: center; padding: 6px 0; border-radius: 12px; background: #14213d; color: #ffc43d; font-weight: 700; font-size: 13px; }
+.hs-agenda strong { display: block; font-family: var(--display); font-size: 17px; letter-spacing: -0.01em; }
+.hs-agenda p { margin: 4px 0 6px; color: var(--muted); font-size: 14.5px; }
+.hs-sale { display: inline-block; font-size: 13px; font-weight: 600; color: #b4500a; }
+@media (max-width: 420px) { .hs-agenda li { grid-template-columns: 1fr; gap: 8px; } .hs-tiempo { justify-self: start; padding: 4px 10px; } }
+/* Quién te guía */
+.hs-guia .hs-foto img { aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 30%; border-radius: 20px; }
+.hs-guia p { color: var(--muted); }
+@media (max-width: 640px) { .hs-guia .hs-foto img { aspect-ratio: 1; object-position: 50% 25%; } }
+.hs-ph { background: #fff1d6; color: #8a3b00; border: 1px dashed #e08a2a; border-radius: 6px; padding: 1px 5px; font-size: .92em; }
+/* Precio */
+.hoysi .plan-main { background: #14213d; border-color: #14213d; }
+.hoysi .plan-main::before { background: radial-gradient(420px circle at var(--mx, 20%) var(--my, 100%), rgba(255,170,40,.32), transparent 60%); }
+.hoysi .plan-main .plan-tag { background: rgba(255,196,61,.18); color: #ffc43d; }
+.hoysi .plan li::before { color: #ffb81c; }
+.hoysi .plan-main .plan-nota, .hoysi .plan-main .plan-precio small { color: #c3cadb; }
+.hoysi .ws-garantia { background: rgba(255,255,255,.08); color: #eef0f5; }
+.hs-dato { margin: 0; color: #ffd27a; font-weight: 600; font-size: 14px; }
+.hoysi .hs-pronto, .hoysi .hs-pronto:hover { background: transparent; color: #ffd27a; border: 1.5px dashed rgba(255,210,122,.65); box-shadow: none; cursor: not-allowed; }
+.hs-pronto::after { content: none !important; }
+.hs-espera-caja { width: 100%; max-width: 560px; margin-top: 14px; padding: 22px; border-radius: 24px; background: #fff; border: 1px solid var(--line); box-shadow: var(--shadow); text-align: left; scroll-margin-top: 80px; }
+.hs-espera-caja h3 { margin: 0 0 4px; font-size: 20px; }
+.hs-espera-caja > p { margin: 0 0 12px; }
+.hs-espera .btn-big { align-self: stretch; }
+.hs-acepto { flex-direction: row !important; align-items: flex-start; gap: 8px; font-size: 13px; color: var(--muted); }
+.hs-acepto input { width: 18px; height: 18px; margin-top: 2px; flex-shrink: 0; }
+.hs-espera-ok { max-width: 480px; margin: 0 auto; text-align: center; }
+/* Garantía */
+.hs-garantia { width: 100%; max-width: 760px; display: flex; gap: 20px; align-items: center; padding: 22px; border-radius: 26px; background: #fff4e3; border: 1px solid var(--line); text-align: left; }
+.hs-garantia h2 { margin: 0 0 6px; font-size: 22px; }
+.hs-garantia p { margin: 0; color: var(--muted); font-size: 15px; }
+.hs-sello { flex-shrink: 0; width: 84px; height: 84px; border-radius: 50%; display: grid; place-items: center; align-content: center; background: #14213d; color: #ffc43d; font-family: var(--display); font-weight: 800; font-size: 34px; line-height: .9; box-shadow: 0 0 0 6px #fff, 0 0 0 8px #ffb81c; }
+.hs-sello small { font-size: 12px; font-weight: 600; color: #fff; }
+@media (max-width: 480px) { .hs-garantia { flex-direction: column; text-align: center; } }
+.hs-lema { font-size: clamp(36px, 7vw, 72px); color: #c2560a; }
+/* Barra fija, página de gracias, área del alumno */
+.hoysi .sticky-cta { background: #14213d; }
+.hoysi .typ-check { background: linear-gradient(135deg, #ffc43d, #ff8a1f); color: #14213d; box-shadow: 0 0 0 10px rgba(255,184,28,.18); }
+.hoysi .ws-espera { border-color: rgba(255,138,31,.18); border-top-color: #ff8a1f; }
+.hoysi .ws-num { background: rgba(255,138,31,.14); color: #b4500a; }
+.hoysi .ws-num.con-letra, .hoysi .ws-letra-mini { background: #14213d; color: #ffc43d; }
+.hoysi .alu-progreso span { background: linear-gradient(90deg, #ffc43d, #ff8a1f); }
+.hoysi .alu-siguiente { background: #14213d; }
+.hs-curso-marca { display: flex; align-items: center; gap: 10px; margin: 0 0 6px; color: var(--muted); font-size: 13px; }
+.hs-curso-marca .hs-logo { font-size: 22px; }
+@media (min-width: 641px) { .hoysi .lp-hero .hs-h1 { font-size: clamp(32px, 3.3vw, 46px); max-width: 22ch; line-height: 1.08; } }
+@media (min-width: 1024px) { .hoysi .lp-hero .hs-h1 { max-width: 19ch; } }
+@media (max-width: 640px) {
+  .hs-hero { gap: 9px; }
+  .hs-h1 { font-size: clamp(27px, 7.6vw, 34px); line-height: 1.08; }
+  .hs-hero .lp-lead { font-size: 15px; }
+  .hs-hero .lp-video { margin: 6px 0 2px; border-radius: 18px; }
+}
