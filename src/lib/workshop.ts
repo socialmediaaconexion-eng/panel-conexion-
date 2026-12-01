@@ -16,7 +16,7 @@ export const WORKSHOP = {
   pendientes: {
     clinicaMensual: true,        // Clínica ALMA en vivo, 1 sesión al mes (confirmada)
     comunidad: true,             // Grupo exclusivo + comunidad en Skool (confirmada)
-    abonoImplementacion: false,  // #9 Abono de los USD 45 si compra la implementación en 60 días (pendiente)
+    abonoImplementacion: false,  // #9 Abono de los USD 74 si compra la implementación en 60 días (pendiente)
   },
   // IVA solo para compradores de Colombia (decisión de Fer): COP con IVA incluido; USD sin IVA para otros países.
   notaCop: "IVA incluido",
@@ -152,7 +152,7 @@ export const WORKSHOP = {
 
 export const EVENTOS_WORKSHOP = ["workshop_vista", "workshop_cta", "workshop_checkout", "workshop_pago", "workshop_acceso"] as const;
 
-// "USD 45" / "COP 179.000", como lo escribe el copy de ALMA.
+// "USD 74" / "COP 179.000", como lo escribe el copy de ALMA.
 export function precioTexto(monto: number | null | undefined, moneda: "USD" | "COP") {
   if (!monto) return null;
   return `${moneda} ${new Intl.NumberFormat("es-CO", { maximumFractionDigits: moneda === "COP" ? 0 : 2 }).format(monto)}`;
