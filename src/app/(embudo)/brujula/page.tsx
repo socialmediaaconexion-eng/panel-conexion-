@@ -1,17 +1,15 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { BarraWhatsapp } from "./barra-whatsapp";
+import { BarraReserva } from "./barra-reserva";
+import { BRUJULA, WA_DUDA } from "@/lib/brujula-config";
 
 // Brújula de Marca y Ventas · consultoría 1 a 1 con Fernanda Conde (Conexión). Aprobada por Fer el 1-dic-2026.
-// Copy: Desktop\Brujula_pagina_copy_2026-12-01.md (agente copy-ofertas). Sin calendario ni pago en línea:
-// todos los botones abren el WhatsApp de Fer con un mensaje ya escrito; fecha y pago se coordinan por ahí.
-// Cupos: se actualizan A MANO en CUPOS_MES (siempre deben ser reales).
+// Copy: Desktop\Brujula_pagina_copy_2026-12-01.md (agente copy-ofertas). Los botones llevan a /brujula/comprar:
+// pago con Bold (USD 147) y, confirmado el pago, agenda de la sesión en /brujula/gracias. WhatsApp queda para dudas.
+// Cupos y datos compartidos: src/lib/brujula-config.ts (los cupos se actualizan A MANO y siempre deben ser reales).
 
-const WHATSAPP = "573044166768";
-const wa = (texto: string) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(texto)}`;
-const WA_RESERVA = wa("Hola Fer, quiero mi Brújula de Marca y Ventas. ¿Qué fechas tienes disponibles?");
-const WA_DUDA = wa("Hola Fer, tengo una duda sobre la Brújula de Marca y Ventas antes de reservar.");
-const CUPOS_MES = "Diciembre: 4 cupos";
+const RESERVAR = `${BRUJULA.ruta}/comprar`;
+const CUPOS_MES = BRUJULA.cuposMes;
 
 export const metadata: Metadata = {
   title: "Brújula de Marca y Ventas · Consultoría 1 a 1 | Conexión",
@@ -44,8 +42,8 @@ const PIEZAS = [
   ["🛣️", "Tu camino de venta", "¿Qué pasa desde que te descubren hasta que te pagan?"],
 ];
 const PASOS = [
-  ["💬", "Me escribes por WhatsApp.", "Tocas el botón y se abre el chat con el mensaje listo. Ahí acordamos la fecha y el pago."],
-  ["📋", "Me cuentas tu caso.", "Respondes un cuestionario corto por WhatsApp. Yo reviso tu Instagram y tu oferta antes de vernos."],
+  ["💳", "Reservas y pagas en línea.", "Tocas el botón, dejas tus datos y pagas con Bold, con tarjeta y en dólares, desde cualquier país."],
+  ["📅", "Eliges tu fecha y me cuentas tu caso.", "Apenas se confirma el pago, eliges el día y la hora de tu sesión. Por WhatsApp te envío un cuestionario corto y reviso tu Instagram y tu oferta antes de vernos."],
   ["🎥", "Nos vemos 90 minutos.", "Por videollamada y grabada. 45 minutos de brújula y 45 de manos a la obra. Sales con tu bio, tu oferta en una frase y tu primer contenido."],
   ["📄", "Recibes tu plan y te acompaño.", "En 5 días hábiles te llega tu plan escrito de 90 días. Y tienes 14 días de WhatsApp para tus dudas."],
 ];
@@ -75,16 +73,16 @@ const FAQ = [
   ["No sé de tecnología y me da pereza aprender. ¿Me sirve?", "Sí, justo para eso está hecha. No tienes que estudiar nada. En la segunda mitad compartimos pantalla y lo configuramos juntas, paso a paso. Tú solo sigues lo que vamos haciendo."],
   ["¿Qué necesito para la sesión?", "Una computadora con internet y una cuenta de Claude, el asistente de IA que vamos a configurar. Por WhatsApp te digo cómo abrirla antes de la sesión. Tiene un plan gratis con límites; el plan Pro cuesta USD 20 al mes y tú decides si lo tomas."],
   ["¿Es en vivo o grabado?", "En vivo, por videollamada, conmigo. Se graba y te envío la grabación."],
-  ["¿Cómo pago y cuándo es la sesión?", "Tocas el botón y me escribes por WhatsApp. Ahí acordamos la fecha y te envío cómo pagar. Son USD 147, en un solo pago. La fecha queda confirmada cuando se hace el pago."],
+  ["¿Cómo pago y cuándo es la sesión?", "Tocas el botón, dejas tus datos y pagas con Bold: USD 147, en un solo pago, con tarjeta y desde cualquier país. Apenas se confirma el pago, eliges el día y la hora de tu sesión en mi agenda."],
   ["¿Y si no me sirve?", "Si al terminar la sesión sientes que no te sirvió, escríbeme en las 24 horas siguientes y te devuelvo el 100 %."],
   ["¿Sirve para mi negocio?", "Está pensada para servicios: terapia, psicología, coaching, asesoría y consultoría. Si vendes productos físicos, no es la mejor opción. Si dudas, escríbeme antes de pagar."],
   ["¿En qué se diferencia de la llamada gratis de Conexión?", "La llamada gratis es con el equipo y sirve para cotizar la implementación: que Conexión lo haga por ti. La Brújula es conmigo, dura 90 minutos y sales con tus piezas hechas y un plan para hacerlo tú. Si prefieres que te lo hagamos, agenda la llamada gratis."],
 ];
 
-function Boton({ micro = "USD 147 · Pago único · Coordinamos fecha y pago por WhatsApp" }: { micro?: string }) {
+function Boton({ micro = "USD 147 · Pago único con Bold · Al pagar eliges tu fecha" }: { micro?: string }) {
   return (
     <div className="br-cta">
-      <a className="btn btn-big" href={WA_RESERVA} target="_blank" rel="noopener" data-evento="cta_brujula">Quiero mi Brújula</a>
+      <Link className="btn btn-big" href={RESERVAR} data-evento="cta_brujula">Quiero mi Brújula</Link>
       <p className="muted small">{micro}</p>
     </div>
   );
@@ -98,7 +96,7 @@ export default function BrujulaPage() {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/logo-3d.png" alt="Conexión" className="lp-top-logo" />
         </Link>
-        <a href={WA_RESERVA} className="btn lp-top-cta" target="_blank" rel="noopener" data-evento="cta_brujula">Quiero mi Brújula</a>
+        <Link href={RESERVAR} className="btn lp-top-cta" data-evento="cta_brujula">Quiero mi Brújula</Link>
       </header>
 
       <section className="lp-hero br-hero">
@@ -207,7 +205,7 @@ export default function BrujulaPage() {
         <p className="lp-descargo">Cada negocio es distinto. Esta consultoría es una asesoría de marketing y no promete ingresos ni resultados específicos. No es asesoría clínica, legal ni financiera.</p>
       </footer>
 
-      <BarraWhatsapp href={WA_RESERVA} />
+      <BarraReserva href={RESERVAR} />
     </div>
   );
 }

@@ -1620,3 +1620,7 @@ button.alu-clave-ver:hover:not(:disabled) { background: var(--surface-2); }
 .br-final .lp-lead, .br-final .muted { color: rgba(255, 255, 255, .78); }
 .br-final a:not(.btn) { color: #fff; }
 @media (max-width: 560px) { .br-incluye li { grid-template-columns: 30px 1fr; } .br-valor { grid-column: 2; } }
+.br-gracias .br-agenda { width: 100%; max-width: 860px; height: 720px; margin: 18px auto 0; border-radius: 20px; overflow: hidden; border: 1px solid var(--line); background: #fff; }
+.br-gracias .br-agenda iframe { width: 100%; height: 100%; border: 0; display: block; }
+.br-siguientes { max-width: 560px; margin: 22px auto 14px; padding-left: 20px; text-align: left; display: grid; gap: 8px; font-size: 15px; }
+.ws-pagina.br-compra, .ws-pagina.br-gracias { --cx-texto-acento: var(--cx-acento); }
