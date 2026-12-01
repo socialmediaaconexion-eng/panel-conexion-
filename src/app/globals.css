@@ -1026,6 +1026,9 @@ label.ws-check { flex-direction: row; align-items: center; gap: 8px; font-size: 
   --ripple: #b8924a; --ring: 0 0 0 4px rgba(184,146,74,.22);
   --shadow: 0 18px 40px -24px rgba(120,92,30,.28);
   --display: var(--font-playfair), "Playfair Display", Georgia, serif;
+  --alma-oscuro: #1b1a17;     /* bloques oscuros (la tinta) */
+  --alma-oro-claro: #e8c968;  /* oro sobre bloques oscuros */
+  --alma-boton: linear-gradient(135deg, #d9b45e, #b8924a); /* botón dorado */
 }
 .alma { background: #fffdf8; color: #1b1a17; }
 .alma .lp-h1, .alma .lp-h2, .alma h1, .alma h2, .alma .ws-letra, .alma .plan-precio { font-family: var(--display); letter-spacing: -0.01em; }
@@ -1039,8 +1042,6 @@ label.ws-check { flex-direction: row; align-items: center; gap: 8px; font-size: 
 .alma .ws-letra { background: #1b1a17; color: #e8c968; box-shadow: inset 0 -3px 0 #b8924a; }
 .alma .ws-letra-mini, .alma .ws-num.con-letra { background: #1b1a17; color: #e8c968; }
 .alma .ws-num { background: rgba(184,146,74,.14); color: #8a6a2c; }
-.alma .alu-siguiente { background: #1b1a17; }
-.alma .alu-siguiente .alu-tag { background: rgba(232,201,104,.18); color: #e8c968; }
 .alma .lp-top { background: color-mix(in srgb, #fffdf8 82%, transparent); border-bottom-color: #eee5d0; }
 .alma .lp-top-logo { width: 104px; }
 .alma .embudo-logo { width: 150px; }
@@ -1053,6 +1054,81 @@ label.ws-check { flex-direction: row; align-items: center; gap: 8px; font-size: 
 .alma .vsl-grano { background: radial-gradient(circle at 30% 30%, rgba(232,201,104,.20), transparent 35%), radial-gradient(circle at 75% 70%, rgba(184,146,74,.16), transparent 40%); }
 .alma .vsl-logo { width: clamp(70px, 11vw, 110px); }
 @keyframes latido-oro { 0% { box-shadow: 0 0 0 0 rgba(232,201,104,.55), 0 20px 40px -12px rgba(184,146,74,.7); } 70% { box-shadow: 0 0 0 22px rgba(232,201,104,0), 0 20px 40px -12px rgba(184,146,74,.7); } 100% { box-shadow: 0 0 0 0 rgba(232,201,104,0), 0 20px 40px -12px rgba(184,146,74,.7); } }
+
+/* ───────── Área del alumno ALMA: login, portada, lección, bonos, clínica, cierre y demo ─────────
+   Solo tokens de .alma (marca de la página de venta): crema, oro y tinta; Playfair en títulos, Poppins en texto. */
+.alma .alu-shell { background: var(--bg); }
+.alma .alu-h1, .alma .alu-h2, .alma .alu-bono h3, .alma .alu-clinica h2, .alma .alu-avance-cab strong { font-family: var(--display); letter-spacing: -0.01em; }
+.alu-h2 { font-size: 21px; margin: 12px 0 0; }
+.alu-seccion { display: flex; flex-direction: column; gap: 10px; }
+.alu-portada { display: flex; flex-direction: column; gap: 6px; padding: 2px 0; }
+.alu-portada .alu-h1 { font-size: 32px; line-height: 1.12; }
+.alu-promesa { margin: 0; font-size: 16px; line-height: 1.5; color: var(--fg); max-width: 46ch; }
+.alu-avance { display: flex; flex-direction: column; gap: 10px; box-shadow: var(--shadow); }
+.alu-avance-cab { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; color: var(--muted); font-size: 14.5px; }
+.alu-avance-cab strong { font-size: 24px; color: var(--fg); }
+.alu-avance-pct { font-weight: 700; color: var(--red-deep); }
+.alu-bienvenida { display: flex; flex-direction: column; gap: 8px; background: var(--surface-2); border-color: var(--line-hover); }
+.alu-bienvenida a { color: var(--red-deep); font-weight: 600; }
+.alu-mod-cab { align-items: center; }
+.alu-mod-txt { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
+.alu-mod-n { font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--red-deep); }
+.alu-mod-avance { flex-shrink: 0; align-self: flex-start; font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 99px; background: var(--surface-2); color: var(--muted); }
+.alu-mod-avance.completo { background: var(--cx-acento-tint); color: var(--red-deep); }
+.ws-num.sin-numero { font-size: 13px; }
+.alu-lec.actual { background: var(--cx-acento-tint); border-radius: 12px; padding-left: 8px; padding-right: 8px; }
+.alu-lec.actual .alu-ico { background: var(--cx-acento); color: var(--fg); }
+.alu-pill-rec { margin-left: 8px; font-size: 11px; padding: 1px 8px; background: var(--cx-acento-tint); color: var(--red-deep); border-color: transparent; }
+.alma .alu-lec.vista .alu-ico { background: var(--alma-oscuro); color: var(--alma-oro-claro); }
+.alma .alu-menu .m-avatar { background: var(--alma-boton); color: var(--fg); }
+.alma .btn.alu-btn-sec { background: var(--surface); color: var(--fg); border: 1px solid var(--line-hover); box-shadow: none; }
+.alma .btn.alu-btn-sec:hover { background: var(--surface-2); color: var(--fg); }
+.alma .alert.ok { background: var(--cx-acento-tint); color: var(--red-deep); }
+/* Lección */
+.alma .alu-video, .alma .alu-video iframe, .alma .alu-video video { background: var(--alma-oscuro); }
+.alma .alu-video-vacio { background: radial-gradient(circle at 30% 25%, color-mix(in srgb, var(--alma-oro-claro) 16%, transparent), transparent 45%), var(--alma-oscuro); color: color-mix(in srgb, var(--bg) 76%, transparent); }
+.alu-pronto { display: flex; flex-direction: column; align-items: center; gap: 6px; max-width: 36ch; }
+.alu-pronto strong { font-size: 21px; line-height: 1.2; }
+.alma .alu-pronto strong { font-family: var(--display); color: var(--alma-oro-claro); }
+.alu-pronto-ico { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; font-size: 17px; margin-bottom: 4px; }
+.alma .alu-pronto-ico { background: var(--alma-boton); color: var(--alma-oscuro); }
+.alu-recursos a { border: 1px solid var(--line); }
+.alu-recursos a:hover { border-color: var(--line-hover); }
+.alu-link-sec { display: inline-block; margin-top: 10px; font-size: 13.5px; font-weight: 600; color: var(--red-deep); text-decoration: none; }
+.alu-link-sec:hover { text-decoration: underline; text-underline-offset: 3px; }
+/* Bonos y clínica */
+.alu-bonos { display: flex; flex-direction: column; gap: 10px; }
+.alu-bono { display: flex; flex-direction: column; gap: 6px; }
+.alu-bono h3 { margin: 0; font-size: 18px; }
+.alu-bono p { margin: 0; }
+.alu-pronto-pill { align-self: center; color: var(--muted); }
+.alu-clinica { display: flex; flex-direction: column; gap: 8px; border-color: var(--line-hover); background: linear-gradient(180deg, var(--surface), var(--surface-2)); }
+.alu-clinica h2 { margin: 0; font-size: 21px; }
+.alu-clinica p { margin: 0; }
+.alu-clinica-fecha { padding: 10px 12px; border-radius: 12px; background: var(--cx-acento-tint); color: var(--fg); }
+.alu-clinica-aviso { padding: 10px 12px; border-radius: 12px; background: var(--surface); border: 1px dashed var(--line-hover); color: var(--muted); font-size: 14px; }
+.alu-clinica .btn { align-self: flex-start; }
+/* Tarjeta de implementación (bloque oscuro de la marca) */
+.alu-siguiente-sub { margin: 0; font-weight: 600; }
+.alma .alu-siguiente { background: var(--alma-oscuro); color: var(--bg); box-shadow: inset 0 -3px 0 var(--cx-acento), var(--shadow); }
+.alma .alu-siguiente h2 { color: var(--bg); font-family: var(--display); }
+.alma .alu-siguiente p { color: color-mix(in srgb, var(--bg) 78%, transparent); }
+.alma .alu-siguiente .alu-siguiente-sub { color: var(--alma-oro-claro); font-size: 16px; }
+.alma .alu-siguiente .alu-tag { background: color-mix(in srgb, var(--alma-oro-claro) 18%, transparent); color: var(--alma-oro-claro); }
+/* Demo y vista previa */
+.alu-demo { margin: 0; padding: 8px 16px; font-size: 12.5px; text-align: center; background: var(--cx-acento-tint); color: var(--red-deep); border-bottom: 1px solid var(--line); }
+.btn.alu-top-btn { padding: 8px 16px; font-size: 13px; }
+.alu-centro { align-items: center; text-align: center; }
+/* Login */
+.alma:has(> .alu-login:not(.hoysi)) { background: radial-gradient(90% 60% at 50% 0%, var(--cx-acento-tint), transparent 70%), var(--bg); }
+.alu-login .public-card { box-shadow: var(--shadow); border-top: 3px solid var(--cx-acento); }
+.alu-login .alu-login-logo { width: 150px; margin: 0 0 14px; }
+.alu-login-pie { text-align: center; margin-top: 16px; }
+.alu-login-pie a { color: var(--red-deep); font-weight: 600; }
+.alu-clave { position: relative; display: block; }
+.alu-clave input { width: 100%; padding-right: 84px; }
+button.alu-clave-ver, button.alu-clave-ver:hover:not(:disabled) { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); background: transparent; color: var(--red-deep); box-shadow: none; padding: 6px 12px; font-size: 13px; font-weight: 600; margin: 0; }
+button.alu-clave-ver:hover:not(:disabled) { background: var(--surface-2); }
 
 /* Planes: precio por mes (mes 1 a 1.800, desde el mes 2 con descuento) */
 .pl-precios .lp-h2 { max-width: 26ch; }
@@ -1369,3 +1445,12 @@ label.ws-check { flex-direction: row; align-items: center; gap: 8px; font-size: 
   .hs-hero .lp-lead { font-size: 15px; }
   .hs-hero .lp-video { margin: 6px 0 2px; border-radius: 18px; }
 }
+
+/* HOY SÍ dentro del área del alumno: conserva sus colores de siempre frente a los ajustes de ALMA de arriba. */
+.hoysi .alu-lec.vista .alu-ico { background: var(--good-tint); color: var(--good); }
+.hoysi .alu-video, .hoysi .alu-video iframe, .hoysi .alu-video video { background: #0d0d0f; }
+.hoysi .alert.ok { background: var(--good-tint); color: var(--good); }
+.hoysi .btn.alu-btn-sec { background: #fff; color: #14213d; border: 1px solid var(--line); box-shadow: none; }
+.alu-pasos > span { flex: 1; }
+/* Contraste (guía de marca, 1-dic): en el área, las etiquetas pequeñas van en oro hondo (4,9:1 sobre crema). */
+.alma .alu-shell .eyebrow, .alma .alu-login .eyebrow { color: var(--red-deep); }

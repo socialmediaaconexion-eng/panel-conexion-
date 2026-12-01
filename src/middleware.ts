@@ -26,7 +26,9 @@ export async function middleware(request: NextRequest) {
   }
   // Área del alumno: sin sesión va al login del curso (la guarda requireAlumno decide el resto).
   const p = request.nextUrl.pathname;
-  const publicaCurso = p === "/curso/login" || p.startsWith("/curso/auth/") || p === "/curso/manifest.webmanifest";
+  // Públicas: login, enlaces del correo, manifiesto, la demo del curso y la vista previa (solo lecciones gratis).
+  const publicaCurso = p === "/curso/login" || p.startsWith("/curso/auth/") || p === "/curso/manifest.webmanifest"
+    || p === "/curso/demo" || p.startsWith("/curso/demo/") || p.startsWith("/curso/vista-previa/");
   if (!user && p.startsWith("/curso") && !publicaCurso) {
     const url = request.nextUrl.clone();
     url.pathname = "/curso/login";

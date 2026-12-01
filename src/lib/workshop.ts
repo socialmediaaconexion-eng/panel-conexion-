@@ -58,14 +58,27 @@ export const WORKSHOP = {
   // IVA solo para compradores de Colombia (decisión de Fer): COP con IVA incluido. En producción precio_cop va vacío: todos pagan en USD.
   notaCop: "IVA incluido",
 
-  // Tarjeta de comunidad del ÁREA DEL ALUMNO (src/components/workshop/comunidad.tsx). La landing ya no la promete
-  // (oferta del 1-dic-2026); queda aquí solo para el área del alumno. URL pendiente.
-  comunidad: {
-    titulo: "Únete a la comunidad",
-    texto: "Entra a la comunidad de alumnos ALMA en Skool: ahí están los avisos de la clínica en vivo mensual, las grabaciones y el grupo exclusivo para tus preguntas.",
-    cta: "Entrar a la comunidad",
-    skoolUrl: "",                // URL pendiente: link de invitación a la comunidad de Skool
-    grupoUrl: "",                // URL pendiente: link del grupo exclusivo (opcional)
+  // ── Área del alumno (/curso/alma): lo que ve quien compra. Solo la oferta del 1-dic-2026, nada más. ──
+  // (La comunidad en Skool y el grupo exclusivo ya no son parte de la oferta: se quitaron del área.)
+  // Promesa que abre la portada del curso.
+  promesaAlumno: "Arma con Claude tu equipo de marketing, tu sistema de captación con pago y tu CRM en el celular.",
+  // Sitio público con las skills y las plantillas de cada módulo (src/lib/area-alumno.ts arma los enlaces por lección).
+  sitioRecursos: "https://alma-conexion.vercel.app",
+
+  // Clínica ALMA en vivo: una vez al mes, 60 min. Fer: pon la fecha con hora de Colombia, por ejemplo
+  // "2026-12-17T19:00:00-05:00", y el enlace de la sala (Zoom, Meet…). Sin fecha, el área dice
+  // «Te avisamos por correo la fecha de la próxima clínica». Pasada la clínica, vuelve a ese aviso solo.
+  clinica: {
+    fecha: "",
+    enlace: "",
+    duracion: "60 min",
+  },
+
+  // Bono «Panel CRM tipo Conexión»: la clase (YouTube no listado, Vimeo o mp4) y la guía de prompts (URL).
+  // Vacíos = «Disponible pronto». Solo los ve un alumno con el curso activo (la demo nunca los muestra).
+  bonoCrm: {
+    video: "",
+    guiaUrl: "",
   },
 
   // País del comprador → moneda: Colombia paga en COP (PSE, Nequi o tarjeta, IVA incluido); el resto en USD con tarjeta.
@@ -170,13 +183,14 @@ export const WORKSHOP = {
   cierre: { titulo: "Si lo puedes imaginar, lo puedes crear.", texto: "ALMA es el primer paso. Lo demás lo construyes tú, con orden y con tu voz." },
   pie: "ALMA es un taller educativo independiente; no está afiliado a Anthropic. Los resultados dependen de la implementación de cada persona.",
 
-  // Tarjeta "siguiente paso" al final del curso: las 5 preguntas de calificación de Conexión, con origen "alma".
-  // COPY PROVISIONAL (el documento de producto define el CTA, no el texto de la tarjeta)
+  // Tarjeta de cierre del área del alumno (portada y última lección): Conexión lo implementa por ti → /aplicar
+  // (las 5 preguntas de calificación de Conexión; los UTM dicen que el contacto llegó desde el curso).
   siguientePaso: {
-    titulo: "¿Prefieres que lo hagamos contigo?",
-    texto: "ALMA es la versión básica del mismo orden con el que trabaja Conexión. Si quieres que el equipo implemente tu sistema completo, responde las 5 preguntas y revisamos si es para ti.",
-    cta: "Responder las 5 preguntas",
-    href: "/aplicar?utm_source=alma&utm_medium=curso&utm_campaign=cierre",
+    titulo: "¿Quieres que lo hagamos por ti?",
+    subtitulo: "Conexión te lo implementa",
+    texto: "Si prefieres que el equipo de Conexión arme por ti tu equipo de agentes, tu landing con pago y tu CRM, responde unas preguntas cortas y revisamos juntos tu caso.",
+    cta: "Quiero que Conexión me lo implemente",
+    href: "/aplicar?utm_source=alma&utm_medium=curso&utm_campaign=implementacion",
   },
 
   // WhatsApp de soporte de la página de gracias (solo dígitos, con indicativo). Vacío = no se muestra. La landing no lo promete.

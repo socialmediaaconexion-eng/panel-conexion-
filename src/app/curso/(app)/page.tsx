@@ -1,9 +1,8 @@
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import { requireAlumno } from "@/lib/alumno";
 import { cursoDelAlumno } from "@/lib/curso-alumno";
-import { Comunidad } from "@/components/workshop/comunidad";
 import { fecha } from "@/lib/format";
-import { WORKSHOP } from "@/lib/workshop";
 import { configCurso, esCursoConocido } from "@/lib/cursos-embudo";
 import { MarcaCurso } from "@/components/workshop/marca";
 
@@ -12,12 +11,15 @@ const hoySi = (slug: string) => esCursoConocido(slug) && configCurso(slug).tema 
 
 type Insc = { id: string; estado: string; cursos: { slug: string; titulo: string; descripcion: string | null } | { slug: string; titulo: string; descripcion: string | null }[] | null };
 
+// Mis cursos. Con un solo curso activo (lo normal: quien compró ALMA), entra directo a su portada.
 export default async function MisCursos() {
   const { alumno, supabase } = await requireAlumno();
   const { data } = await supabase.from("inscripciones").select("id, estado, cursos(slug, titulo, descripcion)").eq("alumno_id", alumno.id).order("created_at");
   const lista = ((data ?? []) as Insc[]).map((i) => ({ ...i, curso: Array.isArray(i.cursos) ? i.cursos[0] : i.cursos })).filter((i) => i.curso);
   const activas = await Promise.all(lista.filter((i) => i.estado === "activa").map(async (i) => ({ i, c: await cursoDelAlumno(supabase, alumno.id, i.curso!.slug) })));
   const pendientes = lista.filter((i) => i.estado === "pendiente_pago");
+  const vigentes = activas.filter(({ c }) => c?.activa);
+  if (vigentes.length === 1 && activas.length === 1 && !pendientes.length) redirect(`/curso/${vigentes[0].c!.curso.slug}`);
 
   return (
     <>
@@ -27,7 +29,7 @@ export default async function MisCursos() {
       {activas.length === 0 && (
         <div className="alu-card alu-vacio">
           <strong>Todavía no tienes cursos activos</strong>
-          <p className="muted">{pendientes.length ? "Estamos confirmando tu pago. Apenas se confirme, el curso aparece aquí." : "Cuando compres un curso, aparece aquí."}</p>
+          <p className="muted">{pendientes.length ? "Estamos confirmando tu pago. Apenas se confirme, el curso aparece aquí y te llega un correo." : "Cuando compres un curso, aparece aquí."}</p>
           {!pendientes.length && <Link href="/workshop" className="btn">Ver el taller</Link>}
         </div>
       )}
@@ -42,7 +44,7 @@ export default async function MisCursos() {
               <span className="alu-tag">{c.hechas === c.total && c.total ? "Completado" : pct ? "En curso" : "Nuevo"}</span>
               <h2>{c.curso.titulo}</h2>
               {c.curso.descripcion && <p className="muted">{c.curso.descripcion}</p>}
-              <div className="alu-progreso" aria-label={`Progreso: ${pct}%`}><span style={{ width: `${pct}%` }} /></div>
+              <div className="alu-progreso" role="progressbar" aria-valuenow={c.hechas} aria-valuemin={0} aria-valuemax={c.total} aria-label={`Progreso: ${pct}%`}><span style={{ width: `${pct}%` }} /></div>
               <p className="muted small" style={{ margin: 0 }}>{c.hechas} de {c.total} lecciones vistas · {pct}%</p>
               {c.vencida
                 ? <p className="alert error small" style={{ margin: 0 }}>Tu acceso venció el {fecha(c.venceAt!)}. Escríbenos si quieres renovarlo.</p>
@@ -55,8 +57,6 @@ export default async function MisCursos() {
           );
         })}
       </div>
-
-      {activas.some(({ i, c }) => c?.activa && i.curso!.slug === WORKSHOP.slug) && <Comunidad />}
     </>
   );
 }

@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { playfair } from "@/lib/fuentes-alma";
 import { fuentesHoySi } from "@/lib/fuentes-hoysi";
 
@@ -6,9 +6,13 @@ import { fuentesHoySi } from "@/lib/fuentes-hoysi";
 export const metadata: Metadata = {
   title: "ALMA — Mis cursos",
   manifest: "/curso/manifest.webmanifest",
+  icons: { icon: "/alma-icon-192.png", apple: "/alma-icon-192.png" },
   appleWebApp: { capable: true, title: "ALMA", statusBarStyle: "default" },
   robots: { index: false },
 };
+
+// Barra del celular en el crema de ALMA (--bg de .alma), también con la app instalada.
+export const viewport: Viewport = { themeColor: "#FFFDF8", colorScheme: "light" };
 
 export default function CursoLayout({ children }: { children: React.ReactNode }) {
   // Las fuentes de HOY SÍ se cargan aquí para que sus cursos (clase .hoysi dentro del área) usen su propia marca.

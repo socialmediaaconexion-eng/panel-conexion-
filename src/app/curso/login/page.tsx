@@ -11,9 +11,10 @@ export const dynamic = "force-dynamic";
 
 type Props = { searchParams: Promise<{ e?: string; curso?: string }> };
 
-const AVISOS: Record<string, string> = {
-  "ya-activo": "Ya tienes acceso a este curso. Entra con tu correo y tu contraseña.",
-  enlace: "El enlace para cambiar la contraseña venció o ya se usó. Pide uno nuevo.",
+const AVISOS: Record<string, { tipo: "ok" | "error"; texto: string }> = {
+  "ya-activo": { tipo: "ok", texto: "Ya tienes acceso a este curso. Entra con tu correo y tu contraseña." },
+  enlace: { tipo: "error", texto: "El enlace para cambiar la contraseña venció o ya se usó. Pide uno nuevo con «Olvidé mi contraseña»." },
+  "sin-curso": { tipo: "error", texto: "Esta cuenta no tiene un curso activo. Entra con el correo con el que compraste." },
 };
 
 export default async function LoginCurso({ searchParams }: Props) {
@@ -26,13 +27,15 @@ export default async function LoginCurso({ searchParams }: Props) {
     const { data: alumno } = await supabase.from("alumnos").select("id").eq("user_id", user.id).maybeSingle();
     if (alumno) redirect("/curso");
   }
+  const aviso = e ? AVISOS[e] : undefined;
 
   return (
     <main className={`public alu-login${cfg.tema === "alma" ? "" : ` ${cfg.tema}`}`}>
       <div className="public-card">
-        <MarcaCurso cfg={cfg} className={cfg.logo ? "" : "embudo-logo"} />
+        <MarcaCurso cfg={cfg} className={cfg.logo ? "alu-login-logo" : "embudo-logo"} />
+        <p className="eyebrow" style={{ margin: 0 }}>Área de alumnos</p>
         <h1>Entra a tu curso</h1>
-        <p className="muted">Usa el correo y la contraseña que te llegaron después de la compra.</p>
+        <p className="muted" style={{ margin: 0 }}>Usa el correo y la contraseña que te llegaron después de la compra.</p>
         {user && (
           // Sesión abierta que no es de alumno (por ejemplo, del panel del equipo): no se cuela al curso.
           <div className="alert error">
@@ -40,11 +43,13 @@ export default async function LoginCurso({ searchParams }: Props) {
             <form action={salirCurso} style={{ marginTop: 8 }}><button type="submit" className="ghost small">Cerrar esa sesión</button></form>
           </div>
         )}
-        {e && AVISOS[e] && <div className="alert ok">{AVISOS[e]}</div>}
+        {aviso && !user && <div className={`alert ${aviso.tipo}`} role={aviso.tipo === "error" ? "alert" : "status"}>{aviso.texto}</div>}
         <LoginCursoForm />
         <Instalar />
       </div>
-      <p className="muted small" style={{ textAlign: "center", marginTop: 16 }}>¿Aún no tienes el curso? <Link href={cfg.ruta}>Conócelo aquí</Link></p>
+      <p className="muted small alu-login-pie">
+        ¿Aún no tienes el curso? <Link href={cfg.ruta}>Conócelo aquí</Link> · <Link href={`/curso/vista-previa/${cfg.slug}`}>Ver la lección gratis</Link>
+      </p>
     </main>
   );
 }

@@ -7,12 +7,12 @@ export function GET() {
       id: "/curso",
       name: "ALMA — Mis cursos",
       short_name: "ALMA",
-      description: "ALMA by Conexión: tu workshop en el celular",
+      description: "ALMA by Conexión: tu curso en el celular",
       start_url: "/curso",
       scope: "/curso",
       display: "standalone",
       background_color: "#FFFDF8",
-      theme_color: "#B8924A",
+      theme_color: "#FFFDF8", // crema de ALMA (--bg de .alma), igual que el viewport del área
       icons: [
         { src: "/alma-icon-192.png", sizes: "192x192", type: "image/png" },
         { src: "/alma-icon-512.png", sizes: "512x512", type: "image/png" },
