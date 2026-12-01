@@ -21,8 +21,8 @@ export const HOYSI = {
   indexar: false, // noindex hasta el lanzamiento
 
   // Precio de referencia de la landing mientras la fila del curso no esté activa (la base de datos manda cuando lo esté).
-  precioBetaUsd: 45,
-  precioGrabadoUsd: 45,
+  precioBetaUsd: 74,
+  precioGrabadoUsd: 74,
   cupos: 30, // límite operativo real de la edición en vivo (role-plays): no es urgencia inventada
   fechaEnVivo: "[POR DEFINIR]", // fecha y hora de la edición en vivo (Colombia / México)
   duracion: "2 horas en vivo",
