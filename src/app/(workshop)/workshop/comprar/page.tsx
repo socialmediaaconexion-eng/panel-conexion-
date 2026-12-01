@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
-import { WORKSHOP } from "@/lib/workshop";
+import { WORKSHOP, valorBonos } from "@/lib/workshop";
 import { configCurso } from "@/lib/cursos-embudo";
 import { PaginaComprar } from "@/components/workshop/pagina-comprar";
+import { Icono } from "@/components/workshop/icono";
 import { comprarWorkshop } from "./actions";
 
 export const metadata: Metadata = {
@@ -16,5 +17,18 @@ type Props = { searchParams: Promise<{ moneda?: string }> };
 
 export default async function ComprarPage({ searchParams }: Props) {
   const { moneda } = await searchParams;
-  return <PaginaComprar cfg={configCurso(WORKSHOP.slug)} accion={comprarWorkshop} moneda={moneda} />;
+  return <PaginaComprar cfg={configCurso(WORKSHOP.slug)} accion={comprarWorkshop} moneda={moneda} resumen={Resumen} />;
+}
+
+// S14 del copy final: resumen de la oferta junto al formulario.
+function Resumen({ lecciones, meses }: { lecciones: number; meses: number | null }) {
+  return (
+    <aside className="ws-resumen-oferta" aria-label="Lo que incluye ALMA">
+      <p className="ws-resumen-tag">Incluye</p>
+      <ul>{WORKSHOP.resumenCompra({ lecciones, bonos: valorBonos(), meses }).map((x) => <li key={x}><Icono nombre="check" tamano={18} />{x}</li>)}</ul>
+      <p><Icono nombre="laptop" tamano={18} />{WORKSHOP.requisito}</p>
+      <p><Icono nombre="calendar" tamano={18} />{WORKSHOP.avisoCierre}</p>
+      <p><Icono nombre="shield-check" tamano={18} />{WORKSHOP.garantia}</p>
+    </aside>
+  );
 }

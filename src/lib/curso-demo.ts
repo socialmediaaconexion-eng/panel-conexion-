@@ -13,19 +13,23 @@ export const SLUG_DEMO = WORKSHOP.slug;
 export const VISTAS_DEMO = 7;
 export const ALUMNA_DEMO = { nombre: "Alumna demo", email: "alumna.demo@ejemplo.com" };
 
-// Ajustes de la oferta del 1-dic-2026 mientras la 0012 no esté aplicada (igual que la landing): la lección nueva
-// se suma sin id real y la descripción del módulo se actualiza. Con la 0012 aplicada no cambia nada.
+// Ajustes de la oferta del 1-dic-2026 mientras las migraciones 0012 y 0013 no estén aplicadas (igual que la landing):
+// la lección nueva se suma sin id real, y el título, la descripción y el entregable del módulo y los títulos de las
+// lecciones (método de VS Code y Claude Code) se actualizan. Con las migraciones aplicadas no cambia nada.
 function conOferta(modulos: ModuloResumen[]): ModuloResumen[] {
   return modulos.map((m) => {
     const ajuste = WORKSHOP.temarioOferta[m.orden];
     if (!ajuste) return m;
-    const titulos = m.lecciones.map((l) => l.titulo.trim().toLowerCase());
+    const renombradas = m.lecciones.map((l) => (ajuste.lecciones?.[l.orden] ? { ...l, titulo: ajuste.lecciones[l.orden].titulo } : l));
+    const titulos = renombradas.map((l) => l.titulo.trim().toLowerCase());
     const nuevas = (ajuste.leccionesNuevas ?? []).filter((x) => !titulos.includes(x.trim().toLowerCase()));
     const max = Math.max(0, ...m.lecciones.map((l) => l.orden));
     return {
       ...m,
+      titulo: ajuste.titulo ?? m.titulo,
       descripcion: ajuste.descripcion ?? m.descripcion,
-      lecciones: [...m.lecciones, ...nuevas.map((titulo, i) => ({ id: `oferta-${m.orden}-${i}`, orden: max + i + 1, titulo, duracion_min: 10, vista_previa: false }))],
+      entregable: ajuste.entregable ?? m.entregable,
+      lecciones: [...renombradas, ...nuevas.map((titulo, i) => ({ id: `oferta-${m.orden}-${i}`, orden: max + i + 1, titulo, duracion_min: 10, vista_previa: false }))],
     };
   });
 }

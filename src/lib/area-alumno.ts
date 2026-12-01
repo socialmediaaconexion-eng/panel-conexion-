@@ -41,7 +41,7 @@ const RECURSOS_ALMA: Record<string, Recurso[]> = {
     skill("redactor-de-landing.zip", "Skill · Redactor de landing"),
     skill("editor-de-video.zip", "Skill descargable · Editor de video"),
     skill("disenador.zip", "Skill descargable · Diseñador"),
-    skill("project-manager.zip", "Skill descargable · Project manager"),
+    skill("project-manager.zip", "Skill descargable · Organizador semanal (project manager)"),
   ],
   // M4 · L de Landing
   "4.1": [plantilla("m4-landing-7-bloques.md", "Plantilla · Landing en 7 bloques")],

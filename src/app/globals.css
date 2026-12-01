@@ -919,6 +919,111 @@ button.vsl-portada.con-foto .vsl-grano { opacity: .45; }
 .ws-servicio .lp-h2 { margin: 0; color: #fff; max-width: 24ch; }
 .ws-servicio p { margin: 0; color: #d9d4c7; max-width: 54ch; }
 .ws-servicio .btn-big { white-space: normal; text-align: center; }
+/* ALMA · copy final del 1-dic-2026 (S1 a S14): íconos Lucide en oro sobre círculo tinte, solo tokens de .alma */
+.ws-ico { flex-shrink: 0; width: 44px; height: 44px; border-radius: 50%; display: inline-grid; place-items: center; background: var(--cx-acento-tint); color: var(--cx-acento); }
+.ws-ico-sm { width: 32px; height: 32px; }
+.ws-ico-lg { width: 56px; height: 56px; }
+.ws-datos { list-style: none; padding: 0; margin: 4px 0 0; width: 100%; max-width: 760px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.ws-datos li { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 13.5px; font-weight: 500; color: var(--fg); text-align: center; }
+@media (max-width: 640px) { .ws-datos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 10px; } }
+.ws-requisito, .ws-fecha, .ws-nota { margin: 0; display: inline-flex; align-items: center; justify-content: center; gap: 8px; color: var(--muted); font-size: 14px; text-align: left; }
+.ws-requisito svg, .ws-fecha svg, .ws-nota svg { flex-shrink: 0; color: var(--cx-acento); }
+.ws-fecha { font-weight: 600; color: var(--red-deep); }
+.ws-h2-ancho { max-width: 24ch; }
+.ws-h3 { margin: 22px 0 0; font-family: var(--display); font-size: clamp(22px, 3vw, 28px); font-weight: 700; color: var(--strong); letter-spacing: -0.01em; }
+/* Para quién: íconos en vez de ✓ / ✕ (sin verde ni rojo) */
+.ws-quien li { display: flex; gap: 10px; align-items: flex-start; padding-left: 0; }
+.ws-quien li svg { flex-shrink: 0; margin-top: 1px; }
+.ws-si li::before, .ws-no li::before { content: none; }
+.ws-si li svg { color: var(--cx-acento); }
+.ws-no li svg { color: var(--muted); }
+/* Tarjetas con ícono */
+.ws-tarjetas { list-style: none; padding: 0; margin: 8px 0 0; width: 100%; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 12px; text-align: left; }
+.ws-tarjetas > li { display: flex; flex-direction: column; gap: 6px; padding: 22px; border-radius: 22px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); }
+.ws-tarjetas h3 { margin: 6px 0 0; font-size: 16.5px; }
+.ws-tarjetas p { margin: 0; color: var(--muted); font-size: 14.5px; }
+.ws-tarjetas-3 { max-width: 980px; }
+@media (min-width: 900px) { .ws-tarjetas-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.ws-tarjetas-chicas { max-width: 980px; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); }
+.ws-tarjetas-chicas > li { box-shadow: none; }
+.ws-ademas { max-width: 62ch; }
+.ws-ademas strong { color: var(--strong); }
+/* A·L·M·A en bloques oscuros */
+.ws-alma { list-style: none; padding: 0; margin: 8px 0 0; width: 100%; max-width: 980px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; text-align: left; }
+.ws-alma li { display: flex; flex-direction: column; gap: 4px; padding: 18px; border-radius: 20px; background: var(--alma-oscuro); color: color-mix(in srgb, var(--bg) 78%, transparent); box-shadow: inset 0 -3px 0 var(--cx-acento); }
+.ws-alma-letra { font-family: var(--display); font-size: 34px; font-weight: 700; line-height: 1; color: var(--alma-oro-claro); }
+.ws-alma strong { color: var(--alma-oro-claro); font-size: 15px; margin-top: 4px; }
+.ws-alma p { margin: 0; font-size: 14px; }
+@media (max-width: 760px) { .ws-alma { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* Módulos con ícono */
+.ws-modulos-v2 > li { align-items: flex-start; }
+.ws-mod-detalle { font-weight: 500; color: var(--muted); font-size: 14px; }
+.ws-sales { padding: 8px 12px; border-radius: 12px; background: var(--surface-2); font-size: 13.5px !important; color: var(--fg) !important; }
+.ws-sales span { font-weight: 600; color: var(--red-deep); }
+.ws-mod-extra .ws-sales { background: var(--surface); }
+.ws-rapidez { margin: 4px 0 0; width: 100%; max-width: 760px; display: flex; gap: 10px; align-items: flex-start; padding: 14px 18px; border-radius: 16px; background: var(--cx-acento-tint); color: var(--strong); text-align: left; font-size: 15px; }
+.ws-rapidez svg { flex-shrink: 0; color: var(--red-deep); margin-top: 1px; }
+.ws-rapidez strong { font-weight: 600; }
+/* Bonos */
+.ws-bonos-v2 > li { position: relative; }
+.ws-bono-regalo { position: absolute; top: 18px; right: 18px; color: var(--cx-acento); }
+.ws-bono-num { margin: 6px 0 0 !important; font-size: 11px !important; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--red-deep) !important; }
+.ws-bonos-v2 h3 { margin-top: 0; }
+.ws-bono-precio { font-family: var(--display); font-size: 17px !important; font-weight: 700; color: var(--red-deep) !important; }
+.ws-eyebrow-ico { display: inline-flex; align-items: center; gap: 6px; }
+.ws-guia p + p { margin-top: 0; }
+/* La cuenta (bloque oscuro) */
+.ws-cuenta { width: 100%; max-width: 640px; display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 30px 22px; border-radius: 28px; background: var(--alma-oscuro); color: color-mix(in srgb, var(--bg) 78%, transparent); box-shadow: inset 0 -3px 0 var(--cx-acento), var(--shadow); }
+.ws-cuenta-eyebrow { margin: 0; font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--alma-oro-claro); }
+.ws-cuenta .lp-h2 { margin: 0; color: var(--bg); }
+.ws-cuenta-tabla { width: 100%; border-collapse: collapse; font-size: 14.5px; text-align: left; }
+.ws-cuenta-tabla th { font-weight: 400; font-size: 14.5px; color: inherit; background: none; text-transform: none; letter-spacing: 0; vertical-align: middle; padding: 10px 0; border-bottom: 1px solid color-mix(in srgb, var(--bg) 14%, transparent); }
+.ws-cuenta-tabla td { vertical-align: middle; font-size: 14.5px; padding: 10px 0 10px 12px; text-align: right; white-space: nowrap; font-weight: 600; color: var(--bg); border-bottom: 1px solid color-mix(in srgb, var(--bg) 14%, transparent); }
+.ws-cuenta-ref th { font-weight: 600; color: var(--bg); border-bottom: 0 !important; }
+.ws-cuenta-ref td { border-bottom: 0 !important; }
+.ws-cuenta-ref s { color: var(--muted); font-weight: 600; text-decoration-thickness: 2px; }
+.ws-cuenta-precio { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.ws-cuenta-precio span { font-size: 13px; }
+.ws-cuenta-precio strong { font-family: var(--display); font-size: clamp(40px, 8vw, 56px); line-height: 1.05; color: var(--alma-oro-claro); }
+.ws-cuenta .btn-big { white-space: normal; text-align: center; }
+.ws-cuenta-notas { width: 100%; max-width: 640px; display: flex; flex-direction: column; gap: 10px; text-align: left; }
+.ws-cuenta-notas p { margin: 0; display: flex; gap: 12px; align-items: flex-start; font-size: 14.5px; color: var(--muted); }
+.ws-cuenta-notas strong { color: var(--strong); }
+/* Garantía */
+.ws-garantia-v2 { width: 100%; max-width: 720px; display: flex; gap: 22px; align-items: center; padding: 24px; border-radius: 24px; background: var(--surface); border: 1px solid var(--line); text-align: left; }
+.ws-garantia-v2 .lp-h2 { margin: 0 0 6px; }
+.ws-garantia-v2 p { margin: 0 0 4px; color: var(--muted); }
+.ws-sello { flex-shrink: 0; width: 96px; height: 96px; border-radius: 50%; display: grid; place-items: center; align-content: center; gap: 2px; background: var(--cx-acento-tint); color: var(--cx-acento); border: 2px solid var(--cx-acento); }
+.ws-sello span { font-size: 12px; font-weight: 700; color: var(--red-deep); }
+@media (max-width: 560px) { .ws-garantia-v2 { flex-direction: column; text-align: center; } }
+/* Preguntas */
+.ws-faq-q { display: inline-flex; gap: 10px; align-items: flex-start; }
+.ws-faq-q svg { flex-shrink: 0; color: var(--cx-acento); margin-top: 1px; }
+.ws-faq-a { padding: 0 22px 20px 52px; color: var(--muted); }
+.ws-faq-a p { padding: 0; margin: 0 0 6px; }
+.ws-faq-a ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; }
+@media (max-width: 560px) { .ws-faq-a { padding-left: 22px; } }
+/* Urgencia real */
+.ws-urgencia { width: 100%; max-width: 760px; display: flex; gap: 14px; align-items: center; padding: 18px 20px; border-radius: 20px; background: var(--surface-2); border: 1px solid var(--line-hover); text-align: left; }
+.ws-urgencia p { margin: 0; color: var(--muted); }
+.ws-urgencia strong { color: var(--strong); }
+/* Conexión te lo implementa: tarjeta blanca con borde oro y botón secundario */
+.ws-servicio-v2 { width: 100%; max-width: 720px; display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 30px 22px; border-radius: 26px; background: var(--surface); border: 1.5px solid var(--cx-acento); }
+.ws-servicio-v2 .lp-h2 { margin: 0; max-width: 24ch; }
+.ws-servicio-v2 p { margin: 0; color: var(--muted); max-width: 54ch; }
+.alma .btn.ws-btn-sec { background: var(--surface); color: var(--fg); border: 1.5px solid var(--cx-acento); box-shadow: none; padding: 13px 24px; white-space: normal; text-align: center; }
+.alma .btn.ws-btn-sec:hover { background: var(--surface-2); color: var(--fg); }
+/* Página de compra: resumen junto al formulario */
+.ws-pagina-resumen { max-width: 1000px; }
+.ws-compra-grid { width: 100%; display: grid; gap: 18px; align-items: start; }
+@media (min-width: 860px) { .ws-compra-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 480px); } .ws-compra-grid .embudo-form { margin: 0; } }
+.ws-resumen-oferta { text-align: left; padding: 22px; border-radius: 22px; background: var(--surface); border: 1px solid var(--line); }
+.ws-resumen-tag { margin: 0 0 8px; font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--red-deep); }
+.ws-resumen-oferta ul { list-style: none; padding: 0; margin: 0 0 12px; display: flex; flex-direction: column; gap: 8px; }
+.ws-resumen-oferta li, .ws-resumen-oferta p { display: flex; gap: 10px; align-items: flex-start; font-size: 14.5px; }
+.ws-resumen-oferta p { margin: 8px 0 0; padding-top: 8px; border-top: 1px solid var(--line); color: var(--muted); }
+.ws-resumen-oferta svg { flex-shrink: 0; margin-top: 1px; color: var(--cx-acento); }
+.ws-resumen-oferta .ws-resumen-tag { display: block; margin: 0 0 10px; padding-top: 0; border-top: 0; font-size: 11px; color: var(--red-deep); }
 
 /* ===== Área del alumno (/curso): app en el celular ===== */
 .alu { min-height: 100vh; background: var(--bg); }
