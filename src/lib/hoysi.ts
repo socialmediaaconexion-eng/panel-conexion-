@@ -18,11 +18,13 @@ export const HOYSI = {
   // Pasar a true SOLO cuando Fer y Alex confirmen: (1) fecha de la edición en vivo, (2) precio, (3) que el contrato
   // de Alex permite enseñar ventas por su cuenta, y cuando la fila `hoy-si` de `cursos` esté activa (migración 0010).
   ventaAbierta: false,
+  // false = /hoy-si, /hoy-si/comprar y /hoy-si/gracias responden 404 (Fer, 1-dic-2026: "deshabilítala hasta nuevo aviso").
+  paginaVisible: false,
   indexar: false, // noindex hasta el lanzamiento
 
   // Precio de referencia de la landing mientras la fila del curso no esté activa (la base de datos manda cuando lo esté).
-  precioBetaUsd: 74,
-  precioGrabadoUsd: 74,
+  precioBetaUsd: 45,
+  precioGrabadoUsd: 45,
   cupos: 30, // límite operativo real de la edición en vivo (role-plays): no es urgencia inventada
   fechaEnVivo: "[POR DEFINIR]", // fecha y hora de la edición en vivo (Colombia / México)
   duracion: "2 horas en vivo",
