@@ -26,7 +26,7 @@ export default async function GraciasConsejo({ searchParams }: Props) {
       {compra?.estado === "pagado" ? (
         <>
           <p className="eyebrow">Pago confirmado</p>
-          <h1 className="embudo-h1">¡Lista{compra.nombre ? `, ${compra.nombre}` : ""}! Ahora agendemos tus 2 sesiones</h1>
+          <h1 className="embudo-h1">¡Gracias{compra.nombre ? `, ${compra.nombre}` : ""}! Ahora agendemos tus 2 sesiones</h1>
           <p className="embudo-lead">Escríbeme por WhatsApp y acordamos las fechas: la Sesión 1 y, de 3 a 5 días después, la Sesión 2. El link de la videollamada te llega a tu correo.</p>
           {agenda ? (
             <div className="br-agenda">
@@ -37,8 +37,8 @@ export default async function GraciasConsejo({ searchParams }: Props) {
           )}
           <ol className="br-siguientes">
             <li><b>{agenda ? "Agenda tu Sesión 1" : "Agenda tus 2 sesiones"}</b> {agenda ? "en el calendario de arriba." : "escribiéndome por WhatsApp."}</li>
-            <li><b>Llega a la Sesión 1 tal como estás.</b> Yo reviso tu Instagram antes; no tienes que preparar nada.</li>
-            <li><b>Entre sesiones, haz tu tarea:</b> te envío el cuestionario y me mandas tus fotos y los datos de tu oferta. Ten lista tu cuenta de Claude para la Sesión 2.</li>
+            <li><b>Llega a la Sesión 1 tal como estás.</b> Yo reviso tu Instagram antes. Si pautas, ten a mano el acceso a tu Administrador de anuncios.</li>
+            <li><b>Entre sesiones, haz tu tarea:</b> te envío el cuestionario y me mandas tus fotos y los datos de tu oferta. Para la Sesión 2 ten Claude Pro con Claude Code en tu computador; si no lo tienes, te envío la guía.</li>
           </ol>
           {agenda && <a className="btn br-duda" href={WA_PAGUE(compra.nombre)} target="_blank" rel="noopener">Avisarle a Fer por WhatsApp</a>}
         </>

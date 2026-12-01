@@ -15,8 +15,6 @@ export const CONSEJO = {
   entregaGrabaciones: "48 horas",
   entregaPlan: "48 horas antes de la Sesión 2",
   plazoSesion2: "15 días",
-  // Cupos: se actualizan A MANO y siempre deben ser reales.
-  cuposMes: "Diciembre: 4 cupos",
   whatsapp: "573044166768",
 };
 

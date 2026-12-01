@@ -10,10 +10,10 @@ export const metadata: Metadata = {
 };
 
 const INCLUYE = [
-  `Sesión 1 · ${CONSEJO.sesion1}: 60 min, grabada, con el semáforo de tus 5 piezas`,
-  "Plan escrito de 90 días, con 3 bios y 10 ideas, antes de la Sesión 2",
-  `Sesión 2 · ${CONSEJO.sesion2}: 60 min, grabada, con Claude configurado con tu marca`,
-  "Tu bio, tu oferta en una frase y tu primer contenido, hechos",
+  `Sesión 1 · ${CONSEJO.sesion1}: 60 min, grabada, con el semáforo de tus 6 piezas y la revisión de tu pauta`,
+  "Plan escrito de 90 días, con tu estrategia de pauta, 3 bios y 10 ideas, antes de la Sesión 2",
+  `Sesión 2 · ${CONSEJO.sesion2}: 60 min, grabada, con tu segmentación ajustada y Claude Code configurado con tu marca`,
+  "Tu bio, tu oferta en una frase, tu primer contenido y el texto de tu primer anuncio",
   "14 días de WhatsApp después de la Sesión 2",
 ];
 
@@ -33,7 +33,7 @@ export default function ComprarConsejo() {
           <p className="ws-resumen-tag">Incluye</p>
           <ul>{INCLUYE.map((x) => <li key={x}>✓ {x}</li>)}</ul>
           <p>📋 Todo lo que recibes queda por escrito y grabado.</p>
-          <p>📅 {CONSEJO.cuposMes}.</p>
+          <p>💻 Requisito: computador y Claude Pro (USD 20 al mes) con Claude Code. Si no lo tienes instalado, te envío la guía.</p>
         </aside>
       </div>
       <p className="muted small">¿Prefieres pagar de otra forma o tienes una duda? <a href={WA_DUDA} target="_blank" rel="noopener">Escríbeme por WhatsApp</a>.</p>
