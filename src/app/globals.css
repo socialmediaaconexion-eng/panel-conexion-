@@ -1630,3 +1630,90 @@ button.alu-clave-ver:hover:not(:disabled) { background: var(--surface-2); }
 .br-linea > li strong { display: block; margin: 8px 0 6px; font-size: 15px; }
 .br-linea ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 13.5px; line-height: 1.5; display: grid; gap: 4px; }
 .br-entregables { margin-top: 22px; }
+
+/* ───────── Panel: orden (menú por grupos, botones, filtros y tablas en el celular) ───────── */
+.sidebar { position: sticky; top: 0; height: 100vh; overflow-y: auto; }
+.menu, .menu-grupo { display: flex; flex-direction: column; gap: 2px; }
+.menu-grupo + .menu-grupo { margin-top: 14px; }
+.menu-titulo { font-size: 10.5px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); padding: 0 14px 4px; }
+
+/* Botones: primario (rojo, por defecto) · secundario (.ghost, con borde) · peligro (.danger, para quitar o borrar) */
+.shell :where(button, .btn) { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 40px; line-height: 1.25; text-align: center; }
+.shell :where(button.small, .btn.small) { padding: 7px 14px; font-size: 13px; }
+.shell .btn.ghost { background: transparent; color: var(--fg); border: 1px solid var(--line); box-shadow: none; font-weight: 600; }
+.shell .btn.ghost:hover { background: var(--surface-2); border-color: var(--line-hover); box-shadow: none; }
+.shell button.danger { background: transparent; color: var(--red-deep); border: 1px solid color-mix(in srgb, var(--cx-acento) 40%, transparent); box-shadow: none; font-weight: 600; }
+.shell button.danger:hover:not(:disabled) { background: var(--red-tint); box-shadow: none; }
+.shell button[aria-busy="true"] { cursor: progress; }
+.shell a.pill { text-decoration: none; }
+.shell .pill { white-space: nowrap; }
+.shell summary { cursor: pointer; padding: 8px 0; }
+label.check { flex-direction: row; align-items: center; gap: 8px; font-size: 13px; color: var(--fg); }
+label.check input { width: 18px; height: 18px; accent-color: var(--cx-acento); }
+
+/* Encabezado de página: descripción + acciones principales a mano */
+.acciones-pagina { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0 4px; }
+.filtros { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 12px 0; }
+.filtros a.pill[aria-current="page"] { font-weight: 600; }
+.alert.warn { background: var(--warn-tint); color: var(--warn); }
+.pill.marca { background: var(--strong); color: var(--bg); border-color: transparent; font-weight: 600; }
+.datos { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; margin: 0; }
+.datos dt { color: var(--muted); }
+.datos dd { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.main .card:has(form):hover, .main .card.stat:hover { transform: none; box-shadow: none; }
+.stat .n { overflow-wrap: anywhere; }
+
+/* Equipo (admin): un miembro por tarjeta */
+.miembros { display: flex; flex-direction: column; gap: 12px; margin-top: 14px; }
+.miembro { display: flex; flex-direction: column; gap: 12px; }
+.miembro-cab { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.miembro-campos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr)); gap: 10px; }
+.miembro-pie { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; }
+.miembro-pie button { margin-left: auto; }
+
+@media (max-width: 760px) {
+  .shell :where(button, .btn) { min-height: 44px; }
+  .shell input:not([type=checkbox]):not([type=radio]), .shell select { min-height: 44px; }
+  .shell a.pill { display: inline-flex; align-items: center; min-height: 36px; padding: 6px 14px; }
+  .shell summary { padding: 11px 0; }
+  .filtros { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-left: -14px; margin-right: -14px; padding: 0 14px; }
+  .filtros::-webkit-scrollbar { display: none; }
+  .filtros > * { flex-shrink: 0; }
+  .acciones-pagina > * { flex: 1 1 auto; }
+  .stat .n { font-size: 21px; }
+  .datos { grid-template-columns: 1fr; gap: 0; }
+  .datos dd { margin-bottom: 8px; }
+  .miembro-pie button { margin-left: 0; width: 100%; }
+
+  /* Hoja «Más»: oculta del todo cuando está cerrada (ni se ve ni se enfoca) y con el menú por grupos */
+  .m-hoja { visibility: hidden; transition: transform .35s var(--ease), visibility 0s linear .35s; max-height: calc(100vh - 40px); overflow-y: auto; }
+  .m-hoja.on { visibility: visible; transition: transform .35s var(--ease); }
+  .m-hoja-grupo { display: flex; flex-direction: column; gap: 6px; }
+  .m-hoja .menu-titulo { padding: 0 2px; }
+
+  /* Tablas: desplazamiento horizontal con sombra que avisa que hay más columnas… */
+  .table-wrap { background:
+    linear-gradient(to right, var(--surface) 30%, transparent) left / 28px 100% no-repeat local,
+    linear-gradient(to left, var(--surface) 30%, transparent) right / 28px 100% no-repeat local,
+    radial-gradient(farthest-side at 0 50%, rgba(0,0,0,.16), transparent) left / 12px 100% no-repeat scroll,
+    radial-gradient(farthest-side at 100% 50%, rgba(0,0,0,.16), transparent) right / 12px 100% no-repeat scroll,
+    var(--surface); }
+  .table-wrap table { min-width: 560px; }
+  /* …o, en las listas principales, una tarjeta por fila */
+  .table-wrap.tarjetas { background: none; border: 0; border-radius: 0; overflow: visible; }
+  .tarjetas table, .tarjetas tbody, .tarjetas tr, .tarjetas td { display: block; width: 100%; min-width: 0; }
+  .tarjetas thead { display: none; }
+  .tarjetas tr { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 10px 14px; margin-bottom: 10px; }
+  .tarjetas tbody tr:hover { background: var(--surface); }
+  .tarjetas td { border: 0; padding: 5px 0; }
+  .tarjetas td[data-label] { position: relative; padding-left: 100px; min-height: 30px; overflow-wrap: anywhere; }
+  .tarjetas td[data-label]::before { content: attr(data-label); position: absolute; left: 0; top: 7px; width: 90px; color: var(--muted); font-size: 10.5px; line-height: 1.3; text-transform: uppercase; letter-spacing: .06em; }
+  .tarjetas td:first-child:not([data-label]) { font-size: 15px; padding-bottom: 6px; }
+  .tarjetas td form.inline { width: 100%; }
+  .tarjetas td.vacio-movil { display: none; }
+  .grid.una-col-movil { grid-template-columns: 1fr; }
+  .shell select { max-width: 100%; }
+  .ws-contenido details > summary { padding: 11px 0; }
+}
+a.stat-link { display: block; text-decoration: none; color: inherit; }
+a.stat-link:hover { border-color: var(--cx-acento); }

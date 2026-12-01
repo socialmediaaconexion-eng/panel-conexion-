@@ -4,9 +4,10 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useActionState, useState } from "react";
 import type { EstadoCred } from "./actions";
+import { BotonConfirmar } from "@/components/boton-confirmar";
 
 const SECCIONES = [
-  { href: "/panel/workshop", label: "Ventas" },
+  { href: "/panel/workshop", label: "Ventas e inscripciones" },
   { href: "/panel/workshop/alumnos", label: "Alumnos" },
   { href: "/panel/workshop/embudo", label: "Embudo" },
   { href: "/panel/workshop/contenido", label: "Contenido" },
@@ -16,9 +17,9 @@ const SECCIONES = [
 export function SubNav() {
   const path = usePathname();
   return (
-    <nav className="row ws-subnav" aria-label="Secciones del workshop">
+    <nav className="filtros ws-subnav" aria-label="Secciones de Workshops">
       {SECCIONES.map((s) => (
-        <Link key={s.href} href={s.href} className={`pill ${path === s.href ? "red" : ""}`}>{s.label}</Link>
+        <Link key={s.href} href={s.href} className={`pill ${path === s.href ? "red" : ""}`} aria-current={path === s.href ? "page" : undefined}>{s.label}</Link>
       ))}
     </nav>
   );
@@ -45,7 +46,7 @@ export function CredForm({ action, submit, children, className = "stack", fantas
   return (
     <form action={formAction} className={className}>
       {children}
-      <button type="submit" className={fantasma ? "ghost small" : undefined} disabled={pending}>{pending ? "Procesando…" : submit}</button>
+      <button type="submit" className={fantasma ? "ghost small" : undefined} disabled={pending} aria-busy={pending}>{pending ? "Procesando…" : submit}</button>
       {st?.error && <div className="alert error" role="alert">{st.error}</div>}
       {st?.ok && !c && <div className="alert ok" role="status">{st.ok}</div>}
       {c && (
@@ -57,7 +58,7 @@ export function CredForm({ action, submit, children, className = "stack", fantas
           <div className="muted small">Correo: {c.envio}</div>
           <div className="row" style={{ gap: 6, marginTop: 6 }}>
             <Copiar texto={mensaje} label="Copiar credenciales" />
-            {wa && <a className="pill" href={wa} target="_blank" rel="noopener">Enviar por WhatsApp</a>}
+            {wa && <a className="btn ghost small" href={wa} target="_blank" rel="noopener">Enviar por WhatsApp</a>}
           </div>
         </div>
       )}
@@ -66,10 +67,7 @@ export function CredForm({ action, submit, children, className = "stack", fantas
 }
 
 // Botón de un formulario de acción que pide confirmación antes de enviar.
-export function Confirmar({ action, texto, pregunta }: { action: () => Promise<void>; texto: string; pregunta: string }) {
-  return (
-    <form action={action} onSubmit={(e) => { if (!window.confirm(pregunta)) e.preventDefault(); }}>
-      <button type="submit" className="ghost small">{texto}</button>
-    </form>
-  );
+// peligro (por defecto) para revocar, reembolsar o borrar; secundario para acciones que devuelven algo (reactivar).
+export function Confirmar({ action, texto, pregunta, peligro = true }: { action: () => Promise<void>; texto: string; pregunta: string; peligro?: boolean }) {
+  return <BotonConfirmar action={action} texto={texto} pregunta={pregunta} tono={peligro ? "peligro" : "secundario"} />;
 }

@@ -18,7 +18,7 @@ export function AccionesInscripcion({ id, estado, vencida }: { id: string; estad
         </>
       )}
       {(estado === "revocada" || estado === "reembolsada" || (estado === "activa" && vencida)) && (
-        <Confirmar action={reactivar.bind(null, id)} texto={vencida ? "Renovar acceso" : "Reactivar"} pregunta="¿Devolverle el acceso a este alumno?" />
+        <Confirmar action={reactivar.bind(null, id)} texto={vencida ? "Renovar acceso" : "Reactivar"} pregunta="¿Devolverle el acceso a este alumno?" peligro={false} />
       )}
     </div>
   );

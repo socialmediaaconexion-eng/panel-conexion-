@@ -4,6 +4,7 @@ import { activarPendientes } from "@/lib/workshop-acceso";
 import { fecha, fechaHora } from "@/lib/format";
 import { AccionesInscripcion, ESTADO_INSC } from "./acciones";
 import { CURSOS_EMBUDO } from "@/lib/cursos-embudo";
+import { cursoOculto } from "./oculto";
 
 export const dynamic = "force-dynamic";
 
@@ -63,13 +64,14 @@ export default async function VentasWorkshop({ searchParams }: Props) {
   return (
     <>
       {!boldConfigurado() && <div className="alert error">Bold no está conectado (falta BOLD_API_KEY): no se pueden crear links ni confirmar pagos automáticamente. Usa «Dar acceso manual» en Alumnos.</div>}
-      <div className="row" style={{ margin: "10px 0 14px" }}>
-        {[7, 30, 90].map((d) => <a key={d} href={qs(d, cursoSel?.slug ?? "")} className={`pill ${n === d ? "red" : ""}`}>Últimos {d} días</a>)}
+      <div className="filtros" aria-label="Curso">
+        <a href={qs(n, "")} className={`pill ${!cursoSel ? "red" : ""}`} aria-current={!cursoSel ? "page" : undefined}>Todos los cursos</a>
+        {(cursos ?? []).filter((c) => CURSOS_EMBUDO[c.slug]).map((c) => <a key={c.id} href={qs(n, c.slug)} className={`pill ${cursoSel?.id === c.id ? "red" : ""}`} aria-current={cursoSel?.id === c.id ? "page" : undefined}>{c.titulo}{cursoOculto(c.slug) ? " · oculto" : ""}</a>)}
       </div>
-      <div className="row" style={{ margin: "0 0 14px" }}>
-        <a href={qs(n, "")} className={`pill ${!cursoSel ? "red" : ""}`}>Todos los cursos</a>
-        {(cursos ?? []).filter((c) => CURSOS_EMBUDO[c.slug]).map((c) => <a key={c.id} href={qs(n, c.slug)} className={`pill ${cursoSel?.id === c.id ? "red" : ""}`}>{c.titulo}</a>)}
+      <div className="filtros" aria-label="Periodo">
+        {[7, 30, 90].map((d) => <a key={d} href={qs(d, cursoSel?.slug ?? "")} className={`pill ${n === d ? "red" : ""}`} aria-current={n === d ? "page" : undefined}>Últimos {d} días</a>)}
       </div>
+      {cursoSel && cursoOculto(cursoSel.slug) && <div className="alert warn">{cursoSel.titulo} está oculto al público: su página de venta no abre, así que no entran ventas nuevas.</div>}
 
       <div className="grid">
         <div className="card stat"><div className="n">{dinero(suma(P, "COP"), "COP")}</div><div className="l">Ingresos COP · {P.filter((f) => uno(f.cobros)?.moneda === "COP").length} ventas</div></div>
@@ -100,10 +102,10 @@ export default async function VentasWorkshop({ searchParams }: Props) {
       )}
 
       <h2>Inscripciones</h2>
-      <div className="table-wrap"><table>
+      <div className="table-wrap tarjetas"><table>
         <thead><tr><th>Alumno</th><th>Estado</th><th>Pago</th><th>Origen</th><th>Acceso</th><th>Acciones</th></tr></thead>
         <tbody>
-          {filas.length === 0 && <tr><td colSpan={6} className="muted">Todavía no hay inscripciones.</td></tr>}
+          {filas.length === 0 && <tr><td colSpan={6} className="muted">Todavía no hay inscripciones{cursoSel ? ` de ${cursoSel.titulo}` : ""}.</td></tr>}
           {filas.slice(0, 200).map((f) => {
             const a = uno(f.alumnos), c = uno(f.cobros);
             const [label, pill] = ESTADO_INSC[f.estado] ?? [f.estado, ""];
@@ -111,11 +113,11 @@ export default async function VentasWorkshop({ searchParams }: Props) {
             return (
               <tr key={f.id}>
                 <td><strong>{a?.nombre}</strong>{!cursoSel && <div className="small">{tituloCurso.get(f.curso_id)}</div>}<div className="muted small">{a?.email}</div><div className="muted small">{fechaHora(f.created_at)}{f.pais ? ` · ${f.pais}` : ""}</div></td>
-                <td><span className={`pill ${pill}`}>{vencida && f.estado === "activa" ? "Vencida" : label}</span></td>
-                <td>{c ? <>{dinero(Number(c.monto), c.moneda)}<div className="muted small">Bold: {c.estado}</div></> : <span className="muted small">—</span>}</td>
-                <td>{f.origen === "manual" ? "Manual" : "Bold"}{f.utm_source && <div className="muted small">{f.utm_source}{f.utm_campaign ? ` · ${f.utm_campaign}` : ""}</div>}</td>
-                <td className="small">{f.vence_at ? `Hasta ${fecha(f.vence_at)}` : "—"}{f.acceso_detalle && <div className="muted small" title={f.acceso_detalle}>{f.acceso_detalle.slice(0, 70)}</div>}</td>
-                <td><AccionesInscripcion id={f.id} estado={f.estado} vencida={vencida} /></td>
+                <td data-label="Estado"><span className={`pill ${pill}`}>{vencida && f.estado === "activa" ? "Vencida" : label}</span></td>
+                <td data-label="Pago">{c ? <>{dinero(Number(c.monto), c.moneda)}<div className="muted small">Bold: {c.estado}</div></> : <span className="muted small">—</span>}</td>
+                <td data-label="Origen">{f.origen === "manual" ? "Manual" : "Bold"}{f.utm_source && <div className="muted small">{f.utm_source}{f.utm_campaign ? ` · ${f.utm_campaign}` : ""}</div>}</td>
+                <td data-label="Acceso" className="small">{f.vence_at ? `Hasta ${fecha(f.vence_at)}` : "—"}{f.acceso_detalle && <div className="muted small" title={f.acceso_detalle}>{f.acceso_detalle.slice(0, 70)}</div>}</td>
+                <td data-label="Acciones"><AccionesInscripcion id={f.id} estado={f.estado} vencida={vencida} /></td>
               </tr>
             );
           })}

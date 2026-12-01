@@ -77,8 +77,9 @@ export default async function AnaliticaPage({ searchParams }: Props) {
   return (
     <>
       <h1>Analítica</h1>
-      <div className="row" style={{ margin: "10px 0 16px" }}>
-        {[7, 30, 90].map((d) => <a key={d} href={`/panel/analitica?dias=${d}`} className={`pill ${n === d ? "red" : ""}`}>Últimos {d} días</a>)}
+      <p className="muted">Embudo del VSL de Conexión, resultados comerciales y rendimiento por vendedor.</p>
+      <div className="filtros" aria-label="Periodo">
+        {[7, 30, 90].map((d) => <a key={d} href={`/panel/analitica?dias=${d}`} className={`pill ${n === d ? "red" : ""}`} aria-current={n === d ? "page" : undefined}>Últimos {d} días</a>)}
       </div>
 
       <h2 style={{ marginTop: 6 }}>Embudo VSL paso a paso</h2>

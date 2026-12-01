@@ -20,7 +20,7 @@ export function ActionForm({
   return (
     <form action={formAction} className={className}>
       {children}
-      <button type="submit" disabled={pending}>{pending ? "Guardando…" : submit}</button>
+      <button type="submit" disabled={pending} aria-busy={pending}>{pending ? "Guardando…" : submit}</button>
       {state?.error && <div className="alert error" role="alert">{state.error}</div>}
       {state?.ok && <div className="alert ok" role="status">{state.ok}</div>}
     </form>

@@ -1,6 +1,7 @@
 import { requireGestor } from "@/lib/auth";
 import { WORKSHOP } from "@/lib/workshop";
 import { CURSOS_EMBUDO, PASOS_EMBUDO, configCurso, esCursoConocido, evento } from "@/lib/cursos-embudo";
+import { cursoOculto } from "../oculto";
 
 export const dynamic = "force-dynamic";
 
@@ -79,12 +80,13 @@ export default async function EmbudoWorkshop({ searchParams }: Props) {
 
   return (
     <>
-      <div className="row" style={{ margin: "10px 0 14px" }}>
-        {Object.values(CURSOS_EMBUDO).map((c) => <a key={c.slug} href={url({ curso: c.slug })} className={`pill ${cfg.slug === c.slug ? "red" : ""}`}>{c.nombre}</a>)}
+      <div className="filtros" aria-label="Curso">
+        {Object.values(CURSOS_EMBUDO).map((c) => <a key={c.slug} href={url({ curso: c.slug })} className={`pill ${cfg.slug === c.slug ? "red" : ""}`} aria-current={cfg.slug === c.slug ? "page" : undefined}>{c.nombre}{cursoOculto(c.slug) ? " · oculto" : ""}</a>)}
       </div>
-      <div className="row" style={{ margin: "0 0 14px" }}>
-        {[7, 30, 90].map((d) => <a key={d} href={url({ dias: d })} className={`pill ${n === d ? "red" : ""}`}>Últimos {d} días</a>)}
+      <div className="filtros" aria-label="Periodo">
+        {[7, 30, 90].map((d) => <a key={d} href={url({ dias: d })} className={`pill ${n === d ? "red" : ""}`} aria-current={n === d ? "page" : undefined}>Últimos {d} días</a>)}
       </div>
+      {cursoOculto(cfg.slug) && <div className="alert warn">{cfg.nombre} está oculto al público: su página no abre, así que aquí solo verás datos de antes de ocultarlo.</div>}
 
       <h2 style={{ marginTop: 6 }}>Embudo de {cfg.nombre} paso a paso</h2>
       <p className="muted small" style={{ marginTop: -4 }}>
@@ -107,8 +109,8 @@ export default async function EmbudoWorkshop({ searchParams }: Props) {
       </div>
 
       <h2>Por UTM</h2>
-      <div className="row" style={{ marginBottom: 10 }}>
-        {Object.entries(DIMENSIONES).map(([k, l]) => <a key={k} href={url({ por: k })} className={`pill ${dim === k ? "red" : ""}`}>{l}</a>)}
+      <div className="filtros" aria-label="Agrupar por">
+        {Object.entries(DIMENSIONES).map(([k, l]) => <a key={k} href={url({ por: k })} className={`pill ${dim === k ? "red" : ""}`} aria-current={dim === k ? "page" : undefined}>{l}</a>)}
       </div>
       <div className="table-wrap"><table>
         <thead><tr><th>{DIMENSIONES[dim]}</th><th>Visitas</th><th>Play</th><th>CTA</th><th>Formulario</th><th>Link Bold</th><th>Pagos</th><th>Gracias</th><th>Acceso</th><th>Visita → pago</th></tr></thead>

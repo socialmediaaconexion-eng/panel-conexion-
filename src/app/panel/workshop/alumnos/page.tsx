@@ -62,11 +62,12 @@ export default async function AlumnosWorkshop({ searchParams }: Props) {
       </div>
 
       <h2>Alumnos</h2>
-      <form className="inline" style={{ marginBottom: 10 }}>
-        <label style={{ flex: "1 1 240px" }}>Buscar<input name="q" defaultValue={q} placeholder="Nombre, correo o WhatsApp" /></label>
+      <form className="inline" style={{ marginBottom: 10 }} role="search">
+        <label style={{ flex: "1 1 240px" }}>Buscar<input name="q" type="search" defaultValue={q} placeholder="Nombre, correo o WhatsApp" /></label>
         <button type="submit" className="ghost">Buscar</button>
+        {busca && <a href="/panel/workshop/alumnos" className="btn ghost">Limpiar</a>}
       </form>
-      <div className="table-wrap"><table>
+      <div className="table-wrap tarjetas"><table>
         <thead><tr><th>Alumno</th><th>Curso y estado</th><th>Progreso por módulo</th><th>Acciones</th></tr></thead>
         <tbody>
           {alumnos.length === 0 && <tr><td colSpan={4} className="muted">{busca ? "Nadie coincide con la búsqueda." : "Todavía no hay alumnos."}</td></tr>}
@@ -83,11 +84,11 @@ export default async function AlumnosWorkshop({ searchParams }: Props) {
               return (
                 <tr key={`${a.id}-${i?.id ?? "x"}`}>
                   <td><strong>{a.nombre}</strong><div className="muted small">{a.email}</div>{a.whatsapp && <div className="muted small">{a.whatsapp}</div>}{!a.user_id && <div className="muted small">Sin usuario todavía</div>}</td>
-                  <td>{i && <div className="small">{tituloCurso.get(i.curso_id)}</div>}<span className={`pill ${pill}`}>{vencida && i?.estado === "activa" ? "Vencida" : label}</span>
+                  <td data-label="Curso">{i && <div className="small">{tituloCurso.get(i.curso_id)}</div>}<span className={`pill ${pill}`}>{vencida && i?.estado === "activa" ? "Vencida" : label}</span>
                     {i?.vence_at && <div className="muted small">Hasta {fecha(i.vence_at)}</div>}
                     {i && <div className="muted small">{i.primer_acceso_at ? `Entró el ${fecha(i.primer_acceso_at)}` : "Aún no entra"}</div>}
                   </td>
-                  <td>
+                  <td data-label="Progreso">
                     {total > 0 ? (
                       <>
                         <div className="ws-mini-barra"><span style={{ width: `${Math.round((hechas / total) * 100)}%` }} /></div>
@@ -102,7 +103,7 @@ export default async function AlumnosWorkshop({ searchParams }: Props) {
                       </>
                     ) : <span className="muted small">—</span>}
                   </td>
-                  <td>{i && <AccionesInscripcion id={i.id} estado={i.estado} vencida={vencida} />}</td>
+                  <td data-label="Acciones">{i && <AccionesInscripcion id={i.id} estado={i.estado} vencida={vencida} />}</td>
                 </tr>
               );
             });

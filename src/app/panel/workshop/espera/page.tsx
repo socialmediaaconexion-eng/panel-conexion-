@@ -2,6 +2,7 @@ import { requireGestor } from "@/lib/auth";
 import { fechaHora } from "@/lib/format";
 import { CURSOS_EMBUDO, configCurso, esCursoConocido } from "@/lib/cursos-embudo";
 import { HOYSI } from "@/lib/hoysi";
+import { cursoOculto } from "../oculto";
 
 export const dynamic = "force-dynamic";
 
@@ -21,13 +22,16 @@ export default async function ListaEspera({ searchParams }: Props) {
     .eq("curso_slug", cfg.slug).order("created_at", { ascending: false }).limit(2000);
   const filas = (data ?? []) as Fila[];
   const correos = filas.map((f) => f.email).filter(Boolean).join(", ");
-  const aviso = encodeURIComponent(`¡Hola! Ya abrimos las inscripciones de ${cfg.nombre}: https://conexionteam.app${cfg.ruta}`); // COPY PROVISIONAL
+  const oculto = cursoOculto(cfg.slug);
+  // Con la página oculta, el link del aviso daría error: el WhatsApp se abre sin mensaje prellenado.
+  const aviso = oculto ? "" : encodeURIComponent(`¡Hola! Ya abrimos las inscripciones de ${cfg.nombre}: https://conexionteam.app${cfg.ruta}`); // COPY PROVISIONAL
 
   return (
     <>
-      <div className="row" style={{ margin: "10px 0 14px" }}>
-        {Object.values(CURSOS_EMBUDO).map((c) => <a key={c.slug} href={`/panel/workshop/espera?curso=${c.slug}`} className={`pill ${cfg.slug === c.slug ? "red" : ""}`}>{c.nombre}</a>)}
+      <div className="filtros" aria-label="Curso">
+        {Object.values(CURSOS_EMBUDO).map((c) => <a key={c.slug} href={`/panel/workshop/espera?curso=${c.slug}`} className={`pill ${cfg.slug === c.slug ? "red" : ""}`} aria-current={cfg.slug === c.slug ? "page" : undefined}>{c.nombre}{cursoOculto(c.slug) ? " · oculto" : ""}</a>)}
       </div>
+      {oculto && <div className="alert warn">La página de {cfg.nombre} está oculta al público (no abre). No avises a la lista todavía: el link no funcionaría.</div>}
       <h2>Lista de espera de {cfg.nombre}</h2>
       <p className="muted small" style={{ marginTop: -4 }}>
         {cfg.ventaAbierta ? "La venta está abierta." : "La venta está cerrada: la landing muestra «Próximamente» y este formulario."} {filas.length} {filas.length === 1 ? "persona" : "personas"} · {filas.filter((f) => f.email).length} con correo · {filas.filter((f) => f.whatsapp).length} con WhatsApp.
@@ -38,19 +42,19 @@ export default async function ListaEspera({ searchParams }: Props) {
           <textarea readOnly rows={3} defaultValue={correos} style={{ width: "100%", marginTop: 8 }} />
         </details>
       )}
-      <div className="table-wrap"><table>
+      <div className="table-wrap tarjetas"><table>
         <thead><tr><th>Persona</th><th>Contacto</th><th>Origen</th><th>Fecha</th></tr></thead>
         <tbody>
           {filas.length === 0 && <tr><td colSpan={4} className="muted">Todavía nadie se ha anotado.</td></tr>}
           {filas.map((f) => (
             <tr key={f.id}>
               <td><strong>{f.nombre || "—"}</strong></td>
-              <td>
+              <td data-label="Contacto">
                 {f.email && <div className="small">{f.email}</div>}
-                {f.whatsapp && <div className="small"><a href={`https://wa.me/${soloDigitos(f.whatsapp)}?text=${aviso}`} target="_blank" rel="noopener">{f.whatsapp}</a></div>}
+                {f.whatsapp && <div className="small"><a href={`https://wa.me/${soloDigitos(f.whatsapp)}${aviso ? `?text=${aviso}` : ""}`} target="_blank" rel="noopener">{f.whatsapp}</a></div>}
               </td>
-              <td className="small">{f.utm_source ?? "directo"}{f.utm_campaign ? ` · ${f.utm_campaign}` : ""}</td>
-              <td className="small">{fechaHora(f.created_at)}</td>
+              <td data-label="Origen" className="small">{f.utm_source ?? "directo"}{f.utm_campaign ? ` · ${f.utm_campaign}` : ""}</td>
+              <td data-label="Fecha" className="small">{fechaHora(f.created_at)}</td>
             </tr>
           ))}
         </tbody>

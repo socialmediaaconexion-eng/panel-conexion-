@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { requireSeller, esGestor } from "@/lib/auth";
-import { dinero, fechaHora, inicioDiaBogota, inicioMesBogota } from "@/lib/format";
+import { ESTADO_CITA_LABEL, dinero, fechaHora, inicioDiaBogota, inicioMesBogota } from "@/lib/format";
 
 export default async function Resumen() {
   const { seller, supabase } = await requireSeller();
@@ -26,14 +26,20 @@ export default async function Resumen() {
 
   return (
     <>
-      <h1>Resumen</h1>
+      <h1>Inicio</h1>
       <p className="muted">{gestor ? "Vista de todo el equipo." : "Tus leads, citas y ventas."}</p>
+      <div className="acciones-pagina">
+        <Link href="/panel/leads#nuevo-lead" className="btn">Agregar lead</Link>
+        <Link href="/panel/citas" className="btn ghost">Ver citas</Link>
+        {gestor && <Link href="/panel/cobros#nuevo-cobro" className="btn ghost">Crear cobro</Link>}
+        {gestor && <Link href="/panel/cobros?ver=consejo" className="btn ghost">Pagos de Consejo Real</Link>}
+      </div>
 
       <div className="grid" style={{ marginTop: 16 }}>
         <div className="card stat"><div className="n">{leadsHoy.count ?? 0}</div><div className="l">Leads nuevos hoy</div></div>
         <div className="card stat"><div className="n">{citasHoy.data?.length ?? 0}</div><div className="l">Citas activas hoy</div></div>
-        <div className="card stat"><div className="n">{dinero(cobradoUSD)}</div><div className="l">Cobrado este mes (USD)</div></div>
-        {gestor && <div className="card stat"><div className="n">{handoffs.count ?? 0}</div><div className="l">Ventas pendientes de pasar a entrega</div></div>}
+        <div className="card stat"><div className="n">{dinero(cobradoUSD)}</div><div className="l">Abonado en ventas este mes (USD)</div></div>
+        {gestor && <Link href="/panel/ventas" className="card stat stat-link"><div className="n">{handoffs.count ?? 0}</div><div className="l">Ventas pendientes de pasar a entrega →</div></Link>}
       </div>
 
       <h2>Alertas</h2>
@@ -49,7 +55,7 @@ export default async function Resumen() {
       )}
       {(huerfanos.data?.length ?? 0) > 0 && (
         <div className="card" style={{ marginBottom: 10 }}>
-          <span className="pill red">{huerfanos.data!.length}</span> leads sin dueño (no había vendedores activos cuando entraron).
+          <span className="pill red">{huerfanos.data!.length}</span> leads sin dueño (no había vendedores activos cuando entraron). Ábrelos y reasígnalos.
           <ul>{huerfanos.data!.slice(0, 8).map((l) => <li key={l.id}><Link href={`/panel/leads/${l.id}`}>{l.nombre}</Link> · {l.email}</li>)}</ul>
         </div>
       )}
@@ -62,9 +68,9 @@ export default async function Resumen() {
 
       <h2>Citas de hoy</h2>
       {(citasHoy.data?.length ?? 0) === 0 ? <p className="muted">No hay citas activas hoy.</p> : (
-        <div className="table-wrap"><table>
+        <div className="table-wrap tarjetas"><table>
           <thead><tr><th>Hora</th><th>Lead</th><th>Estado</th></tr></thead>
-          <tbody>{citasHoy.data!.map((c) => <tr key={c.id}><td>{fechaHora(c.start_at)}</td><td>{nombre(c.leads)}</td><td>{c.estado}</td></tr>)}</tbody>
+          <tbody>{citasHoy.data!.map((c) => <tr key={c.id}><td>{fechaHora(c.start_at)}</td><td data-label="Lead">{nombre(c.leads)}</td><td data-label="Estado"><span className="pill">{ESTADO_CITA_LABEL[c.estado] ?? c.estado}</span></td></tr>)}</tbody>
         </table></div>
       )}
     </>

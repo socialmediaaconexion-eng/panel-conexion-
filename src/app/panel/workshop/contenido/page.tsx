@@ -5,6 +5,7 @@ import { WORKSHOP } from "@/lib/workshop";
 import { configCurso, esCursoConocido } from "@/lib/cursos-embudo";
 import { fuenteVideo, recursosATexto, recursosDe } from "@/lib/video";
 import { Confirmar } from "../ui";
+import { cursoOculto } from "../oculto";
 import { borrarLeccion, borrarModulo, crearCurso, crearLeccion, crearModulo, guardarCurso, guardarLeccion, guardarModulo } from "../actions";
 
 export const dynamic = "force-dynamic";
@@ -60,8 +61,8 @@ export default async function ContenidoWorkshop({ searchParams }: Props) {
   return (
     <>
       {(cursos ?? []).length > 1 && (
-        <div className="row" style={{ margin: "10px 0" }}>
-          {(cursos ?? []).map((c) => <Link key={c.id} href={`/panel/workshop/contenido?curso=${c.id}`} className={`pill ${c.id === curso?.id ? "red" : ""}`}>{c.titulo}</Link>)}
+        <div className="filtros" aria-label="Curso">
+          {(cursos ?? []).map((c) => <Link key={c.id} href={`/panel/workshop/contenido?curso=${c.id}`} className={`pill ${c.id === curso?.id ? "red" : ""}`} aria-current={c.id === curso?.id ? "page" : undefined}>{c.titulo}{cursoOculto(c.slug) ? " · oculto" : ""}</Link>)}
         </div>
       )}
 
@@ -70,7 +71,7 @@ export default async function ContenidoWorkshop({ searchParams }: Props) {
       {curso && (
         <>
           <h2>Curso</h2>
-          <p className="muted small" style={{ marginTop: -4 }}>{total} lecciones · {minutos} min · {sinVideo} sin video · se ve en <Link href={`/curso/${curso.slug}`}>/curso/{curso.slug}</Link>{esCursoConocido(curso.slug) && <> y se vende en <Link href={configCurso(curso.slug).ruta}>{configCurso(curso.slug).ruta}</Link>{!configCurso(curso.slug).ventaAbierta && " (venta cerrada: lista de espera)"}</>}</p>
+          <p className="muted small" style={{ marginTop: -4 }}>{total} lecciones · {minutos} min · {sinVideo} sin video · se ve en <Link href={`/curso/${curso.slug}`}>/curso/{curso.slug}</Link>{esCursoConocido(curso.slug) && (cursoOculto(curso.slug) ? <> · su página de venta ({configCurso(curso.slug).ruta}) está oculta al público</> : <> y se vende en <Link href={configCurso(curso.slug).ruta}>{configCurso(curso.slug).ruta}</Link>{!configCurso(curso.slug).ventaAbierta && " (venta cerrada: lista de espera)"}</>)}</p>
           <div className="card">
             <ActionForm action={guardarCurso.bind(null, curso.id)} submit="Guardar curso" className="cobro-form">
               <div className="grid">

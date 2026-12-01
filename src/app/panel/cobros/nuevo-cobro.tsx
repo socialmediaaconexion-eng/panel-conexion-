@@ -1,24 +1,28 @@
 "use client";
 
 import { useActionState, useState } from "react";
+import { CONSEJO } from "@/lib/consejo-real-config";
 import { crearCobro } from "./actions";
 
-// Planes de Conexión (precios dados por Fernanda, 19-nov-2026).
+// Planes de Conexión (precios dados por Fernanda, 19-nov-2026) + Consejo Real (1-dic-2026).
+// El concepto «Consejo Real» debe quedar igual para que el cobro se etiquete como tal en el historial.
 const PLANES = [
-  { concepto: "Implementación sistema Conexión (pago único)", monto: "1800", moneda: "USD" },
-  { concepto: "Suscripción mensual: contenido, campañas y panel", monto: "1500", moneda: "USD" },
-  { concepto: "", monto: "", moneda: "USD" },
+  { boton: "Implementación · USD 1.800", concepto: "Implementación sistema Conexión (pago único)", monto: "1800", moneda: "USD" },
+  { boton: "Suscripción · USD 1.500", concepto: "Suscripción mensual: contenido, campañas y panel", monto: "1500", moneda: "USD" },
+  { boton: `Consejo Real · USD ${CONSEJO.precioUsd}`, concepto: CONSEJO.nombre, monto: String(CONSEJO.precioUsd), moneda: "USD" },
+  { boton: "Otro monto", concepto: "", monto: "", moneda: "USD" },
 ];
+const I_CONSEJO = 2;
 
-export function NuevoCobro() {
+export function NuevoCobro({ consejo = false }: { consejo?: boolean }) {
   const [estado, action, pending] = useActionState(crearCobro, null);
-  const [plan, setPlan] = useState(0);
+  const [plan, setPlan] = useState(consejo ? I_CONSEJO : 0);
   const p = PLANES[plan];
   return (
     <form action={action} className="card cobro-form" key={plan}>
-      <div className="row" style={{ gap: 8 }}>
-        {["Implementación · USD 1.800", "Suscripción · USD 1.500", "Otro monto"].map((l, i) => (
-          <button key={l} type="button" className={`pill-btn${plan === i ? " on" : ""}`} onClick={() => setPlan(i)}>{l}</button>
+      <div className="row" style={{ gap: 8 }} role="group" aria-label="Plan">
+        {PLANES.map((x, i) => (
+          <button key={x.boton} type="button" className={`pill-btn${plan === i ? " on" : ""}`} aria-pressed={plan === i} onClick={() => setPlan(i)}>{x.boton}</button>
         ))}
       </div>
       <div className="cotizar-grid">
@@ -31,9 +35,9 @@ export function NuevoCobro() {
           <select id="cb-moneda" name="moneda" defaultValue={p.moneda}><option>USD</option><option>COP</option></select>
         </label>
       </div>
-      {estado?.error && <div className="alert error">{estado.error}</div>}
-      {estado?.ok && <div className="alert ok">{estado.ok}</div>}
-      <button type="submit" disabled={pending}>{pending ? "Creando link…" : "Crear link de pago Bold"}</button>
+      {estado?.error && <div className="alert error" role="alert">{estado.error}</div>}
+      {estado?.ok && <div className="alert ok" role="status">{estado.ok}</div>}
+      <button type="submit" disabled={pending} aria-busy={pending}>{pending ? "Creando link…" : "Crear link de pago Bold"}</button>
     </form>
   );
 }

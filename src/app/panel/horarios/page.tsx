@@ -1,5 +1,6 @@
 import { requireSeller, esGestor } from "@/lib/auth";
 import { ActionForm } from "@/components/action-form";
+import { BotonConfirmar } from "@/components/boton-confirmar";
 import { DIAS } from "@/lib/format";
 import { agregarBloque, borrarBloque } from "./actions";
 
@@ -28,25 +29,25 @@ export default async function HorariosPage({ searchParams }: Props) {
               {(equipo.data ?? []).map((s) => <option key={s.id} value={s.id}>{s.nombre}</option>)}
             </select>
           </label>
-          <button type="submit" className="ghost">Ver</button>
+          <button type="submit" className="ghost">Ver horario</button>
         </form>
       )}
 
-      <div className="table-wrap"><table>
+      <div className="table-wrap tarjetas"><table>
         <thead><tr><th>Día</th><th>Desde</th><th>Hasta</th><th></th></tr></thead>
         <tbody>
-          {(bloques ?? []).length === 0 && <tr><td colSpan={4} className="muted">Sin bloques configurados.</td></tr>}
+          {(bloques ?? []).length === 0 && <tr><td colSpan={4} className="muted">Todavía no hay bloques. Agrega el primero abajo.</td></tr>}
           {(bloques ?? []).map((b) => (
             <tr key={b.id}>
-              <td>{DIAS[b.dia_semana]}</td><td>{b.hora_inicio.slice(0, 5)}</td><td>{b.hora_fin.slice(0, 5)}</td>
-              <td><form action={borrarBloque.bind(null, b.id)}><button type="submit" className="ghost">Quitar</button></form></td>
+              <td>{DIAS[b.dia_semana]}</td><td data-label="Desde">{b.hora_inicio.slice(0, 5)}</td><td data-label="Hasta">{b.hora_fin.slice(0, 5)}</td>
+              <td><BotonConfirmar action={borrarBloque.bind(null, b.id)} texto="Quitar bloque" enviando="Quitando…" pregunta={`¿Quitar el bloque del ${DIAS[b.dia_semana].toLowerCase()} de ${b.hora_inicio.slice(0, 5)} a ${b.hora_fin.slice(0, 5)}?`} /></td>
             </tr>
           ))}
         </tbody>
       </table></div>
 
       <h2>Agregar bloque</h2>
-      <ActionForm action={agregarBloque} submit="Agregar" className="inline">
+      <ActionForm action={agregarBloque} submit="Agregar bloque" className="inline">
         <input type="hidden" name="seller_id" value={sellerId} />
         <label htmlFor="dia">Día
           <select id="dia" name="dia_semana" defaultValue={1}>

@@ -1,34 +1,28 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
+import { itemActivo, menuPara, urlItem } from "./menu";
 
-const LINKS = [
-  { href: "/panel", label: "Resumen", gestor: false },
-  { href: "/panel/leads", label: "Leads", gestor: false },
-  { href: "/panel/citas", label: "Citas", gestor: false },
-  { href: "/panel/ventas", label: "Ventas", gestor: false },
-  { href: "/panel/horarios", label: "Horarios", gestor: false },
-  { href: "/panel/cotizaciones", label: "Cotizaciones", gestor: true },
-  { href: "/panel/cobros", label: "Cobros", gestor: true },
-  { href: "/panel/analitica", label: "Analítica", gestor: true },
-  { href: "/panel/workshop", label: "Workshop", gestor: true },
-  { href: "/panel/soporte", label: "Soporte", gestor: false },
-  { href: "/panel/equipo", label: "Equipo", gestor: true },
-];
-
+// Menú lateral (computador): agrupado por tareas, con la página abierta resaltada.
 export function Nav({ esGestor }: { esGestor: boolean }) {
   const path = usePathname();
+  const ver = useSearchParams().get("ver");
   return (
-    <>
-      {LINKS.filter((l) => !l.gestor || esGestor).map((l) => {
-        const active = l.href === "/panel" ? path === "/panel" : path.startsWith(l.href);
-        return (
-          <Link key={l.href} href={l.href} className={active ? "active" : undefined}>
-            {l.label}
-          </Link>
-        );
-      })}
-    </>
+    <nav className="menu" aria-label="Menú del panel">
+      {menuPara(esGestor).map((g) => (
+        <div key={g.titulo ?? "inicio"} className="menu-grupo">
+          {g.titulo && <div className="menu-titulo">{g.titulo}</div>}
+          {g.items.map((i) => {
+            const on = itemActivo(i, path, ver);
+            return (
+              <Link key={i.label} href={urlItem(i)} className={on ? "active" : undefined} aria-current={on ? "page" : undefined}>
+                {i.label}
+              </Link>
+            );
+          })}
+        </div>
+      ))}
+    </nav>
   );
 }

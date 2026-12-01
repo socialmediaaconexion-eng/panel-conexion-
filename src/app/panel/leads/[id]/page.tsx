@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { requireSeller, esGestor } from "@/lib/auth";
 import { ActionForm } from "@/components/action-form";
+import { BotonEnviar } from "@/components/boton-enviar";
 import { ETAPAS, ETAPA_LABEL, ESTADO_CITA_LABEL, dinero, fecha, fechaHora, waLink } from "@/lib/format";
 import { cambiarEtapa, guardarNotas, reasignar } from "../actions";
 import { agendarCita } from "../../citas/actions";
@@ -34,7 +35,7 @@ export default async function LeadDetalle({ params }: Props) {
 
   return (
     <>
-      <p className="small"><Link href="/panel/leads">← Leads</Link></p>
+      <p className="small"><Link href="/panel/leads">← Volver a Leads</Link></p>
       <h1>{lead.nombre}</h1>
       {lead.calificacion && <p><span className={"pill " + (lead.calificacion === "viable" ? "good" : "warn")}>{lead.calificacion === "viable" ? "Calificó: viable · diagnóstico 30 min + cotización" : "No calificó todavía · asesoría de regalo 20 min"}</span></p>}
       <div className="row muted">
@@ -48,7 +49,7 @@ export default async function LeadDetalle({ params }: Props) {
       {lead.respuestas && (
         <div className="card" style={{ marginTop: 18 }}>
           <h2 style={{ marginTop: 0 }}>Respuestas de la aplicación</h2>
-          <dl style={{ margin: 0, display: "grid", gridTemplateColumns: "max-content 1fr", gap: "4px 14px" }}>
+          <dl className="datos">
             {Object.keys(lead.respuestas as Record<string, string>).map((k) => [k, ETIQUETAS_RESPUESTA[k] ?? k]).map(([k, l]) => (
               <Fragment key={k}><dt className="muted">{l}</dt><dd style={{ margin: 0 }}>{(lead.respuestas as Record<string, string>)[k] || "—"}</dd></Fragment>
             ))}
@@ -56,7 +57,7 @@ export default async function LeadDetalle({ params }: Props) {
         </div>
       )}
 
-      <div className="grid" style={{ marginTop: 18 }}>
+      <div className="grid una-col-movil" style={{ marginTop: 18 }}>
         <div className="card">
           <h2 style={{ marginTop: 0 }}>Etapa</h2>
           <form action={cambiarEtapa.bind(null, id)} className="inline">
@@ -65,7 +66,7 @@ export default async function LeadDetalle({ params }: Props) {
                 {ETAPAS.map((e) => <option key={e} value={e}>{ETAPA_LABEL[e]}</option>)}
               </select>
             </label>
-            <button type="submit" className="ghost">Cambiar</button>
+            <BotonEnviar>Cambiar etapa</BotonEnviar>
           </form>
         </div>
         <div className="card">
@@ -87,7 +88,7 @@ export default async function LeadDetalle({ params }: Props) {
       <form action={guardarNotas.bind(null, id)} className="stack" style={{ maxWidth: 640 }}>
         <label htmlFor="notas" className="sr-only">Notas del lead</label>
         <textarea id="notas" name="notas" rows={4} defaultValue={lead.notas ?? ""} />
-        <div><button type="submit" className="ghost">Guardar notas</button></div>
+        <div><BotonEnviar>Guardar notas</BotonEnviar></div>
       </form>
 
       <h2>Citas</h2>
