@@ -9,7 +9,8 @@ import { StickyCta } from "@/components/landing/sticky-cta";
 import { AplicarModal } from "@/components/landing/aplicar-modal";
 import { SalidaAviso } from "@/components/landing/salida-aviso";
 import { TelVentas } from "@/components/landing/tel-ventas";
-import { Clientes, type Cliente } from "@/components/landing/clientes";
+import { Clientes } from "@/components/landing/clientes";
+import { CLIENTES, TRAYECTORIA } from "@/lib/autoridad";
 import { Ondas } from "@/components/landing/ondas";
 import { CambiosToggle } from "@/components/landing/cambios-toggle";
 
@@ -26,26 +27,10 @@ type Props = { searchParams: Promise<{ utm_source?: string; utm_campaign?: strin
 // Estructura de la "página corta" (la misma lógica del embudo VSL de Sinergéticos), con marca y copy de Conexión:
 // dolor → video → CTA · cambios antes/después · qué incluye · quién está detrás · objeciones · cierre · CTA fija.
 
-// Personas y marcas con las que ha trabajado Fernanda (dato dado por ella, 19-nov-2026).
-// Fotos de clientes (public/trayectoria/). Solo fotos reales enviadas por Fernanda, con permiso.
-// Mientras la lista esté vacía, la sección de fotos no se muestra.
-const CLIENTES: Cliente[] = [
-  { nombre: "Juan Ads", foto: "/trayectoria/juan-ads.jpg" },
-  { nombre: "María Elena Badillo", foto: "/trayectoria/maria-elena-badillo.jpg" },
-  { nombre: "Jorge Serratos", foto: "/trayectoria/jorge-serratos.jpg" },
-  { nombre: "Marco Lezama", foto: "/trayectoria/marco-lezama.jpg" },
-  { nombre: "Manuel de León", foto: "/trayectoria/manuel-de-leon.jpg" },
-  { nombre: "Dra. Diana y Dr. Camilo", foto: "/trayectoria/dra-diana-dr-camilo.jpg" },
-  { nombre: "Elizabet García Duque", foto: "/trayectoria/elizabet-garcia-duque.jpg" },
-];
+// Clientes y trayectoria: src/lib/autoridad.ts (compartidos con /consejo-real).
 
 // Valores de Conexión (dados por Fernanda, 20-nov-2026).
 const VALORES = ["Transparencia", "Resiliencia", "Comunicación", "Energía", "Sinergia", "Respeto", "Osadía"];
-
-const TRAYECTORIA = [
-  "Juan Ads", "María Elena Badillo", "Marco Lezama", "Jorge Serratos", "Manuel de León",
-  "Dra. Diana y Dr. Camilo", "Elizabet García Duque", "Adriana Vargas", "Empresas en España", "Marcas en todo el mundo",
-];
 
 const CAMBIOS = [
   ["Piezas sueltas: una página por aquí, un video por allá", "Un sistema conectado de punta a punta"],

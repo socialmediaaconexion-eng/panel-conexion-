@@ -1,6 +1,8 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { BarraReserva } from "./barra-reserva";
+import { Clientes } from "@/components/landing/clientes";
+import { CLIENTES, TRAYECTORIA } from "@/lib/autoridad";
 import { CONSEJO, WA_DUDA } from "@/lib/consejo-real-config";
 
 // Consejo Real · Estrategia de Marca y Ventas 1 a 1 con Fernanda Conde (Conexión). Aprobada por Fer el 1-dic-2026.
@@ -201,11 +203,19 @@ export default function ConsejoRealPage() {
         </div>
       </section>
 
-      <section className="lp-sec br-fer">
-        <h2 className="lp-h2">Hola, soy Fernanda Conde</h2>
-        <p>Dirijo Conexión Agency. Empecé en producción audiovisual en Medellín, entre luces, cámaras y guiones. Ahí aprendí que, si no captas la atención en 3 segundos, no existes.</p>
-        <p>Después pasé a los lanzamientos: medir qué video detiene a la gente, qué anuncio trae clientes y qué página vende. Estuve en lanzamientos que superaron los USD 100.000 en ventas.</p>
-        <p>Hoy construyo con IA las páginas de venta, los botones de pago y los paneles que usamos con nuestros clientes. Por eso, en la Sesión 2 no te explico la teoría: lo hacemos contigo en tu pantalla.</p>
+      <section className="lp-sec lp-tray">
+        <p className="eyebrow">Quién te guía · Fernanda Conde</p>
+        <h2 className="lp-h2">He estado detrás de marcas que venden</h2>
+        <p className="lp-sub">Producción audiovisual, lanzamientos de más de USD 100.000 en ventas y los sistemas con IA que hoy uso con mis clientes. Creadores, expertos, médicos y empresas en Latinoamérica, España y otros países.</p>
+        <Clientes clientes={CLIENTES} />
+        <div className="marquee marquee-mini" aria-hidden="true">
+          <div className="marquee-fila">
+            {[...TRAYECTORIA, ...TRAYECTORIA].map((n, i) => (
+              <span key={i} className="marquee-item">{n}<i>●</i></span>
+            ))}
+          </div>
+        </div>
+        <ul className="sr-only">{TRAYECTORIA.map((n) => <li key={n}>{n}</li>)}</ul>
       </section>
 
       <section className="lp-sec">
