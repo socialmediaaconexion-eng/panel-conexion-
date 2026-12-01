@@ -12,7 +12,7 @@ import { esCorreoDelEquipo, registrarEventoCurso } from "@/lib/workshop-acceso";
 // Cada landing tiene su server action que llama a esta función con su slug.
 export async function procesarCompra(slug: string, formData: FormData): Promise<string | null> {
   const cfg = configCurso(slug);
-  if (!cfg.ventaAbierta) return "Las inscripciones todavía no están abiertas. Déjanos tus datos en la lista de espera y te avisamos.";
+  if (!cfg.ventaAbierta) return cfg.avisoCerrado ?? "Las inscripciones todavía no están abiertas. Déjanos tus datos en la lista de espera y te avisamos.";
   const t = (k: string, n = 200) => String(formData.get(k) ?? "").trim().slice(0, n);
   if (t("empresa_web")) return null; // trampa para bots
   const nombre = t("nombre", 120);

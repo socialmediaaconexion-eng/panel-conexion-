@@ -1,7 +1,7 @@
 // Registro de embudos de cursos: lo que cambia entre ALMA y HOY SÍ (marca, ruta, eventos, tema, bandera de venta).
 // El flujo es el mismo para todos: landing → /comprar (país → moneda) → link de Bold → /gracias → activación
 // automática (cron o gracias) o manual (panel) → área del alumno /curso. Agregar un curso = agregar una entrada aquí.
-import { WORKSHOP } from "@/lib/workshop";
+import { WORKSHOP, ventaAlmaAbierta } from "@/lib/workshop";
 import { HOYSI } from "@/lib/hoysi";
 
 export type TemaCurso = "alma" | "hoysi";
@@ -21,13 +21,17 @@ export type ConfigCurso = {
   garantia: string;
   soporteWhatsapp: string;
   ventaAbierta: boolean;   // false = checkout cerrado (lista de espera)
+  avisoCerrado?: string;   // lo que se dice con la venta cerrada (por defecto: «todavía no están abiertas»)
 };
 
 export const CURSOS_EMBUDO: Record<string, ConfigCurso> = {
   [WORKSHOP.slug]: {
     slug: WORKSHOP.slug, nombre: WORKSHOP.nombre, marca: WORKSHOP.marca, ruta: "/workshop", embudo: WORKSHOP.embudo, prefijo: "workshop",
     tema: "alma", logo: "/logo-alma.png", refBold: "CXWS", paises: WORKSHOP.paises, notaCop: WORKSHOP.notaCop,
-    garantia: WORKSHOP.garantia, soporteWhatsapp: WORKSHOP.soporteWhatsapp, ventaAbierta: true,
+    garantia: WORKSHOP.garantia, soporteWhatsapp: WORKSHOP.soporteWhatsapp,
+    // Se calcula en cada lectura: abierta hasta el 31-dic-2026, 23:59 hora Colombia (WORKSHOP.cierreVenta).
+    get ventaAbierta() { return ventaAlmaAbierta(); },
+    avisoCerrado: WORKSHOP.ventaCerradaTexto,
   },
   [HOYSI.slug]: {
     slug: HOYSI.slug, nombre: HOYSI.nombre, marca: HOYSI.marca, ruta: HOYSI.ruta, embudo: HOYSI.embudo, prefijo: "hoysi",

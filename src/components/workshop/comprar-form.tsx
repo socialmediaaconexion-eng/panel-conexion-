@@ -31,7 +31,7 @@ export function ComprarForm({ accion, cop, usd, paises, inicial, notaCop }: {
       {pais && precio && (
         <div className="ws-resumen" aria-live="polite">
           <div><span className="muted small">Total · pago único</span><strong>{precio}</strong></div>
-          <span className="pill">{enCop ? `${notaCop} · PSE, Nequi o tarjeta` : "Tarjeta de crédito o débito · sin IVA"}</span>
+          <span className="pill">{enCop ? `${notaCop} · PSE, Nequi o tarjeta` : "Con tarjeta, en dólares, desde cualquier país"}</span>
         </div>
       )}
 
