@@ -20,7 +20,7 @@ export function fuenteVideo(url: string | null | undefined): FuenteVideo {
       id = m?.[1] ?? null;
     }
     if (id && /^[\w-]{6,20}$/.test(id)) {
-      return { tipo: "youtube", embed: `https://www.youtube-nocookie.com/embed/${id}?rel=0&modestbranding=1&playsinline=1` };
+      return { tipo: "youtube", embed: `https://www.youtube-nocookie.com/embed/${id}?rel=0&modestbranding=1&playsinline=1&enablejsapi=1` };
     }
     return { tipo: "ninguno" };
   }
