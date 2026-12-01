@@ -2,10 +2,10 @@
 
 import { useActionState } from "react";
 import { CamposRastreo } from "@/components/rastreo";
-import { comprarBrujula } from "../actions";
+import { comprarConsejo } from "../actions";
 
-export function FormBrujula() {
-  const [error, action, pending] = useActionState(comprarBrujula, null);
+export function FormConsejo() {
+  const [error, action, pending] = useActionState(comprarConsejo, null);
   return (
     <form action={action} className="embudo-form ws-compra" data-rastreo>
       <CamposRastreo />
@@ -19,7 +19,7 @@ export function FormBrujula() {
       </div>
       {error && <div className="alert error" role="alert">{error}</div>}
       <button type="submit" className="btn-big" disabled={pending}>{pending ? "Abriendo el pago…" : "Ir a pagar"}</button>
-      <p className="muted small" style={{ margin: 0, textAlign: "center" }}>El pago se hace en Bold, de forma segura. Al confirmarse, eliges la fecha de tu sesión.</p>
+      <p className="muted small" style={{ margin: 0, textAlign: "center" }}>El pago se hace en Bold, de forma segura. Al confirmarse, acordamos por WhatsApp las fechas de tus 2 sesiones.</p>
     </form>
   );
 }

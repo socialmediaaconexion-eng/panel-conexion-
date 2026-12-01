@@ -19,8 +19,8 @@ export function BarraReserva({ href }: { href: string }) {
   }, []);
   return (
     <div className={`sticky-cta${ver ? " ver" : ""}`} aria-hidden={!ver}>
-      <span>Brújula · USD 147</span>
-      <Link href={href} className="btn" data-evento="cta_brujula" tabIndex={ver ? 0 : -1}>Quiero mi Brújula</Link>
+      <span>Consejo Real · USD 147</span>
+      <Link href={href} className="btn" data-evento="cta_consejo" tabIndex={ver ? 0 : -1}>Quiero mi Consejo Real</Link>
     </div>
   );
 }
