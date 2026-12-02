@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 
 // Rastreo propio del embudo (sin cookies de terceros): sesión anónima por pestaña + UTMs de la primera visita.
 const UTM = ["utm_source", "utm_medium", "utm_campaign", "utm_content"] as const;
-const VISTA: Record<string, string> = { "/vsl": "vsl_vista", "/": "vsl_vista", "/aplicar": "aplicar_vista", "/agenda": "agenda_vista", "/gracias": "gracias_vista" };
+const VISTA: Record<string, string> = { "/vsl": "vsl_vista", "/": "vsl_vista", "/aplicar": "aplicar_vista", "/agenda": "agenda_vista", "/gracias": "gracias_vista", "/links": "links_vista", "/consejo-real": "consejo_vista" };
 
 function guardado(k: string) { try { return sessionStorage.getItem(k); } catch { return null; } }
 function guardar(k: string, v: string) { try { sessionStorage.setItem(k, v); } catch {} }

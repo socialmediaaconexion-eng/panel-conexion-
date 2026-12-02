@@ -1717,3 +1717,25 @@ label.check input { width: 18px; height: 18px; accent-color: var(--cx-acento); }
 }
 a.stat-link { display: block; text-decoration: none; color: inherit; }
 a.stat-link:hover { border-color: var(--cx-acento); }
+
+/* ── Link de la bio (/links) · marca Conexión ── */
+.lk { min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 48px 18px 32px; background: radial-gradient(circle at 50% -10%, rgba(224,20,31,.10), transparent 55%), var(--bg); }
+.lk-tope { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; margin-bottom: 26px; }
+.lk-logo { width: 84px; height: auto; }
+.lk-nombre { margin: 8px 0 0; font-size: 26px; letter-spacing: -0.02em; }
+.lk-bio { margin: 0; color: var(--muted); font-size: 14.5px; }
+.lk-lista { list-style: none; padding: 0; margin: 0; width: 100%; max-width: 480px; display: grid; gap: 14px; }
+.lk-boton { position: relative; display: flex; flex-direction: column; gap: 4px; padding: 20px 52px 20px 22px; border-radius: 22px; background: var(--surface); border: 1px solid var(--line); color: var(--fg); text-decoration: none; box-shadow: var(--shadow); transition: transform .2s ease, border-color .2s ease; }
+.lk-boton:hover { transform: translateY(-2px); border-color: var(--line-hover); }
+.lk-boton:focus-visible { outline: 3px solid var(--cx-acento); outline-offset: 3px; }
+.lk-boton strong { font-size: 17px; line-height: 1.25; }
+.lk-texto { font-size: 14px; color: var(--muted); line-height: 1.45; }
+.lk-etiqueta { align-self: flex-start; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; background: var(--cx-acento-tint); color: var(--cx-acento); }
+.lk-flecha { position: absolute; right: 20px; top: 50%; transform: translateY(-50%); font-size: 22px; color: var(--cx-acento); }
+.lk-alma .lk-etiqueta { background: rgba(184,146,74,.16); color: #8A6A2C; }
+.lk-alma .lk-flecha { color: #8A6A2C; }
+.lk-consejo { background: #0d0d0f; border-color: #0d0d0f; color: #fff; }
+.lk-consejo .lk-texto { color: rgba(255,255,255,.76); }
+.lk-consejo .lk-etiqueta { background: rgba(255,255,255,.12); color: #fff; }
+.lk-consejo .lk-flecha { color: #fff; }
+.lk-pie { margin-top: 28px; font-size: 13px; color: var(--muted); }

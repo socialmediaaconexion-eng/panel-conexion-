@@ -74,6 +74,17 @@ export default async function AnaliticaPage({ searchParams }: Props) {
   for (const e of vistasVsl) fila(e.utm_source).visitas++;
   for (const l of L) { const f = fila(l.utm_source); f.leads++; if (conCita.has(l.id)) f.agendas++; }
 
+  // ---- Link de la bio (/links): visitas y clics por destino (personas únicas) ----
+  const visitasLinks = ses("links_vista").size;
+  const destinosLinks = [
+    { nombre: "ALMA (curso)", n: ses("links_alma").size },
+    { nombre: "Consejo Real (consultoría)", n: ses("links_consejo").size },
+    { nombre: "Conexión (agencia)", n: ses("links_conexion").size },
+  ];
+  const clicsLinks = destinosLinks.reduce((t, d) => t + d.n, 0);
+  const consejoVistas = ses("consejo_vista").size;
+  const consejoClics = ses("cta_consejo").size;
+
   return (
     <>
       <h1>Analítica</h1>
@@ -112,6 +123,20 @@ export default async function AnaliticaPage({ searchParams }: Props) {
           })}
         </div>
         <div className="row muted small" style={{ justifyContent: "space-between" }}><span>{serieDias[0]}</span><span>máximo {maxDia} por día</span><span>{serieDias[serieDias.length - 1]}</span></div>
+      </div>
+
+      <h2>Link de la bio de Instagram</h2>
+      <p className="muted small" style={{ marginTop: -4 }}>conexionteam.app/links · personas únicas en el periodo</p>
+      <div className="grid">
+        <div className="card stat"><div className="n">{visitasLinks}</div><div className="l">Abrieron el link</div></div>
+        <div className="card stat"><div className="n">{pct(clicsLinks, visitasLinks)}</div><div className="l">Tocaron un botón ({clicsLinks})</div></div>
+        {destinosLinks.map((d) => (
+          <div key={d.nombre} className="card stat"><div className="n">{d.n}</div><div className="l">{d.nombre} · {pct(d.n, clicsLinks)} de los clics</div></div>
+        ))}
+      </div>
+      <div className="grid" style={{ marginTop: 12 }}>
+        <div className="card stat"><div className="n">{consejoVistas}</div><div className="l">Visitaron Consejo Real</div></div>
+        <div className="card stat"><div className="n">{pct(consejoClics, consejoVistas)}</div><div className="l">Tocaron «Quiero mi Consejo Real» ({consejoClics})</div></div>
       </div>
 
       <h2>Resultados comerciales</h2>
