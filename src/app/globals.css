@@ -1754,3 +1754,45 @@ a.stat-link:hover { border-color: var(--cx-acento); }
 .im-pagar { scroll-margin-top: 80px; }
 .im-pagar-caja { width: 100%; max-width: 560px; margin: 18px auto 0; padding: 24px; border-radius: 24px; background: var(--surface); border: 2px solid var(--cx-acento); box-shadow: var(--shadow); text-align: left; }
 .lp.brujula { --cx-texto-acento: var(--cx-acento); }
+
+/* ───────── /clase-alma: página de anuncios del VSL (una pantalla, oferta al llegar al precio) ───────── */
+.clase { min-height: 100svh; display: flex; flex-direction: column; background: radial-gradient(70% 420px at 50% 0, rgba(232,201,104,.20), transparent), #fffdf8; }
+.clase-main { flex: 1; width: 100%; max-width: 940px; margin: 0 auto; padding: 18px 16px 40px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; }
+.clase-main p { margin: 0; }
+.clase-logo { width: 92px; height: auto; }
+.clase-pildora { display: inline-flex; align-items: center; gap: 9px; padding: 7px 16px; border-radius: 99px; background: #fff; border: 1px solid #e2d4b2; font-size: 13px; font-weight: 600; color: #1b1a17; }
+.clase-pildora span { width: 8px; height: 8px; border-radius: 50%; background: #b8924a; }
+.clase-ante { font-size: clamp(13px, 1.9vw, 19px); color: #6b6457; text-wrap: balance; }
+.alma .clase-h1 { margin: 0; max-width: 30ch; font-size: clamp(27px, 4vw, 46px); font-weight: 700; line-height: 1.14; color: #1b1a17; text-wrap: balance; }
+.clase-h1 mark { padding: 0 .16em; border-radius: .14em; background: linear-gradient(135deg, #e8c968, #c9a24b); color: #1b1a17; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.clase-remate { font-size: clamp(15px, 2.2vw, 22px); font-weight: 600; color: #1b1a17; text-wrap: balance; }
+.clase-filtro { font-size: clamp(13px, 1.6vw, 16px); color: #6b6457; text-wrap: balance; }
+.clase-video { position: relative; width: 100%; aspect-ratio: 16 / 9; margin-top: 6px; border-radius: 16px; overflow: hidden; background: #1b1a17; border: 1px solid #e2d4b2; box-shadow: 0 30px 60px -34px rgba(120,92,30,.6); }
+.clase-video video, .clase-video img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.alma button.clase-toque, .alma button.clase-toque:hover { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; border-radius: 0; display: grid; place-items: center; background: none; box-shadow: none; transform: none; cursor: pointer; }
+.alma button.clase-toque:focus-visible { outline: 3px solid #e8c968; outline-offset: -4px; }
+.clase-sonido { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 14px 22px; border-radius: 14px; background: rgba(27,26,23,.9); border: 2px solid #e8c968; color: #e8c968; font-size: 15px; font-weight: 600; animation: clase-late 1.8s ease-in-out infinite; }
+.clase-sonido strong { color: #fffdf8; }
+.clase-sonido { align-self: end; margin-bottom: 22px; }
+@media (min-width: 900px) { .clase-h1 mark { white-space: nowrap; } }
+@media (max-width: 640px) { .clase-sonido { margin-bottom: 14px; padding: 8px 16px; gap: 0; font-size: 13px; } .clase-sonido svg { width: 28px; height: 28px; } }
+@keyframes clase-late { 50% { transform: scale(1.05); } }
+.clase-barra { position: absolute; left: 0; right: 0; bottom: 0; height: 5px; background: rgba(255,253,248,.25); pointer-events: none; }
+.clase-barra span { display: block; height: 100%; width: 0; background: #e8c968; }
+.clase-bajo { max-width: 56ch; font-size: 14px; color: #6b6457; text-wrap: balance; }
+.clase-oferta { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 18px; margin-top: 18px; animation: aparece .6s var(--ease) both; }
+.clase-oferta[hidden] { display: none; }
+.clase-puntos { list-style: none; width: 100%; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; text-align: left; font-size: 15px; }
+.clase-puntos li { display: flex; gap: 12px; align-items: flex-start; }
+.clase-puntos svg { flex-shrink: 0; color: #e8c968; }
+.clase-puntos strong { color: #fffdf8; }
+.clase-ref small { display: block; font-size: 12px; }
+.clase-nota { font-size: 12.5px; }
+.clase-avisos { list-style: none; width: 100%; max-width: 640px; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; text-align: left; font-size: 14.5px; color: #1b1a17; }
+.clase-avisos li { display: flex; gap: 12px; padding: 16px; border-radius: 16px; background: #fff; border: 1px solid #eee5d0; }
+.clase-avisos svg { flex-shrink: 0; color: #b8924a; }
+.clase-oferta .faq { max-width: 640px; margin: 0; }
+.clase-servicio a, .clase-pie a { color: #8a6a2c; font-weight: 600; }
+.clase-pie { padding: 20px 16px 28px; border-top: 1px solid #eee5d0; text-align: center; font-size: 12px; color: #6b6457; }
+.clase-pie p { max-width: 90ch; margin: 0 auto 6px; }
+@media (prefers-reduced-motion: reduce) { .clase-sonido, .clase-oferta { animation: none; } }
