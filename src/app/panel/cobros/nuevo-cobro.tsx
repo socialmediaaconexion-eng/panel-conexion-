@@ -8,11 +8,12 @@ import { crearCobro } from "./actions";
 // El concepto «Consejo Real» debe quedar igual para que el cobro se etiquete como tal en el historial.
 const PLANES = [
   { boton: "Implementación · USD 1.800", concepto: "Implementación sistema Conexión (pago único)", monto: "1800", moneda: "USD" },
+  { boton: "Implementación · cuota 2 de 2 · USD 900", concepto: "Implementación sistema Conexión · cuota 2 de 2", monto: "900", moneda: "USD" },
   { boton: "Suscripción · USD 1.500", concepto: "Suscripción mensual: contenido, campañas y panel", monto: "1500", moneda: "USD" },
   { boton: `Consejo Real · USD ${CONSEJO.precioUsd}`, concepto: CONSEJO.nombre, monto: String(CONSEJO.precioUsd), moneda: "USD" },
   { boton: "Otro monto", concepto: "", monto: "", moneda: "USD" },
 ];
-const I_CONSEJO = 2;
+const I_CONSEJO = 3;
 
 export function NuevoCobro({ consejo = false }: { consejo?: boolean }) {
   const [estado, action, pending] = useActionState(crearCobro, null);

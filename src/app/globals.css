@@ -1739,3 +1739,15 @@ a.stat-link:hover { border-color: var(--cx-acento); }
 .lk-consejo .lk-etiqueta { background: rgba(255,255,255,.12); color: #fff; }
 .lk-consejo .lk-flecha { color: #fff; }
 .lk-pie { margin-top: 28px; font-size: 13px; color: var(--muted); }
+
+/* ── Pago de la implementación (/implementacion) ── */
+.im-opciones { border: 0; padding: 0; margin: 0 0 6px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.im-legend { font-weight: 600; font-size: 14.5px; margin-bottom: 8px; padding: 0; }
+.im-opcion { position: relative; display: flex; flex-direction: column; gap: 4px; padding: 16px; border-radius: 16px; border: 2px solid var(--line); background: var(--surface); cursor: pointer; }
+.im-opcion input { position: absolute; opacity: 0; pointer-events: none; }
+.im-opcion.on { border-color: var(--cx-acento); box-shadow: 0 0 0 3px var(--cx-acento-tint); }
+.im-opcion:focus-within { outline: 3px solid var(--cx-acento); outline-offset: 2px; }
+.im-op-tit { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--cx-acento); }
+.im-op-precio { font-size: 22px; }
+.im-op-det { font-size: 13px; color: var(--muted); line-height: 1.4; }
+@media (max-width: 420px) { .im-opciones { grid-template-columns: 1fr; } }
