@@ -1769,6 +1769,7 @@ a.stat-link:hover { border-color: var(--cx-acento); }
 .clase-filtro { font-size: clamp(13px, 1.6vw, 16px); color: #6b6457; text-wrap: balance; }
 .clase-video { position: relative; width: 100%; aspect-ratio: 16 / 9; margin-top: 6px; border-radius: 16px; overflow: hidden; background: #1b1a17; border: 1px solid #e2d4b2; box-shadow: 0 30px 60px -34px rgba(120,92,30,.6); }
 .clase-video video, .clase-video img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.clase-yt, .clase-yt iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
 .alma button.clase-toque, .alma button.clase-toque:hover { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; border-radius: 0; display: grid; place-items: center; background: none; box-shadow: none; transform: none; cursor: pointer; }
 .alma button.clase-toque:focus-visible { outline: 3px solid #e8c968; outline-offset: -4px; }
 .clase-sonido { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 14px 22px; border-radius: 14px; background: rgba(27,26,23,.9); border: 2px solid #e8c968; color: #e8c968; font-size: 15px; font-weight: 600; animation: clase-late 1.8s ease-in-out infinite; }

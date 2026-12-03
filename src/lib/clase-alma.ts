@@ -2,10 +2,10 @@ import type { NombreIcono } from "@/components/workshop/icono";
 
 // Página de anuncios del VSL de ALMA (/clase-alma). Copy de copy-ofertas, 2-dic-2026. Las cifras de la oferta salen de WORKSHOP y de la base.
 export const CLASE_ALMA = {
-  // Dirección del VSL final (.mp4). El archivo es pesado: va en un servicio de video, no en public/.
-  video: process.env.NEXT_PUBLIC_CLASE_ALMA_VIDEO || null,
+  // VSL final: YouTube no listado (Fer, 3-dic-2026). Acepta también un .mp4 por la variable de entorno.
+  video: process.env.NEXT_PUBLIC_CLASE_ALMA_VIDEO || "https://youtu.be/TCmosmozZR4",
   poster: "/clase-alma-poster.jpg",
-  apareceEn: 448, // 7:28 del VSL v2: «Alma te va a costar nada más 74». Ajustar si cambia el corte final.
+  apareceEn: 437, // 7:17 del VSL v2 final: «Alma te va a costar nada más 74».
   seoTitulo: "ALMA: tu página con botón de pago, hecha con IA | Conexión",
   seoDescripcion: "25 lecciones cortas para armar con Claude, en tu computador y sin programar, tu página con botón de pago, 6 asistentes y tu CRM en el celular.",
   pildora: "Venta abierta hasta el 31 de diciembre",
