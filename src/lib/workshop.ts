@@ -309,7 +309,7 @@ export const WORKSHOP = {
   },
 
   // WhatsApp de soporte de la página de gracias (solo dígitos, con indicativo). Vacío = no se muestra. La landing no lo promete.
-  soporteWhatsapp: "",
+  soporteWhatsapp: "573044166768", // WhatsApp de soporte de las alumnas (Fer, 3-dic-2026).
 };
 
 // ¿Sigue abierta la venta de ALMA? (hasta el 31-dic-2026, 23:59 hora Colombia)
