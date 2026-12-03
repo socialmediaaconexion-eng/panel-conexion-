@@ -3,6 +3,7 @@ import { requireAlumno } from "@/lib/alumno";
 import { marcarPrimerAcceso } from "@/lib/workshop-acceso";
 import { salirCurso } from "../login/actions";
 import { Instalar } from "@/components/workshop/instalar";
+import { WORKSHOP } from "@/lib/workshop";
 
 export const dynamic = "force-dynamic";
 
@@ -16,13 +17,15 @@ export default async function AlumnoLayout({ children }: { children: React.React
         <Link href="/curso" className="alu-marca" aria-label="Mis cursos">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/logo-alma.png" alt="" />
-          <strong>Mis cursos</strong>
+          <span className="alu-marca-txt">Mis cursos</span>
         </Link>
         <details className="alu-menu">
-          <summary aria-label="Menú"><span className="m-avatar">{alumno.nombre.charAt(0).toUpperCase()}</span></summary>
+          <summary aria-label="Abrir menú"><span className="m-avatar">{alumno.nombre.charAt(0).toUpperCase()}</span></summary>
           <div className="alu-menu-hoja">
             <span className="muted small">{alumno.email}</span>
+            <Link href="/curso">Mis cursos</Link>
             <Link href="/curso/nueva-clave">Cambiar contraseña</Link>
+            {WORKSHOP.soporteWhatsapp && <a href={`https://wa.me/${WORKSHOP.soporteWhatsapp}`} target="_blank" rel="noopener noreferrer">Ayuda por WhatsApp</a>}
             <Instalar />
             <form action={salirCurso}><button type="submit" className="ghost small">Cerrar sesión</button></form>
           </div>

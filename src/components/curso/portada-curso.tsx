@@ -25,45 +25,59 @@ type Props = {
   demo?: boolean;
 };
 
+// «2 h 45 min», «45 min»: duración total del curso para la portada.
+const duracion = (min: number) => (min >= 60 ? `${Math.floor(min / 60)} h${min % 60 ? ` ${min % 60} min` : ""}` : `${min} min`);
+
 // Portada del curso (la misma en el área del alumno y en la demo): promesa, progreso, «Continuar donde quedaste»,
 // módulos en orden con su entregable, bonos, clínica en vivo y la tarjeta de implementación.
 export function PortadaCurso(p: Props) {
   const pct = p.total ? Math.round((p.hechas / p.total) * 100) : 0;
+  const modulosNumerados = p.modulos.filter((m) => m.numerado).length;
+  const minutos = p.modulos.reduce((t, m) => t + m.lecciones.reduce((s, l) => s + (l.duracion_min ?? 0), 0), 0);
   let n = 0;
 
   return (
     <>
       {p.volver && <Link href={p.volver.href} className="alu-volver">← {p.volver.texto}</Link>}
-      <header className="alu-portada">
-        {p.area && <p className="eyebrow" style={{ margin: 0 }}>Tu curso</p>}
-        <h1 className="alu-h1">{p.titulo}</h1>
-        {(p.area?.promesa || p.descripcion) && <p className="alu-promesa">{p.area?.promesa ?? p.descripcion}</p>}
-      </header>
-
-      {p.activa ? (
-        <section className="alu-card alu-avance" aria-label="Tu progreso">
-          <div className="alu-avance-cab">
-            <span><strong>{p.hechas}</strong> de {p.total} lecciones vistas</span>
-            <span className="alu-avance-pct">{pct}%</span>
-          </div>
-          <div className="alu-progreso" role="progressbar" aria-valuenow={p.hechas} aria-valuemin={0} aria-valuemax={p.total} aria-label={`Progreso: ${p.hechas} de ${p.total} lecciones`}>
-            <span style={{ width: `${pct}%` }} />
-          </div>
-          {p.siguiente && (
-            <>
-              <Link href={p.hrefLeccion(p.siguiente)} className="btn alu-btn-full">{p.hechas ? "Continuar donde quedaste" : "Empezar el curso"}</Link>
-              <p className="muted small" style={{ margin: 0 }}>Sigue: Lección {p.siguiente.numero} · {p.siguiente.titulo}</p>
-            </>
+      <div className={`alu-portada-wrap${p.area ? " con-area" : ""}`}>
+        <header className="alu-portada">
+          {p.area && <p className="eyebrow" style={{ margin: 0 }}>Tu curso</p>}
+          <h1 className="alu-h1">{p.titulo}</h1>
+          {(p.area?.promesa || p.descripcion) && <p className="alu-promesa">{p.area?.promesa ?? p.descripcion}</p>}
+          {p.area && p.total > 0 && (
+            <ul className="alu-datos" aria-label="Lo que tiene el curso">
+              <li><strong>{p.total}</strong> lecciones cortas</li>
+              {modulosNumerados > 0 && <li><strong>{modulosNumerados}</strong> módulos</li>}
+              {minutos > 0 && <li><strong>{duracion(minutos)}</strong> en total</li>}
+            </ul>
           )}
-          {p.venceAt && <p className="muted small" style={{ margin: 0 }}>Acceso hasta el {fecha(p.venceAt)}</p>}
-        </section>
-      ) : (
-        <div className="alu-card alu-vacio">
-          <strong>{p.vencida ? "Tu acceso a este curso venció" : "Este curso no está activo en tu cuenta"}</strong>
-          <p className="muted">{p.vencida ? "Escríbenos si quieres renovarlo. Mientras tanto puedes ver las lecciones de vista previa." : "Puedes ver las lecciones de vista previa. Para ver todo, compra el curso."}</p>
-          {!p.vencida && <Link href={p.rutaLanding} className="btn">Ver el taller</Link>}
-        </div>
-      )}
+        </header>
+
+        {p.activa ? (
+          <section className="alu-card alu-avance" aria-label="Tu progreso">
+            <div className="alu-avance-cab">
+              <span><strong>{p.hechas}</strong> de {p.total} lecciones vistas</span>
+              <span className="alu-avance-pct">{pct}%</span>
+            </div>
+            <div className="alu-progreso" role="progressbar" aria-valuenow={p.hechas} aria-valuemin={0} aria-valuemax={p.total} aria-label={`Progreso: ${p.hechas} de ${p.total} lecciones`}>
+              <span style={{ width: `${pct}%` }} />
+            </div>
+            {p.siguiente && (
+              <>
+                <Link href={p.hrefLeccion(p.siguiente)} className="btn alu-btn-full">{p.hechas ? "Continuar donde quedaste" : "Empezar el curso"}</Link>
+                <p className="alu-sigue"><span>Lo que sigue</span> Lección {p.siguiente.numero} · {p.siguiente.titulo}</p>
+              </>
+            )}
+            {p.venceAt && <p className="muted small" style={{ margin: 0 }}>Tienes acceso hasta el {fecha(p.venceAt)}</p>}
+          </section>
+        ) : (
+          <div className="alu-card alu-vacio">
+            <strong>{p.vencida ? "Tu acceso a este curso venció" : "Este curso no está activo en tu cuenta"}</strong>
+            <p className="muted">{p.vencida ? "Escríbenos si quieres renovarlo. Mientras tanto puedes ver las lecciones de vista previa." : "Puedes ver las lecciones de vista previa. Para ver todo, compra el curso."}</p>
+            {!p.vencida && <Link href={p.rutaLanding} className="btn">Ver el taller</Link>}
+          </div>
+        )}
+      </div>
 
       {p.activa && p.area && p.hechas === 0 && (
         <section className="alu-card alu-bienvenida" aria-label="Bienvenida">
@@ -78,7 +92,10 @@ export function PortadaCurso(p: Props) {
       )}
 
       <section className="alu-seccion" aria-labelledby="modulos">
-        <h2 id="modulos" className="alu-h2">Módulos</h2>
+        <div className="alu-seccion-cab">
+          <h2 id="modulos" className="alu-h2">Tus módulos</h2>
+          <p className="muted small" style={{ margin: 0 }}>Velos en orden. Cada módulo termina con algo tuyo construido.</p>
+        </div>
         <ol className="alu-modulos">
           {p.modulos.map((m) => {
             const num = m.numerado ? ++n : null;

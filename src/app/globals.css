@@ -1243,6 +1243,94 @@ label.ws-check { flex-direction: row; align-items: center; gap: 8px; font-size: 
 .alu-clave input { width: 100%; padding-right: 84px; }
 button.alu-clave-ver, button.alu-clave-ver:hover:not(:disabled) { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); background: transparent; color: var(--red-deep); box-shadow: none; padding: 6px 12px; font-size: 13px; font-weight: 600; margin: 0; }
 button.alu-clave-ver:hover:not(:disabled) { background: var(--surface-2); }
+/* ── Login y portada de ALMA (3-dic-2026): crema, oro y tinta; nada de rojo ── */
+/* Login: tarjeta centrada en el celular; en computador, panel de marca a la izquierda y tarjeta a la derecha. */
+.alu-login-col { display: flex; flex-direction: column; width: 100%; }
+.alu-login-lado { display: none; }
+.alu-login-cab { display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; margin-bottom: 6px; }
+.alu-login-cab h1 { margin: 2px 0 0; }
+.alu-login .public-card { padding: 34px 26px 26px; border-radius: 24px; }
+.alma .alu-login:not(.hoysi) .public-card { border: 1px solid transparent; background: linear-gradient(var(--surface), var(--surface)) padding-box, linear-gradient(180deg, #e8c968, var(--line) 45%) border-box; }
+.alu-login .public-card > .alu-login-logo, .alu-login .public-card > .embudo-logo { align-self: center; }
+.alu-login .alu-login-logo { margin: 0 0 16px; }
+.alma .alu-login h1 { font-size: 30px; line-height: 1.12; }
+.alma .alu-login label { font-size: 13px; font-weight: 500; color: var(--fg); gap: 6px; }
+.alma .alu-login input { min-height: 50px; font-size: 16px; background: var(--bg); border-color: var(--line-hover); }
+.alma .alu-login input::placeholder { color: #a39a88; }
+.alma .alu-login button[type=submit]:not(.ghost) { min-height: 52px; font-size: 15.5px; border-radius: 14px; }
+.alu-login button.alu-link { align-self: center; font-size: 14px; }
+.alu-login .alu-clave-ver { min-height: 38px; }
+.alu-login-ayuda { margin: 8px 0 0; padding-top: 14px; border-top: 1px solid var(--line); text-align: center; font-size: 13.5px; color: var(--muted); }
+.alu-login-ayuda a, .alma .alu-login-pie a { color: var(--red-deep); font-weight: 600; text-underline-offset: 3px; }
+.alu-login-pie { line-height: 1.7; }
+.alu-login-pie a { white-space: nowrap; }
+/* Avisos dentro del área (login y app): sin rojo. Error con ícono de tinta y borde dorado; «listo» con check dorado. */
+.alma .alu-login:not(.hoysi) .alert, .alma .alu-shell .alert { position: relative; margin: 4px 0; padding: 12px 14px 12px 44px; border-radius: 14px; font-size: 14px; line-height: 1.45; text-align: left; }
+.alma .alu-login:not(.hoysi) .alert::before, .alma .alu-shell .alert::before { position: absolute; left: 14px; top: 12px; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 700; line-height: 1; }
+.alma .alu-login:not(.hoysi) .alert.error, .alma .alu-shell .alert.error { background: #fbf4e6; color: var(--fg); border: 1px solid var(--line-hover); }
+.alma .alu-login:not(.hoysi) .alert.error::before, .alma .alu-shell .alert.error::before { content: "!"; background: var(--fg); color: var(--alma-oro-claro); }
+.alma .alu-login:not(.hoysi) .alert.ok, .alma .alu-shell .alert.ok { background: var(--cx-acento-tint); color: var(--fg); border: 1px solid transparent; }
+.alma .alu-login:not(.hoysi) .alert.ok::before, .alma .alu-shell .alert.ok::before { content: "✓"; background: var(--cx-acento); color: var(--fg); }
+@media (min-width: 960px) {
+  .alu-login.public:has(> .alu-login-lado) { max-width: 1100px; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 440px); align-items: center; justify-content: center; gap: 56px; padding: 56px 40px; }
+  .alu-login-lado { display: flex; flex-direction: column; justify-content: center; gap: 14px; min-height: 560px; padding: 56px 52px; border-radius: 32px; border: 1px solid var(--line); background: radial-gradient(110% 80% at 0% 0%, rgba(232,201,104,.32), transparent 60%), radial-gradient(90% 70% at 100% 100%, rgba(184,146,74,.14), transparent 60%), var(--surface-2); box-shadow: var(--shadow); }
+  .alu-login .alu-login-lado-logo { width: 200px; height: auto; margin: 0 0 18px; }
+  .alu-login-lado h2 { margin: 0; font-size: 44px; line-height: 1.06; max-width: 13ch; color: var(--fg); }
+  .alu-login-lado ul { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+  .alu-login-lado li { position: relative; padding-left: 36px; font-size: 15.5px; line-height: 1.45; color: var(--fg); max-width: 40ch; }
+  .alu-login-lado li::before { content: "✓"; position: absolute; left: 0; top: 0; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 700; background: var(--fg); color: var(--alma-oro-claro); }
+  .alu-login-lado ~ .alu-login-col .alu-login-logo { display: none; }
+  .alu-login .public-card { padding: 40px 36px 30px; }
+}
+
+/* Barra superior del área: de borde a borde, logo legible y menú con flecha. */
+.alma .alu-shell { max-width: none; }
+.alma .alu-top { padding-left: max(16px, calc((100% - 980px) / 2 + 24px)); padding-right: max(16px, calc((100% - 980px) / 2 + 24px)); background: color-mix(in srgb, var(--bg) 88%, transparent); }
+.alma .alu-main { width: 100%; max-width: 720px; margin: 0 auto; }
+.alma .alu-marca { gap: 12px; }
+.alma .alu-marca img { width: 86px; }
+@media (min-width: 900px) { .alma .alu-marca img { width: 100px; } }
+.alu-marca-txt { padding-left: 12px; border-left: 1px solid var(--line-hover); font-size: 13px; font-weight: 600; color: var(--muted); }
+.alma .alu-menu summary { display: flex; align-items: center; gap: 6px; padding: 3px; border-radius: 99px; }
+.alma .alu-menu summary::after { content: "▾"; font-size: 12px; color: var(--muted); padding-right: 6px; }
+.alma .alu-menu[open] summary, .alma .alu-menu summary:hover { background: var(--surface-2); }
+.alma .alu-menu .m-avatar { width: 36px; height: 36px; }
+.alma .alu-menu-hoja { gap: 2px; padding: 12px; }
+.alma .alu-menu-hoja > span { padding: 4px 10px 8px; border-bottom: 1px solid var(--line); margin-bottom: 4px; overflow-wrap: anywhere; }
+.alma .alu-menu-hoja a { padding: 10px; border-radius: 10px; color: var(--fg); }
+.alma .alu-menu-hoja a:hover { background: var(--surface-2); }
+.alma .alu-menu-hoja form { margin-top: 6px; }
+.alma .alu-menu-hoja form button { width: 100%; }
+
+/* Portada del curso: bloque de portada con la promesa y los datos del curso, y al lado (en computador) el progreso. */
+.alu-portada-wrap { display: flex; flex-direction: column; gap: 12px; }
+.alma .alu-portada-wrap.con-area .alu-portada { position: relative; overflow: hidden; gap: 10px; padding: 28px 22px 24px; border-radius: 24px; border: 1px solid var(--line); background: radial-gradient(120% 90% at 100% 0%, rgba(232,201,104,.30), transparent 55%), linear-gradient(180deg, var(--surface), var(--surface-2)); box-shadow: var(--shadow); }
+.alma .alu-portada-wrap.con-area .alu-portada::after { content: ""; position: absolute; right: -110px; bottom: -130px; width: 240px; height: 240px; border-radius: 50%; border: 1px solid rgba(184,146,74,.22); box-shadow: 0 0 0 26px rgba(184,146,74,.04), 0 0 0 27px rgba(184,146,74,.12); pointer-events: none; }
+.alma .alu-portada-wrap.con-area .alu-portada > * { position: relative; z-index: 1; }
+.alma .alu-portada-wrap.con-area .alu-h1 { font-size: clamp(42px, 10vw, 60px); line-height: 1; font-weight: 700; }
+.alma .alu-promesa { font-size: 16.5px; line-height: 1.5; max-width: 40ch; }
+.alu-datos { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 6px 0 0; }
+.alu-datos li { padding: 6px 12px; border-radius: 99px; background: var(--surface); border: 1px solid var(--line-hover); font-size: 13px; color: var(--muted); }
+.alu-datos strong { color: var(--fg); font-weight: 600; }
+.alma .alu-avance { padding: 20px; gap: 12px; }
+.alu-sigue { margin: 0; font-size: 13.5px; line-height: 1.4; color: var(--fg); }
+.alu-sigue span { display: block; margin-bottom: 2px; font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--red-deep); }
+.alu-seccion-cab { display: flex; flex-direction: column; gap: 2px; margin-top: 14px; }
+.alma .alu-h2 { font-size: 24px; }
+.alu-seccion-cab .alu-h2 { margin: 0; }
+/* Módulos y lecciones: insignia arriba, filas con respuesta al pasar el cursor y al tocar. */
+.alma .alu-mod-cab { align-items: flex-start; }
+.alma .alu-modulos > li { padding: 20px; transition: border-color .2s ease, box-shadow .2s ease; }
+.alma .alu-modulos > li:hover { border-color: var(--line-hover); box-shadow: var(--shadow); }
+.alma .alu-lec { padding-left: 8px; padding-right: 8px; transition: background-color .15s ease; }
+.alma a.alu-lec:hover, .alma a.alu-lec:active { background: var(--surface-2); }
+.alma a.alu-lec:focus-visible { outline: 2px solid var(--cx-acento); outline-offset: -2px; border-radius: 12px; }
+@media (min-width: 900px) {
+  .alma .alu-main:has(> .alu-portada-wrap) { max-width: 980px; padding: 32px 24px 56px; gap: 18px; }
+  .alu-portada-wrap.con-area { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 18px; align-items: stretch; }
+  .alma .alu-portada-wrap.con-area .alu-portada { justify-content: center; padding: 44px 40px; }
+  .alma .alu-portada-wrap .alu-avance { justify-content: center; padding: 28px; }
+}
 
 /* Planes: precio por mes (mes 1 a 1.800, desde el mes 2 con descuento) */
 .pl-precios .lp-h2 { max-width: 26ch; }

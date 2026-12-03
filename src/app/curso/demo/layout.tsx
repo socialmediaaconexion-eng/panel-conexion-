@@ -16,10 +16,10 @@ export default function DemoLayout({ children }: { children: React.ReactNode }) 
         <Link href="/curso/demo" className="alu-marca" aria-label="Demo del curso">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/logo-alma.png" alt="" />
-          <strong>Mis cursos</strong>
+          <span className="alu-marca-txt">Mis cursos</span>
         </Link>
         <details className="alu-menu">
-          <summary aria-label="Menú"><span className="m-avatar">{ALUMNA_DEMO.nombre.charAt(0)}</span></summary>
+          <summary aria-label="Abrir menú"><span className="m-avatar">{ALUMNA_DEMO.nombre.charAt(0)}</span></summary>
           <div className="alu-menu-hoja">
             <span className="muted small">{ALUMNA_DEMO.email}</span>
             <Link href="/curso/demo">Portada del curso</Link>
