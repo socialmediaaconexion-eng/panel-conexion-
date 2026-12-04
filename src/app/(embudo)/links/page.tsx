@@ -5,7 +5,7 @@ import { CLIENTES } from "@/lib/autoridad";
 // Cada botón lleva UTMs (instagram / bio / links) para que la venta se atribuya en cada embudo, y un data-evento
 // que el Rastreo registra en embudo_eventos (links_vista, links_alma, links_consejo, links_conexion, links_whatsapp).
 // Los resultados se ven en Panel → Analítica → «Link de la bio».
-// Foto de perfil: cuadro del reel de liderazgo de Fernanda (public/fer-perfil.jpg). Caras de clientes: src/lib/autoridad.ts.
+// Arriba va el logo de Conexión (Fer pidió no usar una foto suya sacada de video). Caras de clientes: src/lib/autoridad.ts.
 
 export const metadata: Metadata = {
   title: "Fernanda Conde · Conexión",
@@ -14,7 +14,6 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Fernanda Conde · Conexión",
     description: "Estratega digital y productora audiovisual. ALMA, Consejo Real y Conexión.",
-    images: ["/fer-perfil.jpg"],
   },
 };
 
@@ -53,13 +52,9 @@ export default function LinksPage() {
   return (
     <main className="lk">
       <header className="lk-tope">
-        <div className="lk-foto">
+        <div className="lk-foto lk-foto-logo">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/fer-perfil.jpg" alt="Fernanda Conde" width={112} height={112} />
-          <span className="lk-sello">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/logo-c-mark.png" alt="Conexión" width={22} height={22} />
-          </span>
+          <img src="/logo-3d.png" alt="Conexión" width={112} height={112} />
         </div>
         <h1 className="lk-nombre">Fernanda Conde</h1>
         <p className="lk-bio">Estratega digital y productora audiovisual</p>
@@ -103,8 +98,6 @@ export default function LinksPage() {
       </a>
 
       <footer className="lk-pie">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/logo-3d.png" alt="Conexión" width={96} height={96} loading="lazy" />
         <span>conexionteam.app</span>
       </footer>
     </main>
