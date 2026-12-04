@@ -80,6 +80,7 @@ export default async function AnaliticaPage({ searchParams }: Props) {
     { nombre: "ALMA (curso)", n: ses("links_alma").size },
     { nombre: "Consejo Real (consultoría)", n: ses("links_consejo").size },
     { nombre: "Conexión (agencia)", n: ses("links_conexion").size },
+    { nombre: "WhatsApp directo", n: ses("links_whatsapp").size },
   ];
   const clicsLinks = destinosLinks.reduce((t, d) => t + d.n, 0);
   const consejoVistas = ses("consejo_vista").size;

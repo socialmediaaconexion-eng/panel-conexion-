@@ -6,7 +6,7 @@ import { EVENTOS_NAVEGADOR_CURSOS } from "@/lib/cursos-embudo";
 const EVENTOS = new Set([
   "vsl_vista", "video_play", "video_25", "video_50", "video_75", "video_100", "cta_aplicar", "aplicar_vista", "agenda_vista", "gracias_vista",
   // Link de la bio (/links) y Consejo Real (/consejo-real).
-  "links_vista", "links_alma", "links_conexion", "links_consejo", "consejo_vista", "cta_consejo", "cta_consejo_duda",
+  "links_vista", "links_alma", "links_conexion", "links_consejo", "links_whatsapp", "consejo_vista", "cta_consejo", "cta_consejo_duda",
 ]);
 // Embudos de cursos (ALMA: workshop_*, HOY SÍ: hoysi_*): vista, video_play, cta, comprar y gracias.
 // checkout, pago, acceso y espera los registra solo el servidor.
