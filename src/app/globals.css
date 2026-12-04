@@ -1811,6 +1811,7 @@ a.stat-link:hover { border-color: var(--cx-acento); }
 .lk-tope { width: 100%; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 44px 20px 64px; background: radial-gradient(circle at 50% 0%, rgba(224,20,31,.28), transparent 60%), #0d0d0f; color: #fff; border-radius: 0 0 32px 32px; }
 .lk-foto { position: relative; width: 112px; height: 112px; border-radius: 50%; padding: 3px; background: linear-gradient(135deg, #E0141F, #C9A24E); box-shadow: 0 10px 30px rgba(224,20,31,.35); }
 .lk-foto img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; border: 3px solid #0d0d0f; display: block; }
+.lk-foto-logo img { object-fit: contain; background: #fff; padding: 10px; }
 .lk-sello { position: absolute; right: -2px; bottom: 2px; width: 34px; height: 34px; border-radius: 50%; background: #fff; border: 3px solid #0d0d0f; display: grid; place-items: center; }
 .lk-sello img { width: 22px; height: 22px; border: 0; border-radius: 0; object-fit: contain; }
 .lk-nombre { margin: 16px 0 2px; font-size: 27px; letter-spacing: -0.02em; color: #fff; }
