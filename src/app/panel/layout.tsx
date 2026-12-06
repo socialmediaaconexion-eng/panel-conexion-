@@ -1,9 +1,13 @@
 import { Suspense } from "react";
+import type { Metadata } from "next";
 import { requireSeller, esGestor, type Seller } from "@/lib/auth";
 import { logout } from "../login/actions";
 import { Nav } from "./nav";
 import { TemaToggle } from "@/components/tema-toggle";
 import { NavMovil } from "./nav-movil";
+
+// El panel del equipo nunca se indexa (además pide sesión).
+export const metadata: Metadata = { robots: { index: false, follow: false } };
 
 const ROL: Record<Seller["rol"], string> = { admin: "Admin", manager: "Manager", vendedor: "Vendedor" };
 const TIPO: Record<Seller["tipo"], string> = { closer: "Closer", setter: "Setter" };

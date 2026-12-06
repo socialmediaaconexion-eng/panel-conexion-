@@ -4,7 +4,7 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { waLink } from "@/lib/format";
 import { DURACION_POR_CALIFICACION, type Calificacion } from "@/lib/preguntas";
 
-export const metadata = { title: "Gracias — Conexión" };
+export const metadata = { title: "Gracias — Conexión", robots: { index: false, follow: false } };
 export const dynamic = "force-dynamic";
 
 type Props = { searchParams: Promise<{ lead?: string; t?: string }> };

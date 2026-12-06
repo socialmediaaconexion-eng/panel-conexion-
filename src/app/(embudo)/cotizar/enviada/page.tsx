@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-export const metadata = { title: "Cotización recibida — Conexión" };
+export const metadata = { title: "Cotización recibida — Conexión", robots: { index: false } };
 
 export default function CotizacionEnviada() {
   return (

@@ -18,6 +18,7 @@ const DESCRIPCION = "Implementamos tu sistema de captación con IA: landing, emb
 export const metadata: Metadata = {
   title: "Conexión — Sistemas de captación con IA para marcas boutique",
   description: DESCRIPCION,
+  alternates: { canonical: "https://conexionteam.app/vsl" },
   openGraph: { title: "Conexión — Tu sistema de captación con IA", description: DESCRIPCION, url: "https://conexionteam.app", siteName: "Conexión", locale: "es_CO", type: "website", images: [{ url: "/og.png", width: 1200, height: 630, alt: "Conexión — sistemas de captación con IA" }] },
   twitter: { card: "summary_large_image", images: ["/og.png"] },
 };

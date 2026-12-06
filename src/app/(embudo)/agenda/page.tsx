@@ -4,7 +4,7 @@ import { agendarLlamada } from "../actions";
 import { AgendaForm } from "./form";
 import { createAdminClient } from "@/lib/supabase/admin";
 
-export const metadata = { title: "Elige tu horario — Conexión" };
+export const metadata = { title: "Elige tu horario — Conexión", robots: { index: false, follow: false } };
 export const dynamic = "force-dynamic";
 
 type Props = { searchParams: Promise<{ lead?: string; t?: string }> };

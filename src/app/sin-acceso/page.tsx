@@ -1,5 +1,7 @@
 import { logout } from "../login/actions";
 
+export const metadata = { title: "Sin acceso — Conexión", robots: { index: false, follow: false } };
+
 export default function SinAcceso() {
   return (
     <main className="public">

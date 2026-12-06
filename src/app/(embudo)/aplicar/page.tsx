@@ -1,6 +1,7 @@
 import { AplicarForm } from "./form";
 
-export const metadata = { title: "¿Esto es para ti? — Conexión", description: "Cinco preguntas de un toque para saber si tu negocio está listo para un sistema de captación con IA." };
+// noindex: es el formulario de calificación (se llega desde los anuncios y las landings).
+export const metadata = { title: "¿Esto es para ti? — Conexión", description: "Cinco preguntas de un toque para saber si tu negocio está listo para un sistema de captación con IA.", robots: { index: false } };
 
 export default function AplicarPage() {
   return (
