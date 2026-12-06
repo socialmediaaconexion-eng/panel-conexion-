@@ -1,0 +1,34 @@
+# Conexión
+
+> Conexión es un equipo entre Colombia y México, fundado por Fernanda Conde, que hace con IA, y con criterio humano, la marca, los videos, las páginas y los paneles de otros negocios. Trabaja con terapeutas, psicólogas, coaches y marcas personales de Latinoamérica y de la comunidad latina de EE. UU. que venden por Instagram y WhatsApp. Todo el contenido está en español.
+
+Fernanda Conde es estratega digital y productora audiovisual, con más de 7 años de experiencia. Estudió cine y es la fundadora de Conexión.
+
+Conexión ofrece tres caminos: ALMA (un curso para hacerlo tú con Claude), Consejo Real (una consultoría 1 a 1 con Fernanda) y la implementación (el equipo de Conexión lo hace por ti).
+
+## ALMA: curso de marketing con IA y Claude
+
+- [ALMA by Conexión](https://conexionteam.app/workshop): con Claude, en tu computador y sin programar, armas tu equipo de marketing de 6 agentes de IA, tu página que cobra y tu CRM en el celular.
+- Formato: 25 lecciones cortas grabadas (de 2 a 10 minutos, unas 2 h 45 en total), que se ven desde el celular, y una clínica en vivo de 60 minutos cada mes. 12 meses de acceso.
+- Módulos A·L·M·A: Arquetipo (cómo suena tu marca), Landing (tu página que cobra, con WhatsApp y botón de pago de Bold, Hotmart o Stripe), Marca (tu imagen, tu foto y tu video) y Agentes (tu equipo de asistentes), más tu CRM en el celular.
+- Se construye en un computador con Windows o Mac, con Visual Studio Code y Claude Code. Se necesita Claude Pro (USD 20 al mes, se paga a Anthropic; ALMA no lo incluye).
+- Precio: USD 74, pago único, hasta el 31 de diciembre de 2026 a las 11:59 p. m., hora de Colombia. Garantía de 3 días.
+- Para quién es: personas que ofrecen un servicio con su nombre (terapia, coaching, asesoría, clases o consultoría). No está pensado para tiendas con muchos productos ni es un curso avanzado de anuncios.
+- ALMA es un taller educativo independiente de Conexión; no está afiliado a Anthropic.
+
+## Consejo Real: consultoría de marca y ventas 1 a 1
+
+- [Consejo Real](https://conexionteam.app/consejo-real): Estrategia de Marca y Ventas 1 a 1 con Fernanda Conde. Dos sesiones en vivo de 60 minutos («El Consejo» y «La Investidura», de 3 a 5 días después) en las que se revisa todo el camino de venta, del perfil a la pauta en Meta.
+- Entregables: un plan escrito de 90 días con la estrategia de pauta, la segmentación ajustada en Meta, Claude Code configurado con tu marca, tu bio, tu oferta en una frase, tu primer contenido y el texto de tu primer anuncio. Las sesiones quedan grabadas.
+- Precio: USD 147, pago único.
+
+## Conexión: implementación de sistemas de captación con IA
+
+- [Conexión](https://conexionteam.app/vsl): Conexión implementa tu sistema de captación con IA (landing, embudo, panel, videos y campañas), conectado y a tu medida.
+- [Cotizar un proyecto](https://conexionteam.app/cotizar): pide la cotización de tu sistema de captación, landing, embudo, panel, videos o campañas.
+- [Agendar un diagnóstico](https://conexionteam.app/aplicar): cinco preguntas cortas para saber si tu negocio está listo para un sistema de captación con IA.
+
+## Optional
+
+- [Términos y condiciones](https://conexionteam.app/terminos)
+- [Política de privacidad](https://conexionteam.app/privacidad)

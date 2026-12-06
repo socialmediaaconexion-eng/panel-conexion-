@@ -6,15 +6,24 @@ import { VideoVenta } from "@/components/workshop/video-venta";
 import { CtaFija } from "@/components/workshop/cta-fija";
 import { VistaUnaVez } from "@/components/workshop/vista";
 import { Icono } from "@/components/workshop/icono";
+import { SITIO, ID, ORGANIZACION, FERNANDA, SITIO_WEB, textoRespuesta, jsonLd } from "@/lib/seo";
 
 export const revalidate = 300; // el temario y el precio se leen de la base de datos; se refrescan cada 5 min
 
+// SEO (5-dic-2026): title ≤ 60 y description ≤ 155 caracteres, con lo que busca este público
+// («curso de marketing con IA», «curso de Claude en español», «agentes de IA para marketing», «página de ventas»).
+const URL_WS = `${SITIO}/workshop`;
+const TITULO_SEO = "Curso de marketing con IA y Claude en español | ALMA";
+const DESCRIPCION_SEO = "Curso de Claude en español para emprendedoras: sin programar armas tus agentes de IA para marketing, tu página de ventas que cobra y tu CRM.";
+const TITULO_OG = "ALMA: curso de marketing con IA y Claude, sin programar";
 const DESCRIPCION = WORKSHOP.descripcion;
+const IMAGEN_OG = { url: "/og-alma.png", width: 1200, height: 630, alt: "ALMA by Conexión: Dale ALMA a tu negocio con IA" };
 export const metadata: Metadata = {
-  title: `${WORKSHOP.marca} — Dale ALMA a tu negocio con IA`,
-  description: DESCRIPCION,
-  alternates: { canonical: "https://conexionteam.app/workshop" },
-  openGraph: { title: `${WORKSHOP.marca} — Dale ALMA a tu negocio con IA`, description: DESCRIPCION, url: "https://conexionteam.app/workshop", siteName: "Conexión", locale: "es_CO", type: "website" },
+  title: TITULO_SEO,
+  description: DESCRIPCION_SEO,
+  alternates: { canonical: URL_WS },
+  openGraph: { title: TITULO_OG, description: DESCRIPCION, url: URL_WS, siteName: "Conexión", locale: "es_CO", type: "website", images: [IMAGEN_OG] },
+  twitter: { card: "summary_large_image", title: TITULO_OG, description: DESCRIPCION, images: [IMAGEN_OG.url] },
 };
 
 // Copy final aprobado por Fer el 1-dic-2026, celular primero (S1 a S13 del documento):
@@ -47,6 +56,85 @@ export default async function WorkshopPage() {
   const referencia = valorReferencia();
   const abierta = ventaAlmaAbierta();
   const comprar = "/workshop/comprar";
+  // Preguntas frecuentes: la misma lista alimenta la sección visible y el FAQPage del JSON-LD (el texto coincide).
+  const faq = WORKSHOP.faq({ usd: precio, lecciones: nLecciones, meses });
+
+  // Datos estructurados (Course + FAQPage + Organization + Person) para Google y los buscadores de IA.
+  const precioUsd = t?.curso.precio_usd || 74; // respaldo: el precio de la oferta del 1-dic-2026 si la base no responde
+  const datos = {
+    "@context": "https://schema.org",
+    "@graph": [
+      ORGANIZACION,
+      FERNANDA,
+      SITIO_WEB,
+      {
+        "@type": "WebPage",
+        "@id": `${URL_WS}#pagina`,
+        url: URL_WS,
+        name: TITULO_SEO,
+        description: DESCRIPCION_SEO,
+        inLanguage: "es",
+        isPartOf: { "@id": ID.sitio },
+        about: { "@id": `${URL_WS}#curso` },
+        primaryImageOfPage: `${SITIO}${IMAGEN_OG.url}`,
+      },
+      {
+        "@type": "Course",
+        "@id": `${URL_WS}#curso`,
+        name: "ALMA: curso de marketing con IA y Claude",
+        alternateName: WORKSHOP.marca,
+        description: `${WORKSHOP.bajada} ${nLecciones} lecciones cortas grabadas, una clínica en vivo cada mes y ${meses ?? 12} meses de acceso. Módulos A·L·M·A: Arquetipo, Landing, Marca y Agentes, más tu CRM.`,
+        url: URL_WS,
+        image: `${SITIO}${IMAGEN_OG.url}`,
+        inLanguage: "es",
+        provider: { "@id": ID.organizacion },
+        author: { "@id": ID.fer },
+        isAccessibleForFree: false,
+        educationalLevel: "Principiante",
+        timeRequired: "PT2H45M",
+        coursePrerequisites: [
+          "Computador con Windows o Mac y conexión a internet",
+          "Suscripción a Claude Pro (USD 20 al mes, se paga a Anthropic)",
+        ],
+        teaches: [
+          "Definir el arquetipo y la voz de tu marca",
+          "Instalar Visual Studio Code y Claude Code y trabajar con Claude sin programar",
+          "Armar un equipo de 6 agentes de IA para marketing",
+          "Crear con IA una página de ventas con botón de pago (Bold, Hotmart o Stripe)",
+          "Crear tu mini manual de marca, tu video de 60 segundos y piezas para redes",
+          "Armar tu CRM en el celular",
+        ],
+        audience: { "@type": "Audience", audienceType: "Terapeutas, psicólogas, coaches y marcas personales de Latinoamérica y de la comunidad latina de EE. UU. que venden por Instagram y WhatsApp" },
+        syllabusSections: modulos.map((m) => ({ "@type": "Syllabus", name: m.titulo, description: m.haces, ...(m.minutos ? { timeRequired: `PT${m.minutos}M` } : {}) })),
+        offers: {
+          "@type": "Offer",
+          category: "Paid",
+          price: precioUsd,
+          priceCurrency: "USD",
+          availability: abierta ? "https://schema.org/InStock" : "https://schema.org/SoldOut",
+          validThrough: WORKSHOP.cierreVenta,
+          url: URL_WS,
+          seller: { "@id": ID.organizacion },
+        },
+        hasCourseInstance: {
+          "@type": "CourseInstance",
+          courseMode: "Online",
+          courseWorkload: "PT2H45M",
+          inLanguage: "es",
+          instructor: { "@id": ID.fer },
+          description: `${nLecciones} lecciones grabadas que ves a tu ritmo y una clínica en vivo de 60 minutos cada mes.`,
+        },
+      },
+      {
+        "@type": "FAQPage",
+        "@id": `${URL_WS}#preguntas`,
+        url: URL_WS,
+        inLanguage: "es",
+        isPartOf: { "@id": `${URL_WS}#pagina` },
+        mainEntity: faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: textoRespuesta(a) } })),
+      },
+    ],
+  };
   const H = () => <>{WORKSHOP.titular.antes} <span className="rojo">{WORKSHOP.titular.resaltado}</span> {WORKSHOP.titular.despues}</>;
   // Botón de compra: después del 31-dic-2026 (23:59 hora Colombia) dice «Venta cerrada» y no lleva a pagar.
   const Comprar = ({ texto = WORKSHOP.cta, clase = "btn btn-big" }: { texto?: string; clase?: string }) =>
@@ -57,6 +145,7 @@ export default async function WorkshopPage() {
 
   return (
     <div className="lp ws">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(datos) }} />
       <VistaUnaVez evento="workshop_vista" />
       <header className="lp-top">
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -238,7 +327,7 @@ export default async function WorkshopPage() {
         <p className="eyebrow">Preguntas frecuentes</p>
         <h2 className="lp-h2">Lo que más nos preguntan</h2>
         <div className="faq">
-          {WORKSHOP.faq({ usd: precio, lecciones: nLecciones, meses }).map(([q, a, enlace]) => (
+          {faq.map(([q, a, enlace]) => (
             <details key={q} className="faq-item">
               <summary><span className="ws-faq-q"><Icono nombre="help-circle" tamano={20} />{q}</span><span className="faq-mas" aria-hidden="true" /></summary>
               <div className="ws-faq-a">
