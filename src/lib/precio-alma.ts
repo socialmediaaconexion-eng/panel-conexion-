@@ -11,6 +11,7 @@ export type TramoAlma = {
   usd: number;
   pildora: string;
   nota: string;
+  etiqueta: string; // frase corta junto al precio en la landing
 };
 
 const TRAMOS: { hasta: string | null; tramo: TramoAlma }[] = [
@@ -19,6 +20,7 @@ const TRAMOS: { hasta: string | null; tramo: TramoAlma }[] = [
     tramo: {
       id: "lanzamiento", cop: 250_000, usd: 74,
       pildora: "Precio de lanzamiento · hasta el 30 de diciembre",
+      etiqueta: "Precio de lanzamiento hasta el 30 de diciembre",
       nota: "Precio de lanzamiento hasta el 30 de diciembre de 2026 a las 11:59 p. m., hora de Colombia. Desde el 1 de enero, ALMA queda en COP 500.000. Pagas una sola vez con Bold y entras a la sala de espera de ALMA: ya ves la bienvenida, y cada lección grabada te llega al correo cuando se libera.",
     },
   },
@@ -27,6 +29,7 @@ const TRAMOS: { hasta: string | null; tramo: TramoAlma }[] = [
     tramo: {
       id: "flash31", cop: 100_000, usd: 29,
       pildora: "Solo hoy, 31 de diciembre · COP 100.000",
+      etiqueta: "Solo hoy, 31 de diciembre",
       nota: "Precio de fin de año, solo hoy 31 de diciembre de 2026 hasta las 11:59 p. m., hora de Colombia. Mañana ALMA vuelve a COP 500.000. Pagas una sola vez con Bold y entras de inmediato a la sala de espera de ALMA.",
     },
   },
@@ -35,6 +38,7 @@ const TRAMOS: { hasta: string | null; tramo: TramoAlma }[] = [
     tramo: {
       id: "regular", cop: 500_000, usd: 149,
       pildora: "ALMA by Conexión · acceso por 12 meses",
+      etiqueta: "Tu precio",
       nota: "Pagas una sola vez con Bold y entras al área de ALMA con tu correo: las lecciones, las plantillas y los asistentes quedan disponibles 12 meses.",
     },
   },

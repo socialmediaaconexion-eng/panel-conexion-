@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { WORKSHOP, precioTexto, ventaAlmaAbierta, valorBonos, valorReferencia, leccionesConOferta } from "@/lib/workshop";
 import { temarioPublico } from "@/lib/cursos";
+import { tramoAlma } from "@/lib/precio-alma";
 import { VideoVenta } from "@/components/workshop/video-venta";
 import { CtaFija } from "@/components/workshop/cta-fija";
 import { VistaUnaVez } from "@/components/workshop/vista";
@@ -80,7 +81,7 @@ export default async function WorkshopPage() {
         <p className="ws-requisito"><Icono nombre="laptop" tamano={18} />{WORKSHOP.requisito}</p>
         <Comprar />
         <p className="ws-fecha"><Icono nombre="calendar" tamano={16} />
-          {abierta ? (precio ? `Precio de fin de año: ${precio} hasta el 31 de diciembre.` : WORKSHOP.avisoCierre) : WORKSHOP.ventaCerradaTexto}
+          {abierta ? (precio ? `${tramoAlma().etiqueta}: ${precio}.` : WORKSHOP.avisoCierre) : WORKSHOP.ventaCerradaTexto}
         </p>
       </section>
 
@@ -209,7 +210,7 @@ export default async function WorkshopPage() {
           </table>
           {precio && (
             <div className="ws-cuenta-precio">
-              <span>Tu precio hasta el 31 de diciembre</span>
+              <span>{tramoAlma().etiqueta}</span>
               <strong>{precio}</strong>
               <span>pago único</span>
             </div>

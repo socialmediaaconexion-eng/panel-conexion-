@@ -24,7 +24,7 @@ export const WORKSHOP = {
   // Venta abierta solo hasta el 31-dic-2026 a las 23:59 hora Colombia (UTC-5). Después, los botones dicen «Venta cerrada»
   // y /workshop/comprar no deja pagar (lo lee cursos-embudo.ts → ventaAbierta).
   cierreVenta: "2026-12-31T23:59:59-05:00",
-  avisoCierre: "Precio de fin de año hasta el 31 de diciembre.",
+  avisoCierre: "Precio de lanzamiento hasta el 30 de diciembre; el 31, solo ese día, precio especial.",
   ventaCerradaTexto: "La venta de ALMA cerró el 31 de diciembre de 2026.",
 
   // ── Valores de referencia (USD). Viven SOLO aquí y en `bonos`: los totales se calculan solos (bonos 491, referencia 735). ──
@@ -272,7 +272,7 @@ export const WORKSHOP = {
     ["¿Y si no me funciona?", "Tienes 3 días de garantía: si no es para ti, te devolvemos el 100 %. Y cada mes puedes traer tus dudas a la clínica en vivo."],
     ["¿Me garantizan clientes o ventas?", "No. Te garantizamos un método claro y las herramientas para armar tu sistema. Lo que pase después depende de tu oferta y de tu trabajo."],
     ["¿Cómo pago y cuándo entro?", `Con tarjeta de crédito o débito, en dólares, desde cualquier país. Es un pago único y seguro con Bold. Al confirmarse, te llegan tu usuario y tu contraseña al correo. Tienes ${p.meses ?? 12} meses de acceso.`],
-    ["¿Hasta cuándo puedo comprar?", "Hasta el 31 de diciembre de 2026 a las 11:59 p. m., hora de Colombia. Después se cierra la venta."],
+    ["¿Hasta cuándo puedo comprar?", "Cuando quieras: ALMA sigue a la venta. El precio de lanzamiento (COP 250.000 · USD 74) va hasta el 30 de diciembre de 2026; el 31 de diciembre, solo ese día, cuesta COP 100.000 · USD 29; y desde el 1 de enero de 2027 queda en COP 500.000 · USD 149. Horas de Colombia."],
     ["¿ALMA es de Anthropic?", "No. Es un taller independiente de Conexión que enseña a usar Claude."],
     ["¿Y si prefiero que me lo hagan?", "Conexión te lo implementa. Agenda una cita con el equipo y revisamos tu caso.", { href: "/aplicar?utm_source=alma&utm_medium=landing&utm_campaign=faq", texto: "Agendar una cita con nuestro equipo" }],
   ],

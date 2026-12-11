@@ -16,7 +16,7 @@ export const CLASE_ALMA = {
   filtro: "Solo te sirve si tienes computador (Windows o Mac) y quieres armarlo tú, con guía.",
   aviso: "Tu video ya comenzó",
   accion: "Toca aquí para escuchar",
-  bajoVideo: "Fernanda Conde te cuenta qué armas, qué incluye y cuánto cuesta. Cuando llega al precio, aquí aparece el botón para tomar uno de los 11 cupos de preventa.",
+  bajoVideo: "Fernanda Conde te cuenta qué armas, qué incluye y cuánto cuesta. Cuando llega al precio, aquí aparece el botón para entrar a ALMA.",
   oferta: {
     titulo: "Todo lo que recibes con ALMA",
     puntos: (p: { lecciones: number; bonos: number }): [NombreIcono, string, string][] => [
