@@ -25,6 +25,10 @@ export const MENU: GrupoMenu[] = [
     ],
   },
   {
+    titulo: "Marca",
+    items: [{ href: "/panel/contenidos", label: "Contenidos", gestor: true }],
+  },
+  {
     titulo: "Equipo",
     items: [
       { href: "/panel/horarios", label: "Horarios" },
