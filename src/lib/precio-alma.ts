@@ -30,7 +30,7 @@ const TRAMOS: { hasta: string | null; tramo: TramoAlma }[] = [
       id: "flash31", cop: 100_000, usd: 29,
       pildora: "Solo hoy, 31 de diciembre · COP 100.000",
       etiqueta: "Solo hoy, 31 de diciembre",
-      nota: "Precio de fin de año, solo hoy 31 de diciembre de 2026 hasta las 11:59 p. m., hora de Colombia. Mañana ALMA vuelve a COP 500.000. Pagas una sola vez con Bold y entras de inmediato a la sala de espera de ALMA.",
+      nota: "Precio de fin de año, solo hoy 31 de diciembre de 2026 hasta las 11:59 p. m., hora de Colombia. Desde mañana ALMA queda en COP 500.000. Pagas una sola vez con Bold y entras de inmediato a la sala de espera de ALMA.",
     },
   },
   {
