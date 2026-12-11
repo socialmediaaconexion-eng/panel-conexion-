@@ -1,4 +1,5 @@
 import "server-only";
+import { conPrecioVigente } from "@/lib/precio-alma";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { createAdminClient } from "@/lib/supabase/admin";
@@ -26,8 +27,10 @@ export async function procesarCompra(slug: string, formData: FormData): Promise<
   if (whatsapp.replace(/\D/g, "").length < 10) return "Escribe tu WhatsApp con el indicativo del país (por ejemplo, +57 300 000 0000).";
 
   const admin = createAdminClient();
-  const { data: curso } = await admin.from("cursos").select("id, titulo, precio_usd, precio_cop").eq("slug", cfg.slug).eq("activo", true).maybeSingle();
-  if (!curso) return "Este curso no está disponible en este momento.";
+  const { data: cursoDb } = await admin.from("cursos").select("id, titulo, precio_usd, precio_cop").eq("slug", cfg.slug).eq("activo", true).maybeSingle();
+  if (!cursoDb) return "Este curso no está disponible en este momento.";
+  // ALMA cobra el precio vigente por fecha (lanzamiento / flash del 31-dic / regular): ver precio-alma.ts.
+  const curso = conPrecioVigente(cfg.slug, cursoDb);
   // Solo se cobra en COP si el curso tiene precio_cop cargado; si no, todos pagan en USD con tarjeta.
   const moneda = monedaDePais(pais) === "COP" && Number(curso.precio_cop) > 0 ? "COP" : "USD";
   const monto = Number(moneda === "COP" ? curso.precio_cop : curso.precio_usd);

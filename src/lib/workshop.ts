@@ -313,7 +313,8 @@ export const WORKSHOP = {
 };
 
 // ¿Sigue abierta la venta de ALMA? (hasta el 31-dic-2026, 23:59 hora Colombia)
-export const ventaAlmaAbierta = (ahora: Date = new Date()) => ahora.getTime() <= new Date(WORKSHOP.cierreVenta).getTime();
+// Decisión de Fer (11-dic-2026): ALMA ya no cierra el 31-dic. La promo termina y desde el 1-ene sigue a precio regular (precio-alma.ts).
+export const ventaAlmaAbierta = () => true;
 
 // Lecciones de un módulo con los ajustes de la oferta (temarioOferta): suma la lección nueva si la base aún no la tiene.
 type ModuloMin = { orden: number; lecciones: { orden: number; titulo: string }[] };

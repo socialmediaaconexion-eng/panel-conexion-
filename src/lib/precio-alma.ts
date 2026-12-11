@@ -1,0 +1,55 @@
+// Precio de ALMA por fecha (decisión de Fer, 11-dic-2026), en hora de Colombia (UTC-5).
+// Cambia solo, sin tocar la base: lo leen la landing (temarioPublico) y el cobro de Bold (compra-curso).
+//   · hasta el 30-dic-2026 23:59  → COP 250.000 · USD 74  (precio de lanzamiento; el VSL dice 74)
+//   · 31-dic-2026, solo ese día   → COP 100.000 · USD 29  (flash de fin de año)
+//   · desde el 1-ene-2027         → COP 500.000 · USD 149 (precio regular)
+// COP es para compradores de Colombia (IVA incluido, PSE, Nequi o tarjeta); USD para el resto, con tarjeta.
+
+export type TramoAlma = {
+  id: "lanzamiento" | "flash31" | "regular";
+  cop: number;
+  usd: number;
+  pildora: string;
+  nota: string;
+};
+
+const TRAMOS: { hasta: string | null; tramo: TramoAlma }[] = [
+  {
+    hasta: "2026-12-31T00:00:00-05:00",
+    tramo: {
+      id: "lanzamiento", cop: 250_000, usd: 74,
+      pildora: "Precio de lanzamiento · hasta el 30 de diciembre",
+      nota: "Precio de lanzamiento hasta el 30 de diciembre de 2026 a las 11:59 p. m., hora de Colombia. Desde el 1 de enero, ALMA queda en COP 500.000. Pagas una sola vez con Bold y entras a la sala de espera de ALMA: ya ves la bienvenida, y cada lección grabada te llega al correo cuando se libera.",
+    },
+  },
+  {
+    hasta: "2027-01-01T00:00:00-05:00",
+    tramo: {
+      id: "flash31", cop: 100_000, usd: 29,
+      pildora: "Solo hoy, 31 de diciembre · COP 100.000",
+      nota: "Precio de fin de año, solo hoy 31 de diciembre de 2026 hasta las 11:59 p. m., hora de Colombia. Mañana ALMA vuelve a COP 500.000. Pagas una sola vez con Bold y entras de inmediato a la sala de espera de ALMA.",
+    },
+  },
+  {
+    hasta: null,
+    tramo: {
+      id: "regular", cop: 500_000, usd: 149,
+      pildora: "ALMA by Conexión · acceso por 12 meses",
+      nota: "Pagas una sola vez con Bold y entras al área de ALMA con tu correo: las lecciones, las plantillas y los asistentes quedan disponibles 12 meses.",
+    },
+  },
+];
+
+export function tramoAlma(ahora: Date = new Date()): TramoAlma {
+  for (const { hasta, tramo } of TRAMOS) {
+    if (!hasta || ahora.getTime() < new Date(hasta).getTime()) return tramo;
+  }
+  return TRAMOS[TRAMOS.length - 1].tramo;
+}
+
+/** Devuelve el curso con el precio vigente si es ALMA; cualquier otro curso queda igual. */
+export function conPrecioVigente<T extends { precio_usd: number | null; precio_cop: number | null }>(slug: string, curso: T, ahora: Date = new Date()): T {
+  if (slug !== "alma") return curso;
+  const t = tramoAlma(ahora);
+  return { ...curso, precio_usd: t.usd, precio_cop: t.cop };
+}

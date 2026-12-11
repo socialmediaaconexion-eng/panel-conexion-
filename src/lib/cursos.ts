@@ -1,5 +1,6 @@
 import "server-only";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { conPrecioVigente } from "@/lib/precio-alma";
 
 export type Curso = { id: string; slug: string; titulo: string; descripcion: string | null; precio_usd: number | null; precio_cop: number | null; meses_acceso: number | null; activo: boolean };
 export type LeccionResumen = { id: string; orden: number; titulo: string; duracion_min: number | null; vista_previa: boolean };
@@ -19,7 +20,8 @@ export async function temarioPublico(slug: string): Promise<{ curso: Curso; modu
   const modulos = ((mods ?? []) as ModuloResumen[])
     .map((m) => ({ ...m, lecciones: [...(m.lecciones ?? [])].sort(porOrden) }))
     .sort(porOrden);
-  return { curso: { ...curso, precio_usd: curso.precio_usd ? Number(curso.precio_usd) : null, precio_cop: curso.precio_cop ? Number(curso.precio_cop) : null }, modulos };
+  const base = { ...curso, precio_usd: curso.precio_usd ? Number(curso.precio_usd) : null, precio_cop: curso.precio_cop ? Number(curso.precio_cop) : null };
+  return { curso: conPrecioVigente(slug, base), modulos };
 }
 
 export const minutosTotales = (m: ModuloResumen[]) => m.reduce((t, x) => t + x.lecciones.reduce((s, l) => s + (l.duracion_min ?? 0), 0), 0);

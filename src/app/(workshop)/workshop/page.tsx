@@ -7,7 +7,7 @@ import { CtaFija } from "@/components/workshop/cta-fija";
 import { VistaUnaVez } from "@/components/workshop/vista";
 import { Icono } from "@/components/workshop/icono";
 
-export const revalidate = 300; // el temario y el precio se leen de la base de datos; se refrescan cada 5 min
+export const revalidate = 60; // el temario y el precio (por fecha, precio-alma.ts) se refrescan cada minuto
 
 const DESCRIPCION = WORKSHOP.descripcion;
 export const metadata: Metadata = {
