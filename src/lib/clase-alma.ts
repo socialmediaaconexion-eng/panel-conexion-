@@ -1,4 +1,5 @@
 import type { NombreIcono } from "@/components/workshop/icono";
+import { totalEmpezarUsd } from "@/lib/precio-alma";
 
 // Página de anuncios del VSL de ALMA (/clase-alma). Copy de copy-ofertas, 2-dic-2026. Las cifras de la oferta salen de WORKSHOP y de la base.
 export const CLASE_ALMA = {
@@ -33,7 +34,7 @@ export const CLASE_ALMA = {
   },
   faq: (precio: string): [string, string][] => [
     ["¿Necesito saber programar?", "No. Instalas todo paso a paso, pantalla por pantalla. Claude escribe el código y tú le das las instrucciones que te enseñamos."],
-    ["¿Cuánto cuesta empezar, en total?", `Unos USD 100: ${precio} de ALMA, una sola vez, y USD 20 al mes de Claude Pro. Tu dominio (.com) es opcional, desde unos USD 8 al año.`],
+    ["¿Cuánto cuesta empezar, en total?", `Unos USD ${totalEmpezarUsd()}: ${precio} de ALMA, una sola vez, y USD 20 al mes de Claude Pro. Tu dominio (.com) es opcional, desde unos USD 8 al año.`],
     ["¿Puedo hacerlo solo desde el celular?", "No. En el celular ves las lecciones y tu CRM. Para construir necesitas un computador con Windows o Mac."],
     ["¿Qué es la sala de espera?", `Es tu lugar en ALMA mientras se liberan las clases. Pagas hoy ${precio} y entras. Ya ves la bienvenida, y cada lección grabada te llega al correo cuando se libera.`],
     ["¿Las clases son en vivo?", "No. Las 25 lecciones son grabadas y las ves a tu ritmo, desde el celular. Lo único en vivo es la clínica mensual de 60 minutos para resolver dudas."],

@@ -1,6 +1,7 @@
 // Configuración y copy de ALMA by Conexión (el workshop low cost).
 // Fuente del copy: «ALMA_oferta_copy_2026-12-01.md» (versión final aprobada por Fer el 1-dic-2026), secciones 3 y 5.
 import type { NombreIcono } from "@/components/workshop/icono";
+import { totalEmpezarUsd } from "@/lib/precio-alma";
 // - Nombre, descripción, precios (USD y COP) y meses de acceso viven en la tabla `cursos` (Panel → Workshop → Contenido).
 // - Módulos y lecciones viven en `modulos` y `lecciones` (la landing los lee de la base de datos).
 // - Este archivo guarda el copy de la landing. Lo que depende de una decisión pendiente de Fer va con una bandera.
@@ -24,7 +25,6 @@ export const WORKSHOP = {
   // Venta abierta solo hasta el 31-dic-2026 a las 23:59 hora Colombia (UTC-5). Después, los botones dicen «Venta cerrada»
   // y /workshop/comprar no deja pagar (lo lee cursos-embudo.ts → ventaAbierta).
   cierreVenta: "2026-12-31T23:59:59-05:00",
-  avisoCierre: "Precio de lanzamiento hasta el 30 de diciembre; el 31, solo ese día, precio especial.",
   ventaCerradaTexto: "La venta de ALMA cerró el 31 de diciembre de 2026.",
 
   // ── Valores de referencia (USD). Viven SOLO aquí y en `bonos`: los totales se calculan solos (bonos 491, referencia 735). ──
@@ -135,7 +135,8 @@ export const WORKSHOP = {
   ctaFija: "ALMA · pago único",
 
   // Video de venta. Sube public/workshop-vsl.mp4 (16:9, H.264) y su portada, y cambia `listo` a true.
-  video: { src: "/workshop-vsl.mp4", poster: "/workshop-vsl-poster.jpg", listo: true, titulo: "Dale ALMA a tu negocio con IA" },
+  // 16-dic: el VSL viejo (workshop-vsl.mp4, v4.1 del 21-nov) decía USD 45; se usa el mismo VSL final de /clase-alma (YouTube).
+  video: { src: process.env.NEXT_PUBLIC_CLASE_ALMA_VIDEO || "https://youtu.be/TCmosmozZR4", poster: "/clase-alma-poster.jpg", listo: true, titulo: "Dale ALMA a tu negocio con IA" },
 
   // ── S2 · Para quién es ──
   paraQuien: {
@@ -227,7 +228,7 @@ export const WORKSHOP = {
   // ── S8 · La cuenta ──
   cuenta: {
     titulo: "Hagamos la cuenta",
-    empezar: "Para empezar, en total, unos USD 100:",
+    empezar: () => `Para empezar, en total, unos USD ${totalEmpezarUsd()}:`,
     empezarDetalle: (usd: string) => `${usd} de ALMA, USD 20 al mes de Claude Pro (se paga a Anthropic) y tu dominio desde unos USD 8 al año, que es opcional. Visual Studio Code y GitHub son gratis.`,
     comparacion: "Una agencia te cobra entre USD 1.000 y 5.000 por montarte esto, más una mensualidad. Con ALMA lo armas tú, y queda en tu carpeta.",
   },
@@ -245,7 +246,7 @@ export const WORKSHOP = {
   // ── S10 · Preguntas frecuentes ── (respuesta en texto o en lista; el tercer elemento, si viene, es un enlace)
   faq: (p: { usd: string | null; lecciones: number; meses: number | null }): [string, string | string[], { href: string; texto: string }?][] => [
     ["¿Cuánto cuesta empezar, en total?", [
-      "Unos USD 100.",
+      `Unos USD ${totalEmpezarUsd()}.`,
       `${p.usd ?? "El precio"} de ALMA, en un solo pago.`,
       "USD 20 al mes de Claude Pro, que se pagan a Anthropic.",
       "Tu dominio (.com), desde unos USD 8 al año. Es opcional.",
@@ -271,17 +272,13 @@ export const WORKSHOP = {
     ["¿El panel CRM del bono tiene costos extra?", "La guía usa GitHub, Supabase y Vercel, que tienen plan gratis para empezar. Si tu negocio crece, alguno puede pedirte un plan pago; la guía te dice cuándo."],
     ["¿Y si no me funciona?", "Tienes 3 días de garantía: si no es para ti, te devolvemos el 100 %. Y cada mes puedes traer tus dudas a la clínica en vivo."],
     ["¿Me garantizan clientes o ventas?", "No. Te garantizamos un método claro y las herramientas para armar tu sistema. Lo que pase después depende de tu oferta y de tu trabajo."],
-    ["¿Cómo pago y cuándo entro?", `Desde Colombia pagas en pesos con Wompi: tarjeta, PSE o Nequi. Desde otro país, con tarjeta. Es un pago único y seguro. Al confirmarse, te llegan tu usuario y tu contraseña al correo. Tienes ${p.meses ?? 12} meses de acceso.`],
+    ["¿Cómo pago y cuándo entro?", `Desde Colombia pagas en pesos con Wompi: tarjeta, PSE o Nequi. Desde otro país, con tarjeta. Es un pago único y seguro. Al confirmarse, recibes tu usuario y tu contraseña para entrar. Tienes ${p.meses ?? 12} meses de acceso.`],
     ["¿Hasta cuándo puedo comprar?", "Cuando quieras: ALMA sigue a la venta. El precio de lanzamiento (COP 250.000 · USD 74) va hasta el 30 de diciembre de 2026; el 31 de diciembre, solo ese día, cuesta COP 100.000 · USD 29; y desde el 1 de enero de 2027 queda en COP 500.000 · USD 149. Horas de Colombia."],
     ["¿ALMA es de Anthropic?", "No. Es un taller independiente de Conexión que enseña a usar Claude."],
     ["¿Y si prefiero que me lo hagan?", "Conexión te lo implementa. Agenda una cita con el equipo y revisamos tu caso.", { href: "/aplicar?utm_source=alma&utm_medium=landing&utm_campaign=faq", texto: "Agendar una cita con nuestro equipo" }],
   ],
 
-  // ── S11 · Urgencia real ──
-  urgencia: {
-    titulo: "La venta de ALMA se cierra el 31 de diciembre a las 11:59 p. m., hora de Colombia.",
-    texto: "Es el precio de fin de año. Después de esa hora, el botón de pago se apaga.",
-  },
+  // ── S11 · Fechas del precio ── El texto sale de avisoPrecioAlma() (precio-alma.ts). ALMA no cierra la venta (Fer, 11-dic).
 
   // ── S12 · Llamado a la acción y pie ──
   cierre: { titulo: "Si lo puedes imaginar, lo puedes crear.", texto: (n: number) => `Tu equipo de asistentes, tu página que cobra y tu CRM en el celular. En ${n} lecciones cortas, a tu ritmo.` },

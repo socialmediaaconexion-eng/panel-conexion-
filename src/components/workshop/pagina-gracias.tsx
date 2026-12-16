@@ -39,9 +39,9 @@ export async function PaginaGracias({ cfg, i, tx }: { cfg: ConfigCurso; i?: stri
         {monto > 0 && <PixelCompra id={id} valor={monto} moneda={moneda} />}
         <span className="typ-check" aria-hidden="true">✓</span>
         <h1 className="lp-h2">¡Listo! Ya tienes acceso</h1>
-        <p className="lp-lead">Te enviamos tu usuario y tu contraseña a <strong>{ocultar(email)}</strong>. Revisa también la carpeta de spam o promociones.</p>
+        <p className="lp-lead">Tu pago quedó confirmado. Tu usuario es <strong>{ocultar(email)}</strong> y tu contraseña te llega por correo o por WhatsApp. Si en unos minutos no la tienes, revisa spam o promociones y escríbenos.</p>
         <Link href={login} className="btn btn-big">Entrar a mi curso</Link>
-        {soporte && <p className="muted small">¿No te llegó el correo? <a href={soporte}>Escríbenos por WhatsApp</a></p>}
+        {soporte && <p className="muted small">¿No te llegó tu contraseña? <a href={soporte}>Escríbenos por WhatsApp</a> y te la enviamos.</p>}
       </main>
     );
   }

@@ -51,6 +51,22 @@ export function tramoAlma(ahora: Date = new Date()): TramoAlma {
   return TRAMOS[TRAMOS.length - 1].tramo;
 }
 
+/** Cuánto cuesta empezar, en USD: ALMA + 1 mes de Claude Pro (20) + dominio (8), redondeado a la decena. */
+export const totalEmpezarUsd = (t: TramoAlma = tramoAlma()) => Math.round((t.usd + 20 + 8) / 10) * 10;
+
+/** Línea del precio vigente y lo que viene después, para la sección de fechas y el resumen de compra. null = precio regular. */
+export function avisoPrecioAlma(t: TramoAlma = tramoAlma()): { titulo: string; texto: string } | null {
+  if (t.id === "regular") return null;
+  return {
+    titulo: t.id === "lanzamiento"
+      ? "Precio de lanzamiento: COP 250.000 · USD 74 hasta el 30 de diciembre, 11:59 p. m. hora de Colombia."
+      : "Solo hoy, 31 de diciembre: COP 100.000 · USD 29 hasta las 11:59 p. m. hora de Colombia.",
+    texto: t.id === "lanzamiento"
+      ? "El 31 de diciembre, solo ese día, cuesta COP 100.000 · USD 29. Desde el 1 de enero de 2027 queda en COP 500.000 · USD 149. ALMA sigue a la venta."
+      : "Desde mañana, 1 de enero de 2027, queda en COP 500.000 · USD 149. ALMA sigue a la venta.",
+  };
+}
+
 /** Devuelve el curso con el precio vigente si es ALMA; cualquier otro curso queda igual. */
 export function conPrecioVigente<T extends { precio_usd: number | null; precio_cop: number | null }>(slug: string, curso: T, ahora: Date = new Date()): T {
   if (slug !== "alma") return curso;

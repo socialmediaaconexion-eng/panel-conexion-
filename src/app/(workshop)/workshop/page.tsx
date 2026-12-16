@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { WORKSHOP, precioTexto, ventaAlmaAbierta, valorBonos, valorReferencia, leccionesConOferta } from "@/lib/workshop";
+import { avisoPrecioAlma } from "@/lib/precio-alma";
 import { temarioPublico } from "@/lib/cursos";
 import { tramoAlma } from "@/lib/precio-alma";
 import { VideoVenta } from "@/components/workshop/video-venta";
@@ -47,6 +48,7 @@ export default async function WorkshopPage() {
   const bonos = valorBonos();
   const referencia = valorReferencia();
   const abierta = ventaAlmaAbierta();
+  const aviso = avisoPrecioAlma();
   const comprar = "/workshop/comprar";
   const H = () => <>{WORKSHOP.titular.antes} <span className="rojo">{WORKSHOP.titular.resaltado}</span> {WORKSHOP.titular.despues}</>;
   // Botón de compra: después del 31-dic-2026 (23:59 hora Colombia) dice «Venta cerrada» y no lleva a pagar.
@@ -81,7 +83,7 @@ export default async function WorkshopPage() {
         <p className="ws-requisito"><Icono nombre="laptop" tamano={18} />{WORKSHOP.requisito}</p>
         <Comprar />
         <p className="ws-fecha"><Icono nombre="calendar" tamano={16} />
-          {abierta ? (precio ? `${tramoAlma().etiqueta}: ${precio}.` : WORKSHOP.avisoCierre) : WORKSHOP.ventaCerradaTexto}
+          {abierta ? (precio ? `${tramoAlma().etiqueta}: ${precio}.` : tramoAlma().etiqueta) : WORKSHOP.ventaCerradaTexto}
         </p>
       </section>
 
@@ -218,7 +220,7 @@ export default async function WorkshopPage() {
           <Comprar texto={precio ? `Quiero entrar a ALMA por ${precio}` : WORKSHOP.cta} />
         </div>
         <div className="ws-cuenta-notas">
-          <p><span className="ws-ico ws-ico-sm"><Icono nombre="receipt" tamano={18} /></span><span><strong>{WORKSHOP.cuenta.empezar}</strong> {WORKSHOP.cuenta.empezarDetalle(precio ?? "El precio")}</span></p>
+          <p><span className="ws-ico ws-ico-sm"><Icono nombre="receipt" tamano={18} /></span><span><strong>{WORKSHOP.cuenta.empezar()}</strong> {WORKSHOP.cuenta.empezarDetalle(precio ?? "El precio")}</span></p>
           <p><span className="ws-ico ws-ico-sm"><Icono nombre="scale" tamano={18} /></span><span>{WORKSHOP.cuenta.comparacion}</span></p>
         </div>
       </section>
@@ -251,15 +253,15 @@ export default async function WorkshopPage() {
         </div>
       </section>
 
-      {/* S11 · Urgencia real */}
-      <section className="lp-sec" id="cierre-venta">
-        <div className="ws-urgencia">
-          <span className="ws-ico"><Icono nombre="calendar" /></span>
-          {abierta
-            ? <p><strong>{WORKSHOP.urgencia.titulo}</strong> {WORKSHOP.urgencia.texto}</p>
-            : <p><strong>{WORKSHOP.ventaCerradaTexto}</strong></p>}
-        </div>
-      </section>
+      {/* S11 · Fechas reales del precio (desde el 1-ene no se muestra: queda el precio regular) */}
+      {aviso && (
+        <section className="lp-sec" id="cierre-venta">
+          <div className="ws-urgencia">
+            <span className="ws-ico"><Icono nombre="calendar" /></span>
+            <p><strong>{aviso.titulo}</strong> {aviso.texto}</p>
+          </div>
+        </section>
+      )}
 
       {/* S12 · Llamado a la acción */}
       <section className="lp-final">

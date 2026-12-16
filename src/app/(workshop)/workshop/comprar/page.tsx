@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { WORKSHOP, valorBonos } from "@/lib/workshop";
+import { avisoPrecioAlma } from "@/lib/precio-alma";
 import { configCurso } from "@/lib/cursos-embudo";
 import { PaginaComprar } from "@/components/workshop/pagina-comprar";
 import { Icono } from "@/components/workshop/icono";
@@ -22,12 +23,13 @@ export default async function ComprarPage({ searchParams }: Props) {
 
 // S14 del copy final: resumen de la oferta junto al formulario.
 function Resumen({ lecciones, meses }: { lecciones: number; meses: number | null }) {
+  const aviso = avisoPrecioAlma();
   return (
     <aside className="ws-resumen-oferta" aria-label="Lo que incluye ALMA">
       <p className="ws-resumen-tag">Incluye</p>
       <ul>{WORKSHOP.resumenCompra({ lecciones, bonos: valorBonos(), meses }).map((x) => <li key={x}><Icono nombre="check" tamano={18} />{x}</li>)}</ul>
       <p><Icono nombre="laptop" tamano={18} />{WORKSHOP.requisito}</p>
-      <p><Icono nombre="calendar" tamano={18} />{WORKSHOP.avisoCierre}</p>
+      {aviso && <p><Icono nombre="calendar" tamano={18} />{aviso.titulo}</p>}
       <p><Icono nombre="shield-check" tamano={18} />{WORKSHOP.garantia}</p>
     </aside>
   );
