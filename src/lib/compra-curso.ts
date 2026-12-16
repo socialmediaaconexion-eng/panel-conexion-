@@ -5,6 +5,10 @@ import { redirect } from "next/navigation";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { crearLinkBold, boldConfigurado } from "@/lib/bold";
 import { urlWompi, wompiConfigurado } from "@/lib/wompi";
+
+// Fer, 16-dic-2026: "tenemos problemas con Wompi, por ahora pon el carrito de Bold". Los cursos cobran SIEMPRE con Bold,
+// aunque estén las llaves de Wompi en Vercel. Para volver a Wompi en pesos, cambiar a true (y hacer una compra de prueba).
+const USAR_WOMPI_EN_CURSOS = false;
 import { COOKIE_INSCRIPCION, siteUrl, monedaDePais } from "@/lib/workshop";
 import { configCurso } from "@/lib/cursos-embudo";
 import { esCorreoDelEquipo, registrarEventoCurso } from "@/lib/workshop-acceso";
@@ -35,7 +39,7 @@ export async function procesarCompra(slug: string, formData: FormData): Promise<
   // ALMA cobra el precio vigente por fecha (lanzamiento / flash del 31-dic / regular): ver precio-alma.ts.
   const curso = conPrecioVigente(cfg.slug, cursoDb);
   // Solo se cobra en COP si el curso tiene precio_cop cargado; si no, todos pagan en USD con tarjeta.
-  const conWompi = wompiConfigurado() && Number(curso.precio_cop) > 0;
+  const conWompi = USAR_WOMPI_EN_CURSOS && wompiConfigurado() && Number(curso.precio_cop) > 0;
   const moneda = Number(curso.precio_cop) > 0 && (monedaDePais(pais) === "COP" || (conWompi && !boldConfigurado())) ? "COP" : "USD";
   const pasarela = moneda === "COP" && conWompi ? "wompi" : "bold";
   const monto = Number(moneda === "COP" ? curso.precio_cop : curso.precio_usd);
