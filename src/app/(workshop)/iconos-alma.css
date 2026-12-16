@@ -1,0 +1,78 @@
+/* Íconos de ALMA, versión futurista y elegante (Fer, 16-dic-2026: "los íconos se ven desactualizados… súper futurista… y elegante").
+   Baldosa de vidrio oscuro (como las tarjetas A·L·M·A), ícono en dorado neón con brillo, borde holográfico que gira
+   despacio y un destello que cruza cada tanto. Mismos íconos Lucide; solo cambia el estilo. Respeta "reducir movimiento". */
+@property --alma-giro {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.ws .ws-ico,
+.clase .ws-ico {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 14px;
+  border: 1.5px solid transparent;
+  color: #f6dc95;
+  background:
+    radial-gradient(120% 90% at 30% 15%, #2b2519 0%, #131216 55%, #0a0a0c 100%) padding-box,
+    conic-gradient(from var(--alma-giro), rgba(246,220,149,.95), rgba(169,123,39,.35) 22%, #fff6dc 45%, rgba(169,123,39,.35) 70%, rgba(246,220,149,.95)) border-box;
+  box-shadow:
+    0 0 0 1px rgba(246, 220, 149, 0.06),
+    0 10px 24px -10px rgba(169, 123, 39, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  animation: alma-giro 12s linear infinite;
+}
+
+/* Reflejo de vidrio arriba */
+.ws .ws-ico::before,
+.clase .ws-ico::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0) 45%);
+}
+
+/* Destello que cruza la baldosa cada tanto */
+.ws .ws-ico::after,
+.clase .ws-ico::after {
+  content: "";
+  position: absolute;
+  top: -20%;
+  bottom: -20%;
+  left: -60%;
+  width: 45%;
+  transform: skewX(-20deg) translateX(0);
+  background: linear-gradient(90deg, transparent, rgba(255, 246, 220, 0.26), transparent);
+  animation: alma-destello 8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  pointer-events: none;
+}
+
+.ws .ws-ico svg,
+.clase .ws-ico svg {
+  stroke-width: 2;
+  filter: drop-shadow(0 0 2px rgba(246, 220, 149, 0.7)) drop-shadow(0 0 8px rgba(212, 169, 79, 0.3));
+}
+
+.ws .ws-ico-sm,
+.clase .ws-ico-sm { border-radius: 10px; }
+.ws .ws-ico-lg,
+.clase .ws-ico-lg { border-radius: 18px; }
+
+/* Cada baldosa arranca en otro momento para que no brillen todas a la vez */
+.ws .ws-ico:nth-of-type(3n + 1)::after { animation-delay: 0.8s; }
+.ws .ws-ico:nth-of-type(3n + 2)::after { animation-delay: 2.3s; }
+
+@keyframes alma-giro { to { --alma-giro: 360deg; } }
+@keyframes alma-destello {
+  0%, 70% { transform: skewX(-20deg) translateX(0); opacity: 0; }
+  72% { opacity: 1; }
+  100% { transform: skewX(-20deg) translateX(420%); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ws .ws-ico, .clase .ws-ico, .ws .ws-ico::after, .clase .ws-ico::after { animation: none; }
+}
