@@ -37,7 +37,7 @@ export function ComprarForm({ accion, cop, usd, paises, inicial, notaCop }: {
 
       {error && <div className="alert error" role="alert">{error}</div>}
       <button type="submit" className="btn-big" disabled={pending || !pais}>{pending ? "Abriendo el pago…" : "Ir a pagar"}</button>
-      <p className="muted small" style={{ margin: 0, textAlign: "center" }}>El pago se hace en Bold, de forma segura. Al confirmarse, te llega el acceso a tu correo.</p>
+      <p className="muted small" style={{ margin: 0, textAlign: "center" }}>{enCop ? "Pagas en Wompi, de forma segura." : "El pago es seguro y en línea."} Al confirmarse, te llega el acceso a tu correo.</p>
     </form>
   );
 }

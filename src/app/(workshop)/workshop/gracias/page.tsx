@@ -11,9 +11,9 @@ export const metadata: Metadata = {
 };
 export const dynamic = "force-dynamic";
 
-type Props = { searchParams: Promise<{ i?: string }> };
+type Props = { searchParams: Promise<{ i?: string; id?: string }> };
 
 export default async function GraciasWorkshop({ searchParams }: Props) {
-  const { i } = await searchParams;
-  return <PaginaGracias cfg={configCurso(WORKSHOP.slug)} i={i} />;
+  const { i, id } = await searchParams;
+  return <PaginaGracias cfg={configCurso(WORKSHOP.slug)} i={i} tx={id} />;
 }

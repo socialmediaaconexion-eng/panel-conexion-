@@ -8,8 +8,8 @@ export const CLASE_ALMA = {
   apareceEn: 437, // 7:17 del VSL v2 final: «Alma te va a costar nada más 74».
   seoTitulo: "ALMA: tu página con botón de pago, hecha con IA | Conexión",
   seoDescripcion: "25 lecciones cortas para armar con Claude, en tu computador y sin programar, tu página con botón de pago, 6 asistentes y tu CRM en el celular.",
-  // Preventa (Fer, 3-dic-2026): 11 cupos, cierra el 31-dic, clases grabadas. Sin contador de «quedan»: no se cuenta en vivo.
-  pildora: "Preventa · Solo 11 cupos · Cierra el 31 de diciembre",
+  // Sin cupos (Fer, 15-dic-2026: no hay contador real). La píldora y la nota de la oferta salen del tramo de precio (precio-alma.ts).
+  pildora: "Precio de lanzamiento · hasta el 30 de diciembre",
   antetitulo: "Para quien vende terapia, coaching o asesoría por Instagram y WhatsApp",
   titular: { antes: "Arma con IA", resaltado: "tu página con botón de pago", despues: "y tu lista de clientes en el celular" },
   remate: "Tú pides con tus palabras. Claude escribe el código.",
@@ -27,7 +27,7 @@ export const CLASE_ALMA = {
       ["video", "Clínica en vivo cada mes:", "60 minutos para resolver tus dudas"],
       ["gift", `3 bonos por USD ${p.bonos}:`, "Panel CRM tipo Conexión, biblioteca de asistentes y diagnóstico de arquetipo"],
     ],
-    nota: "Preventa con solo 11 cupos. Pagas una sola vez con Bold y entras a la sala de espera de ALMA: ya ves la bienvenida, y cada lección grabada te llega al correo cuando se libera. La preventa cierra el 31 de diciembre de 2026 a las 11:59 p. m., hora de Colombia, o antes si se llenan los cupos.",
+    nota: "Pagas una sola vez y entras a la sala de espera de ALMA: ya ves la bienvenida, y cada lección grabada te llega al correo cuando se libera.",
     garantia: "Garantía de 3 días: si ALMA no es para ti, nos escribes y te devolvemos el 100 %.",
     requisitos: "Ves las lecciones en el celular, pero construyes en un computador con Windows o Mac y con Claude Pro (USD 20 al mes), que se paga aparte a Anthropic.",
   },
@@ -35,7 +35,7 @@ export const CLASE_ALMA = {
     ["¿Necesito saber programar?", "No. Instalas todo paso a paso, pantalla por pantalla. Claude escribe el código y tú le das las instrucciones que te enseñamos."],
     ["¿Cuánto cuesta empezar, en total?", `Unos USD 100: ${precio} de ALMA, una sola vez, y USD 20 al mes de Claude Pro. Tu dominio (.com) es opcional, desde unos USD 8 al año.`],
     ["¿Puedo hacerlo solo desde el celular?", "No. En el celular ves las lecciones y tu CRM. Para construir necesitas un computador con Windows o Mac."],
-    ["¿Qué es la sala de espera?", `Es tu lugar en ALMA mientras se liberan las clases. Pagas hoy ${precio} en preventa y apartas tu cupo. Ya ves la bienvenida, y cada lección grabada te llega al correo cuando se libera.`],
+    ["¿Qué es la sala de espera?", `Es tu lugar en ALMA mientras se liberan las clases. Pagas hoy ${precio} y entras. Ya ves la bienvenida, y cada lección grabada te llega al correo cuando se libera.`],
     ["¿Las clases son en vivo?", "No. Las 25 lecciones son grabadas y las ves a tu ritmo, desde el celular. Lo único en vivo es la clínica mensual de 60 minutos para resolver dudas."],
     ["¿Me garantizan clientes o ventas?", "No. Recibes un método claro y las herramientas para armar tu sistema. Lo que pase después depende de tu oferta y de tu trabajo."],
   ],

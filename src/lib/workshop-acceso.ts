@@ -2,6 +2,7 @@ import "server-only";
 import { randomInt } from "node:crypto";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { estadoLinkBold } from "@/lib/bold";
+import { estadoTransaccionWompi } from "@/lib/wompi";
 import { enviarEmail } from "@/lib/notificaciones";
 import { WORKSHOP, siteUrl } from "@/lib/workshop";
 import { configCurso, evento as eventoDe, type PasoEmbudo } from "@/lib/cursos-embudo";
@@ -158,13 +159,21 @@ export async function activarInscripcion(id: string, admin: Admin = createAdminC
 }
 
 // Consulta en Bold el link de una inscripción pendiente y la activa si ya está pagado.
-export async function verificarInscripcion(id: string, admin: Admin = createAdminClient()) {
-  const { data: i } = await admin.from("inscripciones").select("id, estado, cobro_id, cobros(id, bold_link, estado)").eq("id", id).maybeSingle();
+// Con Wompi, el estado lo escribe el webhook en el cobro; si llega txWompi (Wompi lo agrega al volver), se consulta directo.
+export async function verificarInscripcion(id: string, admin: Admin = createAdminClient(), txWompi?: string) {
+  const { data: i } = await admin.from("inscripciones").select("id, estado, cobro_id, cobros(id, bold_link, estado, monto)").eq("id", id).maybeSingle();
   if (!i) return null;
-  const cobro = (Array.isArray(i.cobros) ? i.cobros[0] : i.cobros) as { id: string; bold_link: string | null; estado: string } | null;
+  const cobro = (Array.isArray(i.cobros) ? i.cobros[0] : i.cobros) as { id: string; bold_link: string | null; estado: string; monto: number } | null;
   if (i.estado !== "pendiente_pago" || !cobro) return { estado: i.estado as string, pago: cobro?.estado ?? null };
 
   let pago = cobro.estado;
+  if (pago !== "pagado" && txWompi) {
+    const st = await estadoTransaccionWompi(txWompi, cobro);
+    if (st && st !== pago) {
+      pago = st;
+      await admin.from("cobros").update({ estado: st, error: null, actualizado_at: ahora(), ...(st === "pagado" ? { pagado_at: ahora() } : {}) }).eq("id", cobro.id).neq("estado", "pagado");
+    }
+  }
   if (pago !== "pagado" && cobro.bold_link) {
     const st = await estadoLinkBold(cobro.bold_link);
     if (st && st !== pago) {

@@ -26,7 +26,7 @@ export async function PaginaComprar({ cfg, accion, moneda, cerrado, resumen }: {
       <h1 className="embudo-h1">Entra a <em>{t?.curso.titulo || cfg.nombre}</em></h1>
       {abierto ? (
         <>
-          <p className="embudo-lead">Déjanos tus datos para crear tu acceso. Después pagas en Bold y te llega el usuario y la contraseña a tu correo.</p>
+          <p className="embudo-lead">Déjanos tus datos para crear tu acceso. Después pagas en línea y te llega el usuario y la contraseña a tu correo.</p>
           {resumen ? (
             <div className="ws-compra-grid">
               {resumen({ lecciones: totalLeccionesOferta(t?.modulos ?? []), meses: t?.curso.meses_acceso ?? null })}
