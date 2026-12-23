@@ -4,6 +4,8 @@ import { revalidatePath } from "next/cache";
 import { requireGestor } from "@/lib/auth";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { crearLinkBold, estadoLinkBold } from "@/lib/bold";
+import { rutaPagoWompi, wompiConfigurado } from "@/lib/wompi";
+import { siteUrl } from "@/lib/workshop";
 
 type Res = { error?: string; ok?: string } | null;
 
@@ -17,12 +19,21 @@ export async function crearCobro(_prev: Res, formData: FormData): Promise<Res> {
   if (!cliente_nombre || !concepto) return { error: "Escribe el nombre del cliente y el concepto." };
   if (!Number.isFinite(monto) || monto <= 0) return { error: "El monto debe ser mayor que cero." };
   const cliente_email = t("cliente_email", 160).toLowerCase() || null;
+  const wompi = t("pasarela") === "wompi";
+  if (wompi && !wompiConfigurado()) return { error: "Wompi todavía no está conectado. Usa Bold." };
+  if (wompi && moneda !== "COP") return { error: "Wompi solo cobra en pesos: cambia la moneda a COP y escribe el monto en pesos." };
 
   const admin = createAdminClient();
   const { data: cobro, error } = await admin.from("cobros")
     .insert({ creado_por: seller.id, cliente_nombre, cliente_email, cliente_telefono: t("cliente_telefono", 40) || null, concepto, moneda, monto, estado: "borrador" })
     .select("id").single();
   if (error || !cobro) return { error: "No se pudo guardar el cobro." };
+
+  if (wompi) {
+    const { error: e } = await admin.from("cobros").update({ url: `${siteUrl()}${rutaPagoWompi(cobro.id)}`, estado: "pendiente" }).eq("id", cobro.id);
+    revalidatePath("/panel/cobros");
+    return e ? { error: "No se pudo guardar el link de pago." } : { ok: "Link de pago de Wompi creado. Cópialo o envíalo por WhatsApp." };
+  }
 
   const r = await crearLinkBold({ monto, moneda, descripcion: `${concepto} · ${cliente_nombre}`, referencia: `CX-${cobro.id.slice(0, 8)}`, email: cliente_email });
   if (!r.ok) {

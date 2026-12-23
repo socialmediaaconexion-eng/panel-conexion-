@@ -1910,3 +1910,59 @@ a.stat-link:hover { border-color: var(--cx-acento); }
 .cont-n { font-family: var(--display); font-weight: 600; color: var(--red, #FC1E2A); }
 .cont-gancho { font-family: var(--display); font-size: 17px; font-weight: 600; line-height: 1.3; margin: 8px 0 4px; letter-spacing: -0.01em; }
 @media (max-width: 640px) { .cont-destacado { grid-template-columns: 1fr; } .cont-video { max-width: 260px; margin: 0 auto; } }
+
+/* Panel · Clientes: tareas por cliente */
+.cli-filtros { flex-wrap: wrap; gap: 8px; margin: 14px 0 16px; }
+.cli-filtros .pill { text-decoration: none; padding: 7px 14px; }
+.cli-dos { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); }
+.cli-dos h2, .cli h2 { margin: 0 0 8px; }
+.cli-dos ol, .cli-dos ul, .ev ul { margin: 0; padding-left: 20px; display: grid; gap: 8px; }
+.cli-foco { border-color: var(--red); }
+.cli { margin-top: 14px; }
+.cli:hover, .cli-dos .card:hover { transform: none; }
+.cli p { margin: 0 0 8px; max-width: 80ch; }
+.cli-cab { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.cli-cab h2 { margin: 0; }
+.cli-cab .pill { flex-shrink: 0; }
+.cli-tareas { list-style: none; margin: 12px 0 0; padding: 0; }
+.cli-tareas li { display: grid; grid-template-columns: 104px 1fr 190px; gap: 12px; align-items: start; padding: 10px 0; border-top: 1px solid var(--line); }
+.cli-tareas .pill { justify-self: start; white-space: nowrap; }
+.cli-tareas .ok .cli-que { color: var(--muted); }
+.cli-quien { color: var(--muted); font-size: 13px; text-align: right; overflow-wrap: anywhere; }
+.cli-proceso { margin-top: 4px; padding-top: 12px; border-top: 1px solid var(--line); }
+.cli-proceso summary { cursor: pointer; font-weight: 600; }
+.cli-proceso ol { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 8px; }
+.cli-proceso li { display: grid; grid-template-columns: 64px 1fr; gap: 12px; }
+.cli-proceso time { color: var(--red-deep); font-weight: 600; font-size: 14px; }
+.cli .cli-enlaces { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 12px 0 0; padding-top: 12px; border-top: 1px solid var(--line); font-size: 14px; }
+.ev-grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(min(290px, 100%), 1fr)); }
+.ev h2 { margin: 0 0 4px; }
+.ev p { margin: 0 0 12px; }
+.ev ul { font-size: 14px; }
+@media (max-width: 760px) {
+  .cli-tareas li { grid-template-columns: 1fr auto; gap: 6px 10px; }
+  .cli-que { grid-column: 1 / -1; grid-row: 2; }
+}
+
+/* Prospectos (22-dic-2026) */
+.pr-lista { display: grid; gap: 14px; margin-top: 14px; }
+.pr-cab { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.pr-cab h2 { margin: 0; font-size: 18px; }
+.pr-cab p { margin: 2px 0 0; }
+.pr-pills { display: flex; gap: 6px; flex-wrap: wrap; align-items: flex-start; }
+.pr-links { margin-top: 10px; gap: 8px; }
+.pr-links .btn.small { padding: 6px 12px; font-size: 13px; }
+.pr-det { margin-top: 10px; }
+.pr-det summary { cursor: pointer; font-weight: 600; font-size: 14px; }
+.pr-det dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 14px; margin: 10px 0 0; font-size: 14px; }
+.pr-det dt { font-weight: 600; color: var(--muted); }
+.pr-det dd { margin: 0; }
+.pr-msg { background: var(--surface-2); border-radius: 10px; padding: 8px 10px; white-space: pre-wrap; }
+.pr-seg { display: grid; grid-template-columns: minmax(140px, 180px) 1fr; gap: 8px 12px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); align-items: end; }
+.pr-seg-notas { grid-column: 1 / -1; }
+.pr-seg button { justify-self: start; }
+@media (max-width: 640px) {
+  .pr-seg { grid-template-columns: 1fr; }
+  .pr-det dl { grid-template-columns: 1fr; }
+  .pr-det dt { margin-top: 6px; }
+}

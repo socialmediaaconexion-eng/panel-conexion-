@@ -3,9 +3,12 @@ import { redirect } from "next/navigation";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { crearLinkBold, boldConfigurado } from "@/lib/bold";
 import { siteUrl } from "@/lib/workshop";
+import { rutaPagoWompi, wompiConfigurado } from "@/lib/wompi";
+import { copDeUsd, trmHoy } from "@/lib/trm";
 
 // Pago de la Implementación del Sistema de Captación (USD 1.800): pago único o 2 cuotas de USD 900.
-// Crea el cobro (visible en Panel → Cobros) con los datos del cliente y abre el checkout de Bold (tarjeta de crédito o débito).
+// Crea el cobro (visible en Panel → Cobros) con los datos del cliente y abre el checkout de Bold (USD, tarjeta)
+// o el de Wompi (pesos a la TRM de hoy: tarjeta, PSE, Nequi), según lo que elija.
 // La cuota 2 la envía Fer desde el panel (botón «Implementación · cuota 2 de 2») al día 15 de la implementación.
 export const OPCIONES_IMPL = {
   unico: { concepto: "Implementación sistema Conexión (pago único)", monto: 1800 },
@@ -25,6 +28,20 @@ export async function procesarPagoImplementacion(formData: FormData): Promise<st
   if (!nombre || !email || !whatsapp) return "Completa tu nombre, tu correo y tu WhatsApp.";
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return "Ese correo no parece válido. Revísalo.";
   if (whatsapp.replace(/\D/g, "").length < 10) return "Escribe tu WhatsApp con el indicativo del país (por ejemplo, +52 55 0000 0000).";
+
+  if (t("medio", 10) === "cop") {
+    if (!wompiConfigurado()) return "El pago en pesos no está disponible en este momento. Elige pagar en dólares o escríbenos.";
+    const trm = await trmHoy();
+    if (!trm) return "No pudimos consultar la tasa del dólar de hoy. Intenta de nuevo en un momento o paga en dólares.";
+    const { data: c } = await createAdminClient().from("cobros")
+      .insert({ cliente_nombre: nombre, cliente_email: email, cliente_telefono: whatsapp, concepto: `${o.concepto} · USD ${o.monto} a TRM ${trm}`, moneda: "COP", monto: copDeUsd(o.monto, trm), estado: "borrador" })
+      .select("id").single();
+    if (!c) return "No pudimos preparar tu pago. Intenta de nuevo en un momento.";
+    const ruta = rutaPagoWompi(c.id);
+    const { error: e } = await createAdminClient().from("cobros").update({ url: `${siteUrl()}${ruta}`, estado: "pendiente" }).eq("id", c.id);
+    if (e) return "No pudimos preparar tu pago. Intenta de nuevo en un momento.";
+    redirect(ruta);
+  }
   if (!boldConfigurado()) return "El pago en línea no está disponible en este momento. Escríbenos y te enviamos el link de pago.";
 
   const admin = createAdminClient();

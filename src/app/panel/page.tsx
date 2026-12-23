@@ -14,7 +14,7 @@ export default async function Resumen() {
   const [leadsHoy, citasHoy, ventasMes, vencidas, huerfanos, multiples, handoffs] = await Promise.all([
     supabase.from("leads").select("id", { count: "exact", head: true }).gte("created_at", inicioDia.toISOString()),
     supabase.from("citas").select("id, start_at, estado, leads(nombre)").gte("start_at", inicioDia.toISOString()).lt("start_at", finDia.toISOString()).in("estado", ["agendada", "reagendada"]).order("start_at"),
-    supabase.from("ventas").select("monto_abonado, moneda").gte("created_at", inicioMes.toISOString()),
+    gestor ? supabase.from("ventas").select("monto_abonado, moneda").gte("created_at", inicioMes.toISOString()) : Promise.resolve({ data: [] as { monto_abonado: number; moneda: string }[] }),
     supabase.from("citas").select("id, start_at, leads(nombre), sellers(nombre)").lt("end_at", ahora).in("estado", ["agendada", "reagendada"]).order("start_at"),
     gestor ? supabase.from("v_leads_huerfanos").select("id, nombre, email, created_at").order("created_at", { ascending: false }) : Promise.resolve({ data: [] }),
     gestor ? supabase.from("v_leads_multiples_duenos_hoy").select("*") : Promise.resolve({ data: [] }),
@@ -27,7 +27,7 @@ export default async function Resumen() {
   return (
     <>
       <h1>Inicio</h1>
-      <p className="muted">{gestor ? "Vista de todo el equipo." : "Tus leads, citas y ventas."}</p>
+      <p className="muted">{gestor ? "Vista de todo el equipo." : "Tus leads, citas y prospectos."}</p>
       <div className="acciones-pagina">
         <Link href="/panel/leads#nuevo-lead" className="btn">Agregar lead</Link>
         <Link href="/panel/citas" className="btn ghost">Ver citas</Link>
@@ -38,7 +38,7 @@ export default async function Resumen() {
       <div className="grid" style={{ marginTop: 16 }}>
         <div className="card stat"><div className="n">{leadsHoy.count ?? 0}</div><div className="l">Leads nuevos hoy</div></div>
         <div className="card stat"><div className="n">{citasHoy.data?.length ?? 0}</div><div className="l">Citas activas hoy</div></div>
-        <div className="card stat"><div className="n">{dinero(cobradoUSD)}</div><div className="l">Abonado en ventas este mes (USD)</div></div>
+        {gestor && <div className="card stat"><div className="n">{dinero(cobradoUSD)}</div><div className="l">Abonado en ventas este mes (USD)</div></div>}
         {gestor && <Link href="/panel/ventas" className="card stat stat-link"><div className="n">{handoffs.count ?? 0}</div><div className="l">Ventas pendientes de pasar a entrega →</div></Link>}
       </div>
 

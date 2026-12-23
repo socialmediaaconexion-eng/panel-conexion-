@@ -6,11 +6,25 @@ export type GrupoMenu = { titulo: string | null; items: ItemMenu[] };
 export const MENU: GrupoMenu[] = [
   { titulo: null, items: [{ href: "/panel", label: "Inicio" }] },
   {
+    titulo: "Clientes",
+    items: [
+      { href: "/panel/clientes", label: "Todos los clientes", gestor: true },
+      { href: "/panel/clientes", ver: "adriana", label: "Adriana", gestor: true },
+      { href: "/panel/clientes", ver: "elizabet", label: "Elizabet", gestor: true },
+      { href: "/panel/clientes", ver: "alex", label: "Alex", gestor: true },
+      { href: "/panel/clientes", ver: "abraham", label: "Abraham", gestor: true },
+      { href: "/panel/clientes", ver: "fredy", label: "Fredy", gestor: true },
+      { href: "/panel/clientes", ver: "francisco", label: "Francisco", gestor: true },
+      { href: "/panel/equipo-virtual", label: "Equipo virtual", gestor: true },
+    ],
+  },
+  {
     titulo: "Ventas",
     items: [
+      { href: "/panel/prospectos", label: "Prospectos" },
       { href: "/panel/leads", label: "Leads" },
       { href: "/panel/citas", label: "Citas" },
-      { href: "/panel/ventas", label: "Ventas" },
+      { href: "/panel/ventas", label: "Ventas", gestor: true },
       { href: "/panel/cobros", label: "Cobros", gestor: true },
       { href: "/panel/cotizaciones", label: "Cotizaciones", gestor: true },
       { href: "/panel/analitica", label: "Analítica", gestor: true },
@@ -34,6 +48,8 @@ export const MENU: GrupoMenu[] = [
       { href: "/panel/horarios", label: "Horarios" },
       { href: "/panel/soporte", label: "Soporte" },
       { href: "/panel/equipo", label: "Equipo", gestor: true },
+      { href: "/panel/comisiones", label: "Comisiones", gestor: true },
+      { href: "/panel/cuenta", label: "Mi cuenta" },
     ],
   },
 ];

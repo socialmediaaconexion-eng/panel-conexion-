@@ -2,11 +2,16 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { Clientes } from "@/components/landing/clientes";
 import { CLIENTES, TRAYECTORIA } from "@/lib/autoridad";
-import { FormImplementacion } from "./form";
+import { OPCIONES_IMPL } from "@/lib/implementacion";
+import { copDeUsd, trmHoy } from "@/lib/trm";
+import { wompiConfigurado } from "@/lib/wompi";
+import { FormImplementacion, type PagoCop } from "./form";
+
+export const revalidate = 3600; // la TRM cambia cada día
 
 // Página de confianza + pago de la Implementación del Sistema de Captación Conexión (USD 1.800, o 2 cuotas de USD 900).
 // Se envía a clientes que ya decidieron (no enlazada desde la landing): primero les da seguridad de lo que se entrega
-// (entregables, 30 días, garantía, quién está detrás, qué pasa después de pagar, pago seguro) y al final el pago con tarjeta en Bold.
+// (entregables, 30 días, garantía, quién está detrás, qué pasa después de pagar, pago seguro) y al final el pago con Bold (USD) o Wompi (COP).
 export const metadata: Metadata = {
   title: "Tu implementación con Conexión",
   description: "Tu sistema de captación con IA, implementado por Conexión en 30 días, con garantía de entrega.",
@@ -30,7 +35,7 @@ const SEMANAS = [
   ["Semana 4", "Anuncios y entrega", "Apruebas el video y los anuncios, y te entregamos todo funcionando."],
 ];
 const DESPUES = [
-  ["Al instante", "Bold te envía el comprobante de pago a tu correo."],
+  ["Al instante", "Te llega el comprobante de pago a tu correo."],
   ["En menos de 24 horas", "Te escribimos por WhatsApp para darte la bienvenida y fijar las fechas."],
   ["Esa misma semana", "Te enviamos el cuestionario (lo respondes por audio) y la lista de accesos."],
   ["Día 1", "Arrancamos la estrategia. Desde ahí ves el avance en cada entrega."],
@@ -44,7 +49,15 @@ const FAQ = [
   ["¿Me garantizan ventas?", "No, y desconfía de quien lo haga. Lo que garantizamos es entregarte el sistema completo, funcionando y medido con total transparencia."],
 ];
 
-export default function PagoImplementacion() {
+const FAQ_PESOS = ["¿Puedo pagar en pesos colombianos?", "Sí. Elige «En pesos colombianos» y pagas en Wompi con PSE, Nequi o tarjeta. Es el mismo precio en dólares, convertido a la tasa oficial (TRM) del día."];
+
+export default async function PagoImplementacion() {
+  let cop: PagoCop = null;
+  if (wompiConfigurado()) {
+    const trm = await trmHoy();
+    cop = { trm, unico: trm && copDeUsd(OPCIONES_IMPL.unico.monto, trm), cuota1: trm && copDeUsd(OPCIONES_IMPL.cuota1.monto, trm) };
+  }
+  const faq = cop ? [FAQ[0], FAQ_PESOS, ...FAQ.slice(1)] : FAQ;
   return (
     <div className="lp brujula">
       <header className="lp-top">
@@ -69,7 +82,7 @@ export default function PagoImplementacion() {
           <article className="br-card"><span className="br-ico" aria-hidden="true">💳</span><h3>Pago único <small>USD 1.800</small></h3><p>Un solo pago hoy y queda todo cubierto.</p></article>
           <article className="br-card"><span className="br-ico" aria-hidden="true">🗓️</span><h3>2 cuotas <small>2 × USD 900</small></h3><p>USD 900 hoy para arrancar y USD 900 al día 15 de la implementación. La segunda te llega por WhatsApp con su link de pago.</p></article>
         </div>
-        <p className="br-entre"><span aria-hidden="true">🔒</span> <b>Con tarjeta de crédito o débito</b>, desde cualquier país, en el pago seguro de Bold. ¿Prefieres transferencia u otra forma? Escríbenos y lo resolvemos.</p>
+        <p className="br-entre"><span aria-hidden="true">🔒</span> <b>Con tarjeta de crédito o débito</b>, desde cualquier país, en el pago seguro de Bold{cop ? ", o en pesos colombianos con Wompi (PSE, Nequi o tarjeta)" : ""}. ¿Prefieres transferencia u otra forma? Escríbenos y lo resolvemos.</p>
       </section>
 
       <section className="lp-sec">
@@ -108,14 +121,14 @@ export default function PagoImplementacion() {
 
       <section className="lp-sec">
         <h2 className="lp-h2">Preguntas frecuentes</h2>
-        <div className="faq">{FAQ.map(([p, r]) => <details key={p} className="faq-item"><summary>{p}<span aria-hidden="true" className="faq-mas" /></summary><p>{r}</p></details>)}</div>
+        <div className="faq">{faq.map(([p, r]) => <details key={p} className="faq-item"><summary>{p}<span aria-hidden="true" className="faq-mas" /></summary><p>{r}</p></details>)}</div>
       </section>
 
       <section className="lp-sec im-pagar" id="pagar">
         <p className="eyebrow">Asegura tu inicio</p>
         <h2 className="lp-h2">Elige cómo pagar</h2>
-        <p className="lp-lead">Pago seguro en Bold con tarjeta de crédito o débito, desde cualquier país. Recibes el comprobante en tu correo.</p>
-        <div className="im-pagar-caja"><FormImplementacion /></div>
+        <p className="lp-lead">Pago seguro en Bold con tarjeta de crédito o débito, desde cualquier país{cop ? ", o en pesos colombianos con Wompi" : ""}. Recibes el comprobante en tu correo.</p>
+        <div className="im-pagar-caja"><FormImplementacion cop={cop} /></div>
       </section>
 
       <footer className="lp-foot">

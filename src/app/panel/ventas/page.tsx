@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { requireSeller, esGestor } from "@/lib/auth";
+import { requireGestor } from "@/lib/auth";
 import { dinero, fecha } from "@/lib/format";
 import { procesarHandoff, registrarAbono } from "./actions";
 import { BotonEnviar } from "@/components/boton-enviar";
@@ -8,8 +8,9 @@ type Rel = { id?: string; nombre: string } | { id?: string; nombre: string }[] |
 const uno = (r: Rel) => (Array.isArray(r) ? r[0] : r);
 
 export default async function VentasPage() {
-  const { seller, supabase } = await requireSeller();
-  const gestor = esGestor(seller);
+  // Los closers no ven ventas: solo admin, manager o asignador.
+  const { supabase } = await requireGestor();
+  const gestor = true;
 
   const [{ data: ventas }, handoffs] = await Promise.all([
     supabase.from("ventas").select("id, producto, moneda, monto_total, monto_abonado, estado, created_at, leads(id, nombre), sellers(nombre)").order("created_at", { ascending: false }).limit(300),

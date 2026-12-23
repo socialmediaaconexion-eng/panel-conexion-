@@ -2,6 +2,7 @@ import Link from "next/link";
 import { requireGestor } from "@/lib/auth";
 import { fechaHora, waLink } from "@/lib/format";
 import { boldConfigurado } from "@/lib/bold";
+import { wompiConfigurado } from "@/lib/wompi";
 import { CONSEJO } from "@/lib/consejo-real-config";
 import { CURSOS_EMBUDO } from "@/lib/cursos-embudo";
 import { BotonEnviar } from "@/components/boton-enviar";
@@ -66,7 +67,7 @@ export default async function CobrosPage({ searchParams }: Props) {
       </div>
 
       <h2 id="nuevo-cobro">Nuevo cobro</h2>
-      <NuevoCobro consejo={esConsejo} />
+      <NuevoCobro consejo={esConsejo} wompi={wompiConfigurado()} />
 
       <h2>Historial{filtro ? ` · ${FILTROS.find(([k]) => k === filtro)?.[1]}` : ""}</h2>
       <div className="table-wrap tarjetas"><table>
@@ -82,7 +83,7 @@ export default async function CobrosPage({ searchParams }: Props) {
                 <td><strong>{c.cliente_nombre}</strong><div className="muted small">{fechaHora(c.created_at)}</div></td>
                 <td data-label="Concepto">{tipo === "consejo" ? <span className="pill marca">Consejo Real</span> : <>{c.concepto}{tipo === "curso" && <> <span className="pill">Curso</span></>}</>}</td>
                 <td data-label="Monto" className="num">{dinero(Number(c.monto), c.moneda)}</td>
-                <td data-label="Estado"><span className={`pill ${pill}`}>{label}</span>{c.error && <div className="muted small" title={c.error}>Bold: {c.error.slice(0, 60)}</div>}</td>
+                <td data-label="Estado"><span className={`pill ${pill}`}>{label}</span>{c.error && <div className="muted small" title={c.error}>{c.error.startsWith("Wompi") ? "" : "Bold: "}{c.error.slice(0, 60)}</div>}</td>
                 <td data-label="Link" className={c.url || (c.estado === "borrador" && boldConfigurado()) ? undefined : "vacio-movil"}>
                   {c.url ? (
                     <div className="row" style={{ gap: 6 }}>

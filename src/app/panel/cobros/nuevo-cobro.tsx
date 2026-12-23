@@ -15,7 +15,7 @@ const PLANES = [
 ];
 const I_CONSEJO = 3;
 
-export function NuevoCobro({ consejo = false }: { consejo?: boolean }) {
+export function NuevoCobro({ consejo = false, wompi = false }: { consejo?: boolean; wompi?: boolean }) {
   const [estado, action, pending] = useActionState(crearCobro, null);
   const [plan, setPlan] = useState(consejo ? I_CONSEJO : 0);
   const p = PLANES[plan];
@@ -35,10 +35,15 @@ export function NuevoCobro({ consejo = false }: { consejo?: boolean }) {
         <label htmlFor="cb-moneda">Moneda
           <select id="cb-moneda" name="moneda" defaultValue={p.moneda}><option>USD</option><option>COP</option></select>
         </label>
+        {wompi && (
+          <label htmlFor="cb-pasarela">Se paga con
+            <select id="cb-pasarela" name="pasarela" defaultValue="bold"><option value="bold">Bold (USD o COP, tarjeta)</option><option value="wompi">Wompi (solo COP: PSE, Nequi, tarjeta)</option></select>
+          </label>
+        )}
       </div>
       {estado?.error && <div className="alert error" role="alert">{estado.error}</div>}
       {estado?.ok && <div className="alert ok" role="status">{estado.ok}</div>}
-      <button type="submit" disabled={pending} aria-busy={pending}>{pending ? "Creando link…" : "Crear link de pago Bold"}</button>
+      <button type="submit" disabled={pending} aria-busy={pending}>{pending ? "Creando link…" : wompi ? "Crear link de pago" : "Crear link de pago Bold"}</button>
     </form>
   );
 }
