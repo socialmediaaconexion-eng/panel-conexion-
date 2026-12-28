@@ -10,8 +10,8 @@ export const WORKSHOP = {
   // Curso que vende la landing /workshop (alias /alma). Debe existir en `cursos` y estar activo.
   slug: "alma",
   embudo: "workshop",
-  nombre: "ALMA",
-  marca: "ALMA by Conexión",
+  nombre: "LLAMAH",
+  marca: "LLAMAH by Conexión",
   siglas: "Arquetipo · Landing · Marca · Agentes",
 
   // ── Oferta y copy final aprobados por Fer el 1-dic-2026 («ALMA_oferta_copy_2026-12-01.md»). La landing promete exactamente esto. ──
@@ -25,7 +25,7 @@ export const WORKSHOP = {
   // Venta abierta solo hasta el 31-dic-2026 a las 23:59 hora Colombia (UTC-5). Después, los botones dicen «Venta cerrada»
   // y /workshop/comprar no deja pagar (lo lee cursos-embudo.ts → ventaAbierta).
   cierreVenta: "2026-12-31T23:59:59-05:00",
-  ventaCerradaTexto: "La venta de ALMA cerró el 31 de diciembre de 2026.",
+  ventaCerradaTexto: "Las inscripciones están cerradas. Muy pronto: LLAMAH.",
 
   // ── Valores de referencia (USD). Viven SOLO aquí y en `bonos`: los totales se calculan solos (bonos 491, referencia 735). ──
   valores: { taller: 197, clinica: 47 },
@@ -311,7 +311,8 @@ export const WORKSHOP = {
 
 // ¿Sigue abierta la venta de ALMA? (hasta el 31-dic-2026, 23:59 hora Colombia)
 // Decisión de Fer (11-dic-2026): ALMA ya no cierra el 31-dic. La promo termina y desde el 1-ene sigue a precio regular (precio-alma.ts).
-export const ventaAlmaAbierta = () => true;
+// Fer, 28-dic-2026: «baja ALMA de todas partes». Venta cerrada hasta lanzar LLAMAH.
+export const ventaAlmaAbierta = () => false;
 
 // Lecciones de un módulo con los ajustes de la oferta (temarioOferta): suma la lección nueva si la base aún no la tiene.
 type ModuloMin = { orden: number; lecciones: { orden: number; titulo: string }[] };

@@ -4,10 +4,10 @@ import { fuentesHoySi } from "@/lib/fuentes-hoysi";
 
 // Área del alumno: manifiesto propio para que "Instalar en mi celular" abra el curso (y no el panel del equipo).
 export const metadata: Metadata = {
-  title: "ALMA — Mis cursos",
+  title: "LLAMAH — Mis cursos",
   manifest: "/curso/manifest.webmanifest",
-  icons: { icon: "/alma-icon-192.png", apple: "/alma-icon-192.png" },
-  appleWebApp: { capable: true, title: "ALMA", statusBarStyle: "default" },
+  icons: { icon: "/llamah/icon-192.png", apple: "/llamah/icon-192.png" },
+  appleWebApp: { capable: true, title: "LLAMAH", statusBarStyle: "default" },
   robots: { index: false },
 };
 

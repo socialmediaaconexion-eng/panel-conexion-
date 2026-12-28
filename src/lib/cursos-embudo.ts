@@ -27,7 +27,7 @@ export type ConfigCurso = {
 export const CURSOS_EMBUDO: Record<string, ConfigCurso> = {
   [WORKSHOP.slug]: {
     slug: WORKSHOP.slug, nombre: WORKSHOP.nombre, marca: WORKSHOP.marca, ruta: "/workshop", embudo: WORKSHOP.embudo, prefijo: "workshop",
-    tema: "alma", logo: "/logo-alma.png", refBold: "CXWS", paises: WORKSHOP.paises, notaCop: WORKSHOP.notaCop,
+    tema: "alma", logo: "/llamah/logo.svg", refBold: "CXWS", paises: WORKSHOP.paises, notaCop: WORKSHOP.notaCop,
     garantia: WORKSHOP.garantia, soporteWhatsapp: WORKSHOP.soporteWhatsapp,
     // Se calcula en cada lectura: abierta hasta el 31-dic-2026, 23:59 hora Colombia (WORKSHOP.cierreVenta).
     get ventaAbierta() { return ventaAlmaAbierta(); },

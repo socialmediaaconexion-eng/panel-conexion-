@@ -1,19 +1,19 @@
 import type { Metadata } from "next";
 import { CLIENTES } from "@/lib/autoridad";
 
-// Link de la bio de Instagram de Fernanda (conexionteam.app/links): ALMA, Consejo Real, Conexión y WhatsApp en un solo enlace.
+// Link de la bio de Instagram de Fernanda (conexionteam.app/links): Consejo Real, Conexión y WhatsApp en un solo enlace.
 // Cada botón lleva UTMs (instagram / bio / links) para que la venta se atribuya en cada embudo, y un data-evento
-// que el Rastreo registra en embudo_eventos (links_vista, links_alma, links_consejo, links_conexion, links_whatsapp).
+// que el Rastreo registra en embudo_eventos (links_vista, links_consejo, links_conexion, links_whatsapp).
 // Los resultados se ven en Panel → Analítica → «Link de la bio».
 // Arriba va el logo de Conexión (Fer pidió no usar una foto suya sacada de video). Caras de clientes: src/lib/autoridad.ts.
 
 export const metadata: Metadata = {
   title: "Fernanda Conde · Conexión",
-  description: "Estratega digital y productora audiovisual. ALMA, Consejo Real y Conexión: todo en un solo lugar.",
+  description: "Estratega digital y productora audiovisual. Consejo Real y Conexión: todo en un solo lugar.",
   robots: { index: false },
   openGraph: {
     title: "Fernanda Conde · Conexión",
-    description: "Estratega digital y productora audiovisual. ALMA, Consejo Real y Conexión.",
+    description: "Estratega digital y productora audiovisual. Consejo Real y Conexión.",
   },
 };
 
@@ -21,14 +21,6 @@ const UTM = "utm_source=instagram&utm_medium=bio&utm_campaign=links";
 const WHATSAPP = "https://wa.me/573044166768?text=" + encodeURIComponent("Hola Fer, vengo de tu Instagram 👋");
 
 const LINKS = [
-  {
-    evento: "links_alma",
-    href: `/workshop?${UTM}&utm_content=alma`,
-    etiqueta: "Curso",
-    titulo: "ALMA · Dale ALMA a tu negocio con IA",
-    texto: "Arma con Claude tu equipo de marketing, tu página que cobra y tu CRM en el celular.",
-    clase: "lk-alma",
-  },
   {
     evento: "links_consejo",
     href: `/consejo-real?${UTM}&utm_content=consejo`,

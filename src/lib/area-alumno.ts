@@ -30,7 +30,7 @@ const ARQUETIPOS = WORKSHOP.bonos.find((b) => b.enlace)?.enlace?.href ?? `${SITI
 // La clave es "módulo.lección" según el `orden` de la base (migraciones 0009 y 0012).
 const RECURSOS_ALMA: Record<string, Recurso[]> = {
   // M1 · A de Arquetipo
-  "1.1": [plantilla("m1-ficha-alma-de-marca.md", "Plantilla · Ficha ALMA de marca")],
+  "1.1": [plantilla("m1-ficha-alma-de-marca.md", "Plantilla · Ficha de marca")],
   "1.2": [{ nombre: "Diagnóstico de arquetipo de marca (test)", url: ARQUETIPOS }],
   // M2 · Tu Claude listo
   "2.3": [plantilla("m2-instrucciones-proyecto-mi-negocio.md", "Plantilla · Instrucciones del proyecto «Mi negocio»")],
@@ -59,11 +59,11 @@ const AREAS: Record<string, AreaAlumno> = {
   [WORKSHOP.slug]: {
     slug: WORKSHOP.slug,
     promesa: WORKSHOP.promesaAlumno,
-    bienvenida: "Te damos la bienvenida a ALMA. Ve las lecciones en orden y a tu ritmo: un módulo por semana funciona muy bien. Cada módulo termina con algo construido.",
+    bienvenida: "Te damos la bienvenida a LLAMAH. Ve las lecciones en orden y a tu ritmo: un módulo por semana funciona muy bien. Cada módulo termina con algo construido.",
     recursosUrl: `${SITIO}/recursos`,
     recursosPorLeccion: RECURSOS_ALMA,
     cierre: WORKSHOP.siguientePaso,
-    demo: true,
+    demo: false,
   },
 };
 
@@ -110,7 +110,7 @@ export function clinicaAlumno(area: AreaAlumno, ahora: Date = new Date()): Clini
     ? `${new Intl.DateTimeFormat("es-CO", { weekday: "long", day: "numeric", month: "long", hour: "numeric", minute: "2-digit", timeZone: "America/Bogota" }).format(inicio!)} (hora de Colombia)`
     : null;
   return {
-    titulo: "Clínica ALMA en vivo",
+    titulo: "Clínica LLAMAH en vivo",
     texto: `Una vez al mes, ${c.duracion} en vivo para resolver tus dudas y revisar lo que estás construyendo.`,
     fecha,
     enlace: vigente && c.enlace ? c.enlace : null,
