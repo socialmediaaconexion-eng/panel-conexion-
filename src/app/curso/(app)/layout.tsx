@@ -16,7 +16,7 @@ export default async function AlumnoLayout({ children }: { children: React.React
       <header className="alu-top">
         <Link href="/curso" className="alu-marca" aria-label="Mis cursos">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/logo-alma.png" alt="" />
+          <img src="/llamah/logo.svg" alt="LLAMAH" />
           <span className="alu-marca-txt">Mis cursos</span>
         </Link>
         <details className="alu-menu">

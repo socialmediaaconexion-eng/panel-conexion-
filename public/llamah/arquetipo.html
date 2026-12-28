@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Test de 10 preguntas para descubrir la mezcla de arquetipos de tu marca personal. LLAMAH, Conexión.">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}</style>
+</head>
+<body>
+<meta name="robots" content="noindex"><title>Descubre tu arquetipo · LLAMAH</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400..700&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+/* Una sola columna amable: intro → 10 preguntas con barra de avance → tu mezcla de arquetipos. Look único y claro (decisión de diseño), colores explícitos. */
+:root {
+  --uva: #1F2A5C; --uva-2: #2E3D7A; --lavanda: #EEF2FF; --nube: #FFFFFF; --texto: #4B4470;
+  --chicle: #FF7A9A; --chicle-hondo: #C8385E; --naranja: #FF8A3D; --menta: #3CC6B5; --sol: #FFD15C; --linea: #DCD5FF;
+  --titulo: 'Fredoka', 'Trebuchet MS', sans-serif; --cuerpo: 'Nunito', Verdana, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body { background: var(--lavanda); color: var(--uva); font-family: var(--cuerpo); font-size: 17px; line-height: 1.55; }
+.ancho { max-width: 760px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+header.cab { background: var(--uva); color: var(--nube); margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: calc(env(safe-area-inset-top, 0px) + 34px); padding-bottom: 34px; position: relative; overflow: hidden; }
+.burb { position: absolute; border-radius: 50%; pointer-events: none; }
+.cab .ancho { position: relative; z-index: 1; }
+.sticker { display: inline-block; font-family: var(--titulo); font-weight: 600; font-size: 14px; background: var(--sol); color: var(--uva); border-radius: 999px; padding: 6px 16px; margin: 0 0 14px; }
+h1 { font-family: var(--titulo); font-weight: 600; font-size: clamp(32px, 7vw, 50px); line-height: 1.08; margin: 0 0 12px; text-wrap: balance; position: relative; }
+.cab p { color: #D9D3F5; margin: 0; max-width: 56ch; position: relative; }
+main { padding-block: 26px 60px; display: grid; gap: 22px; }
+.tarjeta { background: var(--nube); border-radius: 28px; padding: 24px; }
+h2 { font-family: var(--titulo); font-weight: 600; font-size: 26px; line-height: 1.2; margin: 0 0 10px; text-wrap: balance; }
+h3 { font-family: var(--titulo); font-weight: 600; font-size: 20px; margin: 0 0 6px; }
+p { margin: 0 0 10px; color: var(--texto); }
+.dos { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); margin-top: 8px; }
+.mini { background: var(--lavanda); border-radius: 20px; padding: 16px 18px; }
+.mini p { margin: 0; font-size: 16px; }
+button { font: inherit; cursor: pointer; }
+.btn { font-family: var(--titulo); font-weight: 600; font-size: 18px; border: 0; border-radius: 999px; padding: 15px 30px; background: var(--chicle-hondo); color: #fff; }
+.btn:focus-visible, .op:focus-visible, .link:focus-visible { outline: 3px solid var(--uva); outline-offset: 3px; }
+.btn.sec { background: transparent; color: var(--uva); border: 2px solid var(--linea); }
+.avance { height: 12px; background: var(--linea); border-radius: 999px; overflow: hidden; }
+.avance div { height: 100%; width: 0; background: var(--menta); border-radius: 999px; transition: width .35s ease; }
+.contador { font-family: var(--titulo); font-weight: 600; font-size: 15px; color: #6E66A0; margin: 10px 0 4px; }
+.pregunta { font-family: var(--titulo); font-weight: 600; font-size: clamp(22px, 5vw, 28px); line-height: 1.25; margin: 0 0 16px; text-wrap: balance; }
+.ops { display: grid; gap: 12px; }
+.op { text-align: left; border: 2px solid var(--linea); background: var(--nube); color: var(--uva); border-radius: 20px; padding: 15px 18px; font-size: 17px; font-weight: 700; transition: border-color .15s, background .15s; }
+.op:hover { border-color: var(--chicle); background: #FFF5F8; }
+.op.elegida { border-color: var(--chicle-hondo); background: #FFE9EF; }
+.nav { display: flex; justify-content: space-between; gap: 12px; margin-top: 18px; flex-wrap: wrap; }
+.link { background: none; border: 0; color: #6E66A0; font-weight: 700; text-decoration: underline; padding: 6px 0; }
+.barra { display: grid; grid-template-columns: 130px 1fr 52px; gap: 12px; align-items: center; margin: 8px 0; }
+.barra span { font-weight: 800; font-size: 16px; }
+.barra .riel { height: 16px; background: var(--lavanda); border-radius: 999px; overflow: hidden; }
+.barra .riel div { height: 100%; border-radius: 999px; }
+.barra b { font-variant-numeric: tabular-nums; text-align: right; font-size: 16px; }
+.principal { background: var(--uva); color: var(--nube); }
+.principal h2 { color: var(--nube); font-size: 32px; }
+.principal p { color: #D9D3F5; }
+.principal .lema { font-family: var(--titulo); font-size: 20px; color: var(--sol); margin-bottom: 14px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 14px; }
+.chips span { background: var(--uva-2); color: var(--nube); border-radius: 999px; padding: 5px 14px; font-size: 15px; font-weight: 700; }
+.frase { background: var(--uva-2); border-radius: 18px; padding: 14px 18px; font-style: italic; color: #fff !important; }
+.cuidado { border-left: 0; background: #FFF3D6; border-radius: 18px; padding: 14px 18px; }
+.cuidado p { color: #5A4A10; margin: 0; }
+.etq { font-size: 13px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #6E66A0; margin: 0 0 4px; }
+.principal .etq { color: var(--menta); }
+footer { font-size: 14px; color: #6E66A0; padding-bottom: 30px; }
+.campo-f { display: grid; gap: 6px; margin-bottom: 14px; font-weight: 800; font-size: 16px; }
+.campo-f span { font-weight: 600; color: #6E66A0; font-size: 14px; }
+.campo-f input, .campo-f select { font: inherit; font-weight: 600; color: var(--uva); background: var(--lavanda); border: 2px solid var(--linea); border-radius: 16px; padding: 12px 14px; width: 100%; min-width: 0; }
+.campo-f input:focus, .campo-f select:focus { outline: 3px solid var(--uva); outline-offset: 1px; }
+.copiable { white-space: pre-line; background: var(--lavanda); border-radius: 18px; padding: 14px 18px; color: var(--uva) !important; font-weight: 600; }
+.ideas { margin: 6px 0 12px; padding-left: 22px; } .ideas li { margin-bottom: 8px; color: var(--texto); }
+.chico { font-size: 15px; }
+.biblio li { font-size: 15px; line-height: 1.5; margin-bottom: 10px; overflow-wrap: anywhere; }
+@media (max-width: 480px) { .barra { grid-template-columns: 96px 1fr 44px; } .tarjeta { padding: 20px; } }
+@media (prefers-reduced-motion: reduce) { .avance div { transition: none; } }
+</style>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Poppins:wght@300;400;500;600;700&display=swap');
+/* Marca LLAMAH. Solo estilos: la lógica y las preguntas no cambian. */
+:root {
+  --uva: #1B1A17; --uva-2: rgba(232,201,104,.14); --lavanda: #FAF6EC; --nube: #FFFFFF; --texto: #6B6457;
+  --chicle: #B8924A; --chicle-hondo: #8A6A2C; --naranja: #B8924A; --menta: #B8924A; --sol: #E8C968; --linea: #EEE5D0;
+  --titulo: 'Playfair Display', Georgia, serif; --cuerpo: 'Poppins', system-ui, sans-serif;
+}
+body { background: #FFFDF8; color: #1B1A17; font-size: 16px; line-height: 1.65; }
+::selection { background: rgba(232,201,104,.45); }
+header.cab { background: #FFFDF8; color: #1B1A17; border-bottom: 1px solid #EEE5D0; padding-bottom: 30px; }
+.burb { display: none; }
+.cab .ancho::before { content: ""; display: block; width: 210px; aspect-ratio: 4557 / 748; background: url(/llamah/logo.svg) no-repeat left center / contain; margin-bottom: 20px; }
+.cab .sticker { background: transparent; color: #8A6A2C; padding: 0; border-radius: 0; font-family: var(--cuerpo); font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 10px; }
+h1, h2 { font-weight: 700; letter-spacing: -0.01em; }
+h3 { letter-spacing: -0.01em; }
+.cab p { color: #6B6457; }
+.tarjeta { border: 1px solid #EEE5D0; border-radius: 22px; box-shadow: 0 18px 40px -24px rgba(120,92,30,.28); }
+.mini { border: 1px solid #EEE5D0; }
+.mini h3 { color: #8A6A2C !important; }
+.btn { font-family: var(--cuerpo); font-size: 16px; background: linear-gradient(135deg, #D9B45E, #B8924A); color: #1B1A17; box-shadow: 0 12px 26px -14px rgba(156,122,40,.7); }
+.btn:hover { background: linear-gradient(135deg, #E8C968, #C9A24B); }
+.btn.sec { background: #FFFFFF; color: #1B1A17; border: 1px solid #E2D4B2; box-shadow: none; }
+.btn.sec:hover { background: #FAF6EC; }
+.btn:focus-visible, .op:focus-visible, .link:focus-visible { outline: 2px solid #8A6A2C; outline-offset: 2px; box-shadow: 0 0 0 4px rgba(184,146,74,.22); }
+.contador, .link, .etq, .campo-f span { color: #6B6457; }
+.etq { color: #8A6A2C; font-weight: 600; font-size: 12px; letter-spacing: .14em; }
+.contador { font-family: var(--cuerpo); font-weight: 500; }
+.avance div { background: linear-gradient(90deg, #D9B45E, #B8924A); }
+.op { border: 1px solid #EEE5D0; font-weight: 500; font-size: 16px; }
+.op:hover { border-color: #E2D4B2; background: #FAF6EC; }
+.op.elegida { border-color: #B8924A; background: rgba(184,146,74,.12); box-shadow: inset 0 0 0 1px #B8924A; }
+.barra span { font-weight: 600; }
+.barra .riel div { background: linear-gradient(90deg, #D9B45E, #B8924A) !important; }
+.principal { background: #1B1A17; color: #FAF6EC; border-color: #1B1A17; box-shadow: inset 0 -3px 0 #B8924A, 0 18px 40px -24px rgba(120,92,30,.28); }
+.principal h2 { color: #E8C968; }
+.principal p { color: #FAF6EC; }
+.principal .etq { color: #E8C968; }
+.principal .lema { color: #E8C968; }
+.principal strong { color: #E8C968 !important; }
+.chips span { background: rgba(232,201,104,.14); color: #E8C968; border: 1px solid rgba(184,146,74,.55); font-weight: 500; }
+.frase { background: rgba(232,201,104,.10); border: 1px solid rgba(184,146,74,.45); color: #FAF6EC !important; }
+.cuidado { background: rgba(184,146,74,.12); border: 1px solid #E2D4B2; }
+.cuidado p { color: #1B1A17; }
+.campo-f { font-weight: 600; }
+.campo-f input, .campo-f select { color: #1B1A17; background: #FFFFFF; border: 1px solid #E2D4B2; }
+.campo-f input:focus, .campo-f select:focus { outline: 2px solid #8A6A2C; box-shadow: 0 0 0 4px rgba(184,146,74,.22); }
+.copiable { color: #1B1A17 !important; font-weight: 500; border: 1px solid #EEE5D0; }
+.biblio span { color: #6B6457 !important; }
+a { color: #8A6A2C; }
+footer { color: #6B6457; }
+.pregunta { color: #1B1A17; }
+h1, h2, h3, .pregunta, .barra b { font-variant-numeric: lining-nums; }
+header.cab { background: linear-gradient(180deg, rgba(20,11,10,.35), rgba(20,11,10,.88)), #140b0a url(/llamah/vesubio.jpg) center 35% / cover no-repeat; border-bottom: 0; }
+.cab h1 { color: #FFF7E8; } .cab p { color: #F3E6D3; } .cab .sticker { color: #F6DC95; }
+</style>
+
+
+<header class="cab">
+  <div class="burb" style="width:260px;height:260px;right:-70px;top:-80px;background:#FF7A9A"></div>
+  <div class="burb" style="width:90px;height:90px;right:150px;bottom:-30px;background:#FF8A3D"></div>
+  <div class="ancho">
+    <p class="sticker">LLAMAH · Conexión</p>
+    <h1>¿Qué arquetipos tiene tu marca?</h1>
+    <p>12 preguntas sobre tu mensaje para descubrir tu mezcla de arquetipos y cómo debería sonar tu marca personal.</p>
+  </div>
+</header>
+
+<main class="ancho" id="app"></main>
+
+<footer class="ancho">Tus respuestas no se guardan ni se envían a nadie: solo las ves tú en esta pantalla. · LLAMAH, Conexión</footer>
+
+<script>
+(function () {
+  const A = {
+    inocente:  { n: "Inocente", c: "#FFD15C", lema: "Todo puede ser más simple y más bonito.", deseo: "Que la gente recupere la esperanza y la paz.", habla: "Con calidez, optimismo y palabras sencillas. Muestra lo bueno sin negar lo difícil.", palabras: ["Paz", "Esperanza", "Simple", "Luz", "Volver"], frase: "No tienes que tenerlo todo resuelto para empezar a estar bien.", cuidado: "No pintes todo color de rosa: tu audiencia también necesita que nombres su dolor." },
+    explorador:{ n: "Explorador", c: "#3CC6B5", lema: "La vida está afuera de tu zona cómoda.", deseo: "Que la gente se atreva a buscar su propio camino.", habla: "Con energía, libertad y preguntas que invitan a moverse. Cuenta experiencias y descubrimientos.", palabras: ["Libertad", "Camino", "Atrévete", "Descubre", "Nuevo"], frase: "Tu próxima versión no está en otro lugar: está en el próximo paso que te da miedo.", cuidado: "Cuida no saltar de tema en tema: tu audiencia necesita un hilo que seguir." },
+    sabio:     { n: "Sabio", c: "#7C6CF2", lema: "Entender es el primer paso para cambiar.", deseo: "Que la gente comprenda lo que le pasa y por qué.", habla: "Con claridad, profundidad y respaldo. Explica, ordena y da contexto.", palabras: ["Comprender", "Por qué", "Claves", "Evidencia", "Profundo"], frase: "Lo que repites no es falta de voluntad: es una respuesta que aprendiste para protegerte.", cuidado: "No te quedes solo en la teoría: aterriza cada idea en algo que la persona pueda hacer hoy." },
+    heroe:     { n: "Héroe", c: "#FF8A3D", lema: "Sí puedes, y te muestro cómo.", deseo: "Que la gente logre lo que se propone y se sienta capaz.", habla: "Con determinación, retos y resultados. Habla de metas, pasos y victorias.", palabras: ["Logra", "Reto", "Fuerza", "Meta", "Hazlo"], frase: "No esperes a sentirte lista: empieza y la confianza llega en el camino.", cuidado: "No conviertas todo en exigencia: también se gana descansando." },
+    rebelde:   { n: "Rebelde", c: "#E0475F", lema: "Las reglas que te hacen daño se pueden romper.", deseo: "Que la gente cuestione lo que le impusieron y elija distinto.", habla: "Con valentía, contraste y verdades incómodas. Dice lo que otros callan.", palabras: ["Rompe", "Cuestiona", "Sin filtro", "Verdad", "Basta"], frase: "Nadie te enseñó a decir que no. Hoy puedes aprender.", cuidado: "Provocar no es lo mismo que pelear: que tu rebeldía siempre lleve una salida." },
+    mago:      { n: "Mago", c: "#A35CE0", lema: "La transformación es posible desde adentro.", deseo: "Que la gente viva un cambio profundo que parecía imposible.", habla: "Con metáforas, visión y momentos de “clic”. Muestra el antes y el después.", palabras: ["Transformar", "Despertar", "Clic", "Posible", "Interior"], frase: "Lo que hoy te pesa puede convertirse en lo que mañana te impulse.", cuidado: "Evita las promesas mágicas: muestra el proceso real detrás del cambio." },
+    comun:     { n: "Persona común", c: "#5BA8E8", lema: "Yo también he pasado por ahí.", deseo: "Que la gente se sienta acompañada y parte de algo.", habla: "Con cercanía, humor suave y sin poses. Habla como una amiga que te entiende.", palabras: ["Juntas", "Real", "Tranquila", "Como tú", "Sin poses"], frase: "Si hoy solo pudiste lo mínimo, también cuenta.", cuidado: "Cercana no es igual a improvisada: cuida que tu mensaje igual tenga una dirección clara." },
+    amante:    { n: "Amante", c: "#F06A9B", lema: "Mereces sentirte bien, en cuerpo y alma.", deseo: "Que la gente se conecte con el placer, la belleza y el amor propio.", habla: "Con sensibilidad, estética y emoción. Cuida cada detalle y cada palabra.", palabras: ["Disfruta", "Conexión", "Placer", "Belleza", "Mereces"], frase: "Cuidarte no es un premio por portarte bien: es tu punto de partida.", cuidado: "Que la estética no tape el mensaje: lo bonito tiene que decir algo." },
+    bufon:     { n: "Bufón", c: "#F2B705", lema: "Lo serio también se puede decir riendo.", deseo: "Que la gente se ría de sí misma y aprenda con alegría.", habla: "Con humor, juego y espontaneidad. Usa memes, exageraciones y situaciones cotidianas.", palabras: ["Ríete", "Juega", "Ligero", "Plot twist", "Disfruta"], frase: "Mi autoexigencia y yo: “descansa”. Mi autoexigencia: “pero productivamente”.", cuidado: "El humor abre la puerta, pero no olvides entrar: deja siempre una enseñanza." },
+    cuidador:  { n: "Cuidador", c: "#4CB98A", lema: "Aquí estás a salvo.", deseo: "Que la gente se sienta sostenida, protegida y acompañada.", habla: "Con ternura, paciencia y contención. Valida antes de proponer.", palabras: ["Acompañar", "Cuidar", "Seguro", "Contigo", "Tranquila"], frase: "No tienes que cargar con todo sola. Aquí podemos sostenerlo juntas.", cuidado: "Cuidar no es salvar: invita a tu audiencia a tomar su propio poder." },
+    creador:   { n: "Creador", c: "#FF7A9A", lema: "Lo que imaginas se puede construir.", deseo: "Que la gente exprese quién es y cree algo propio.", habla: "Con originalidad, procesos y belleza hecha a mano. Muestra cómo se crea.", palabras: ["Crea", "Diseña", "Único", "Proceso", "Tuyo"], frase: "Tu historia no se repite: tu forma de contarla tampoco debería.", cuidado: "No te pierdas en la perfección: publicar también es crear." },
+    gobernante:{ n: "Gobernante", c: "#2E4B8F", lema: "El orden te da libertad.", deseo: "Que la gente tome el control de su vida con estructura y liderazgo.", habla: "Con seguridad, método y autoridad. Ofrece sistemas, estructura y excelencia.", palabras: ["Método", "Estructura", "Lidera", "Excelencia", "Control"], frase: "Tu bienestar no depende de la suerte: depende de un sistema que puedas sostener.", cuidado: "La autoridad conecta cuando se vuelve cercana: deja ver tu lado humano." }
+  };
+  const GRUPO = {
+    cuidador: "Estabilidad y control", creador: "Estabilidad y control", gobernante: "Estabilidad y control",
+    comun: "Pertenencia y disfrute", amante: "Pertenencia y disfrute", bufon: "Pertenencia y disfrute",
+    inocente: "Independencia y plenitud", explorador: "Independencia y plenitud", sabio: "Independencia y plenitud",
+    heroe: "Riesgo y maestría (dejar huella)", rebelde: "Riesgo y maestría (dejar huella)", mago: "Riesgo y maestría (dejar huella)"
+  };
+  const BASE = `<h2>¿En qué se basa este test?</h2>
+<p><strong>Los 12 arquetipos de marca</strong> vienen del libro <em>The Hero and the Outlaw: Building Extraordinary Brands Through the Power of Archetypes</em>, de Margaret Mark y Carol S. Pearson (McGraw-Hill, 2001). Ellas llevaron al mundo de las marcas la idea de <strong>arquetipo</strong> del psiquiatra Carl G. Jung: personajes universales que todas las culturas reconocen.</p>
+<p>Mark y Pearson ordenan los 12 arquetipos en <strong>4 motivaciones de fondo</strong>:</p>
+<ul class="ideas"><li><strong>Estabilidad y control:</strong> Cuidador, Creador, Gobernante.</li><li><strong>Pertenencia y disfrute:</strong> Persona común, Amante, Bufón.</li><li><strong>Independencia y plenitud:</strong> Inocente, Explorador, Sabio.</li><li><strong>Riesgo y maestría:</strong> Héroe, Rebelde, Mago.</li></ul>
+<p><strong>Cómo se calcula tu resultado:</strong> cada respuesta suma un punto a dos arquetipos. Como unos arquetipos aparecen en más opciones que otros, el puntaje de cada uno se divide entre las veces que podía salir, para que ninguno tenga ventaja. Después se muestran tus 3 arquetipos más fuertes y su peso dentro de tu mezcla.</p>
+<h3 style="margin-top:18px">Cómo detectamos cada arquetipo</h3>
+<p>Mark y Pearson describen cada arquetipo por su <strong>deseo de fondo</strong>, su <strong>meta</strong>, su <strong>mayor miedo</strong> y su <strong>estrategia</strong>. Cada pregunta del test mide uno de esos rasgos, y cada opción suma a los dos arquetipos cuyo rasgo describe:</p>
+<ul class="ideas"><li><strong>Pregunta 1:</strong> Meta: lo que buscas provocar</li><li><strong>Pregunta 2:</strong> Percepción: cómo te ven</li><li><strong>Pregunta 3:</strong> Miedo: lo que rechazas</li><li><strong>Pregunta 4:</strong> Estrategia: cómo actúas</li><li><strong>Pregunta 5:</strong> Expresión: el mundo de tu marca</li><li><strong>Pregunta 6:</strong> Deseo de fondo: tu promesa</li><li><strong>Pregunta 7:</strong> Expresión: tu valor central</li><li><strong>Pregunta 8:</strong> Estrategia: cómo actúas</li><li><strong>Pregunta 9:</strong> Expresión: tu contenido</li><li><strong>Pregunta 10:</strong> Deseo de fondo: tu lugar</li><li><strong>Pregunta 11:</strong> Estrategia: ante la crítica</li><li><strong>Pregunta 12:</strong> Meta: el resultado que te llena</li></ul>
+<p>Ejemplo: en la pregunta 3 (<em>miedo</em>), «el desorden y la falta de calidad» suma a <strong>Gobernante</strong> (su miedo es el caos) y a <strong>Creador</strong> (su miedo es la mediocridad).</p>
+<p><strong>Fichas de los 12 arquetipos</strong> (adaptado de Mark y Pearson, 2001):</p>
+<div class="mini" style="margin-bottom:10px"><h3>Inocente</h3><p><strong>Deseo:</strong> Experimentar el paraíso, ser feliz. <strong>Miedo:</strong> Hacer algo mal y ser castigado. <strong>Estrategia:</strong> Hacer las cosas bien, con sencillez. <strong>Lema:</strong> «Libres para ser tú y yo»</p></div><div class="mini" style="margin-bottom:10px"><h3>Explorador</h3><p><strong>Deseo:</strong> Libertad para descubrir quién es. <strong>Miedo:</strong> Quedar atrapado, el conformismo. <strong>Estrategia:</strong> Viajar, buscar, salir de lo de siempre. <strong>Lema:</strong> «No me encierres»</p></div><div class="mini" style="margin-bottom:10px"><h3>Sabio</h3><p><strong>Deseo:</strong> Descubrir la verdad. <strong>Miedo:</strong> Ser engañado, la ignorancia. <strong>Estrategia:</strong> Buscar información y entender. <strong>Lema:</strong> «La verdad os hará libres»</p></div><div class="mini" style="margin-bottom:10px"><h3>Héroe</h3><p><strong>Deseo:</strong> Demostrar su valía con actos valientes. <strong>Miedo:</strong> La debilidad, la vulnerabilidad. <strong>Estrategia:</strong> Ser fuerte y competente. <strong>Lema:</strong> «Donde hay voluntad, hay un camino»</p></div><div class="mini" style="margin-bottom:10px"><h3>Rebelde</h3><p><strong>Deseo:</strong> Cambiar lo que no funciona. <strong>Miedo:</strong> Ser impotente o insignificante. <strong>Estrategia:</strong> Romper, sacudir, provocar. <strong>Lema:</strong> «Las reglas están para romperse»</p></div><div class="mini" style="margin-bottom:10px"><h3>Mago</h3><p><strong>Deseo:</strong> Entender cómo funciona el mundo y transformarlo. <strong>Miedo:</strong> Las consecuencias no deseadas. <strong>Estrategia:</strong> Desarrollar una visión y vivirla. <strong>Lema:</strong> «Puedo hacer que ocurra»</p></div><div class="mini" style="margin-bottom:10px"><h3>Persona común</h3><p><strong>Deseo:</strong> Conectar con los demás. <strong>Miedo:</strong> Quedar fuera, destacar demasiado. <strong>Estrategia:</strong> Ser cercano, sin poses. <strong>Lema:</strong> «Todos somos iguales»</p></div><div class="mini" style="margin-bottom:10px"><h3>Amante</h3><p><strong>Deseo:</strong> Intimidad y experiencias que se disfrutan. <strong>Miedo:</strong> Estar solo, no ser querido. <strong>Estrategia:</strong> Ser atractivo, física y emocionalmente. <strong>Lema:</strong> «Solo tengo ojos para ti»</p></div><div class="mini" style="margin-bottom:10px"><h3>Bufón</h3><p><strong>Deseo:</strong> Vivir el momento con alegría. <strong>Miedo:</strong> Aburrirse o aburrir. <strong>Estrategia:</strong> Jugar, hacer reír. <strong>Lema:</strong> «Si no puedo bailar, no es mi revolución»</p></div><div class="mini" style="margin-bottom:10px"><h3>Cuidador</h3><p><strong>Deseo:</strong> Proteger y cuidar a otros. <strong>Miedo:</strong> El egoísmo, la ingratitud. <strong>Estrategia:</strong> Hacer cosas por los demás. <strong>Lema:</strong> «Ama a tu prójimo como a ti mismo»</p></div><div class="mini" style="margin-bottom:10px"><h3>Creador</h3><p><strong>Deseo:</strong> Crear algo de valor duradero. <strong>Miedo:</strong> La mediocridad. <strong>Estrategia:</strong> Desarrollar control artístico y habilidad. <strong>Lema:</strong> «Si puedes imaginarlo, puede hacerse»</p></div><div class="mini" style="margin-bottom:10px"><h3>Gobernante</h3><p><strong>Deseo:</strong> El control, crear algo próspero y estable. <strong>Miedo:</strong> El caos, ser derrocado. <strong>Estrategia:</strong> Liderar, poner orden y estructura. <strong>Lema:</strong> «El poder no lo es todo, es lo único»</p></div>
+<p><strong>Para tenerlo claro:</strong> es una herramienta de estrategia de marca para ordenar tu mensaje. No es una prueba psicológica ni mide tu personalidad: describe cómo quieres que se perciba tu marca.</p>
+<h3 style="margin-top:18px">Bibliografía</h3>
+<ol class="ideas biblio"><li>Mark, M. y Pearson, C. S. (2001). <em>The hero and the outlaw: Building extraordinary brands through the power of archetypes</em>. McGraw-Hill.<br><span style="color:#6E66A0;font-size:14px">Origen de los 12 arquetipos de marca, sus motivaciones y las 4 agrupaciones que usa el test.</span></li><li>Jung, C. G. (1970). <em>Arquetipos e inconsciente colectivo</em>. Paidós. (Obra original publicada en 1934–1954).<br><span style="color:#6E66A0;font-size:14px">Concepto de arquetipo como patrón universal del inconsciente colectivo.</span></li><li>Jung, C. G. (Ed.). (1964). <em>Man and his symbols</em>. Doubleday. [Ed. en español: <em>El hombre y sus símbolos</em>, Paidós].<br><span style="color:#6E66A0;font-size:14px">Los arquetipos explicados para público general.</span></li><li>Pearson, C. S. (1991). <em>Awakening the heroes within: Twelve archetypes to help us find ourselves and transform our world</em>. HarperSanFrancisco.<br><span style="color:#6E66A0;font-size:14px">Los 12 arquetipos que Pearson desarrolló antes de llevarlos a las marcas.</span></li><li>Campbell, J. (1949). <em>The hero with a thousand faces</em>. Pantheon Books. [Ed. en español: <em>El héroe de las mil caras</em>, Fondo de Cultura Económica].<br><span style="color:#6E66A0;font-size:14px">El viaje del héroe y los personajes míticos universales.</span></li><li>Aaker, J. L. (1997). Dimensions of brand personality. <em>Journal of Marketing Research, 34</em>(3), 347–356.<br><span style="color:#6E66A0;font-size:14px">Estudio académico que muestra que las personas atribuyen rasgos de personalidad a las marcas.</span></li><li>Hartwell, M. y Chen, J. C. (2012). <em>Archetypes in branding: A toolkit for creatives and strategists</em>. HOW Books.<br><span style="color:#6E66A0;font-size:14px">Aplicación práctica de los arquetipos al diseño y al mensaje de marca.</span></li><li>Peters, T. (1997, agosto). The brand called You. <em>Fast Company</em>, (10).<br><span style="color:#6E66A0;font-size:14px">Artículo que popularizó la idea de marca personal.</span></li></ol>`;
+  const EXTRA = {
+    inocente:  ["de forma simple y amorosa", ["3 cosas simples que puedes hacer hoy para {cambio}", "Lo que nadie te dice sobre {cambio} (es más fácil de lo que crees)", "Un día real en mi trabajo como {nicho}"]],
+    explorador:["con libertad y ganas de descubrir", ["Lo que descubrí cuando dejé de hacer lo de siempre en {nicho}", "Un reto de 7 días para {cambio}", "Mitos de {nicho} que te están frenando"]],
+    sabio:     ["con claridad y profundidad", ["Por qué te cuesta {cambio}: la explicación que nadie te dio", "3 conceptos de {nicho} explicados en 1 minuto", "Lo que dice la evidencia sobre {cambio}"]],
+    heroe:     ["con retos, acompañamiento y logros", ["El plan de 3 pasos para {cambio}", "La historia de una clienta que logró {cambio}", "El error que más frena a {quien} (y cómo vencerlo)"]],
+    rebelde:   ["rompiendo las reglas que no te sirven", ["La regla de {nicho} que ya es hora de romper", "Lo que nadie se atreve a decirle a {quien}", "Deja de hacer esto si quieres {cambio}"]],
+    mago:      ["desde una transformación interior", ["El antes y el después de {cambio}", "El clic que lo cambia todo cuando trabajas en {cambio}", "Una pregunta que puede transformar tu forma de ver {nicho}"]],
+    comun:     ["como una amiga que te entiende", ["Lo que yo también viví antes de {cambio}", "Errores reales que cometí en {nicho}", "Pregúntame lo que quieras sobre {cambio}"]],
+    amante:    ["con sensibilidad y belleza", ["Un ritual sencillo para {cambio}", "Lo que mereces sentir cuando logras {cambio}", "Detrás de cámaras de mi espacio de trabajo"]],
+    bufon:     ["con humor y ligereza", ["Expectativa vs. realidad de {nicho}", "Cosas que solo entiende {quien}", "Cuando intentas {cambio} y la vida tiene otros planes"]],
+    cuidador:  ["con ternura y contención", ["Si hoy te cuesta {cambio}, esto es para ti", "Cómo acompañarte cuando el proceso se pone difícil", "Preguntas frecuentes de {quien}, respondidas con cariño"]],
+    creador:   ["con creatividad y un método propio", ["Así creé mi método de {nicho}", "Una plantilla para {cambio}", "El proceso detrás de un resultado de {nicho}"]],
+    gobernante:["con método, orden y estructura", ["Mi método en 4 pasos para {cambio}", "La rutina que uso para mantener el orden en {nicho}", "Los 3 errores de estructura que frenan a {quien}"]]
+  };
+  const P = [
+    { d: "Meta: lo que buscas provocar", q: "¿Qué quieres que la gente sienta después de ver tu contenido?", o: [["Calma y esperanza", ["inocente", "cuidador"]], ["Ganas de atreverse a algo nuevo", ["explorador", "heroe"]], ["Que entendió algo profundo de sí misma", ["sabio", "mago"]], ["Que se rió y se sintió acompañada", ["bufon", "comun"]]] },
+    { d: "Percepción: cómo te ven", q: "Si tus clientes te describieran en una palabra, ¿cuál sería?", o: [["Cercana", ["comun", "amante"]], ["Inspiradora", ["mago", "heroe"]], ["Experta", ["sabio", "gobernante"]], ["Diferente", ["rebelde", "creador"]]] },
+    { d: "Miedo: lo que rechazas", q: "¿Qué es lo que más te molesta de tu industria?", o: [["Que todo se sienta frío y sin alma", ["amante", "cuidador"]], ["Las reglas absurdas que nadie cuestiona", ["rebelde", "explorador"]], ["La desinformación y las promesas falsas", ["sabio", "inocente"]], ["El desorden y la falta de calidad", ["gobernante", "creador"]]] },
+    { d: "Estrategia: cómo actúas", q: "¿Cómo te sale enseñar o compartir?", o: [["Con historias y emociones", ["amante", "inocente"]], ["Con datos, estudios y explicaciones", ["sabio", "gobernante"]], ["Con humor y ejemplos de la vida diaria", ["bufon", "comun"]], ["Con retos, metas y pasos concretos", ["heroe", "explorador"]]] },
+    { d: "Expresión: el mundo de tu marca", q: "Si tu marca fuera un lugar, sería…", o: [["Un hogar cálido con la cocina encendida", ["cuidador", "comun"]], ["Una montaña por escalar", ["explorador", "heroe"]], ["Un taller lleno de colores y herramientas", ["creador", "mago"]], ["Un hotel boutique elegante y ordenado", ["gobernante", "amante"]]] },
+    { d: "Deseo de fondo: tu promesa", q: "¿Cuál es la promesa de fondo de tu trabajo?", o: [["Te transformo desde adentro", ["mago", "sabio"]], ["Te acompaño y te cuido en el proceso", ["cuidador", "inocente"]], ["Te ayudo a lograr lo que te propones", ["heroe", "gobernante"]], ["Te ayudo a romper moldes y ser tú", ["rebelde", "creador"]]] },
+    { d: "Expresión: tu valor central", q: "¿Cuál de estas palabras te representa más?", o: [["Libertad", ["explorador", "rebelde"]], ["Belleza", ["amante", "creador"]], ["Sabiduría", ["sabio", "mago"]], ["Alegría", ["bufon", "inocente"]]] },
+    { d: "Estrategia: cómo actúas", q: "Cuando un cliente llega con un problema, lo primero que haces es…", o: [["Contenerlo y hacerle sentir que no está solo", ["cuidador", "amante"]], ["Ordenar el problema con un plan claro", ["gobernante", "heroe"]], ["Mostrarle otra forma de mirarlo", ["mago", "rebelde"]], ["Bajar la tensión con un poco de humor", ["bufon", "comun"]]] },
+    { d: "Expresión: tu contenido", q: "¿Qué tipo de contenido disfrutas más crear?", o: [["Detrás de cámaras, real y sin filtros", ["comun", "rebelde"]], ["Piezas cuidadas, estéticas y con detalle", ["creador", "amante"]], ["Reflexiones profundas que hagan pensar", ["sabio", "mago"]], ["Experiencias, viajes y momentos espontáneos", ["explorador", "bufon"]]] },
+    { d: "Deseo de fondo: tu lugar", q: "¿Qué lugar quieres ocupar en la vida de tu audiencia?", o: [["Ser la referencia del tema", ["gobernante", "sabio"]], ["Ser la amiga que entiende", ["comun", "cuidador"]], ["Ser quien inspira grandes cambios", ["heroe", "mago"]], ["Ser quien le recuerda lo simple y bonito", ["inocente", "creador"]]] },
+    { d: "Estrategia: ante la crítica", q: "¿Cómo reaccionas cuando alguien critica tu trabajo?", o: [["Lo escucho y lo uso para mejorar mi método", ["gobernante", "sabio"]], ["Lo tomo como un reto y vuelvo más fuerte", ["heroe", "rebelde"]], ["Me duele, pero intento entender a la persona", ["cuidador", "amante"]], ["Lo convierto en algo creativo o en humor", ["creador", "bufon"]]] },
+    { d: "Meta: el resultado que te llena", q: "¿Qué comentario de un cliente te hace más feliz?", o: [["«Por fin entendí lo que me pasaba»", ["sabio", "mago"]], ["«Lo logré, no lo habría hecho sin ti»", ["heroe", "gobernante"]], ["«Contigo me siento en casa»", ["cuidador", "comun"]], ["«Nunca había visto algo así»", ["creador", "explorador"]]] }
+  ];
+  const maximo = {}; Object.keys(A).forEach(k => maximo[k] = 0);
+  P.forEach(p => p.o.forEach(o => o[1].forEach(k => maximo[k]++)));
+
+  const app = document.getElementById("app");
+  let resp = new Array(P.length).fill(null), i = 0;
+  const N = { nicho: "", quien: "", cambio: "", canal: "Instagram" };
+  const esc = t => String(t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  function negocio() {
+    app.replaceChildren();
+    const t = el("section", "tarjeta");
+    t.append(el("p", "etq", "Paso 1 de 2"), el("h2", null, "Cuéntame de tu negocio"),
+      el("p", null, "Con esto tu resultado no será genérico: te escribo tu frase de marca, tu bio y tus ideas de contenido."));
+    const f = el("form");
+    f.innerHTML = `<label class="campo-f" for="n-nicho">¿A qué te dedicas? <span>Tu nicho: psicóloga, coach, nutricionista, diseñadora…</span><input id="n-nicho" maxlength="80" placeholder="Ej.: psicóloga clínica"></label>
+<label class="campo-f" for="n-quien">¿A quién ayudas? <span>Ej.: mujeres de 30 a 45 que viven fuera de su país</span><input id="n-quien" maxlength="120" placeholder="Ej.: mujeres que se exigen demasiado"></label>
+<label class="campo-f" for="n-cambio">¿Qué cambio les prometes? <span>Empieza con un verbo: soltar, lograr, vender, sanar…</span><input id="n-cambio" maxlength="120" placeholder="Ej.: soltar la autoexigencia y disfrutar su vida"></label>
+<label class="campo-f" for="n-canal">¿Dónde te encuentran más?<select id="n-canal"><option>Instagram</option><option>TikTok</option><option>YouTube</option><option>WhatsApp</option><option>LinkedIn</option></select></label>`;
+    const b = el("button", "btn", "Seguir a las preguntas"); b.type = "submit";
+    f.append(b);
+    f.onsubmit = e => { e.preventDefault();
+      N.nicho = f.querySelector("#n-nicho").value.trim(); N.quien = f.querySelector("#n-quien").value.trim();
+      N.cambio = f.querySelector("#n-cambio").value.trim(); N.canal = f.querySelector("#n-canal").value;
+      i = 0; pregunta(); };
+    t.append(f); app.append(t);
+    f.querySelector("#n-nicho").value = N.nicho; f.querySelector("#n-quien").value = N.quien; f.querySelector("#n-cambio").value = N.cambio; f.querySelector("#n-canal").value = N.canal;
+  }
+  const el = (t, c, h) => { const n = document.createElement(t); if (c) n.className = c; if (h != null) n.innerHTML = h; return n; };
+
+  function intro() {
+    app.replaceChildren();
+    const t1 = el("section", "tarjeta");
+    t1.append(el("h2", null, "Antes de empezar: dos ideas"),
+      el("div", "dos", `<div class="mini"><h3>Marca no es lo mismo que marca personal</h3><p>La marca de una empresa habla de un producto o servicio. Tu marca personal eres tú: tu historia, tu forma de mirar y tu manera de decir las cosas. Por eso tu mensaje tiene que sonar a ti y no a un logo.</p></div><div class="mini"><h3>Ninguna marca es un solo arquetipo</h3><p>Los arquetipos son personajes que todas reconocemos: la sabia, la cuidadora, la rebelde… Toda marca es una mezcla. Vas a ver tu arquetipo principal y los que lo acompañan, como los ingredientes de una receta.</p></div>`));
+    const t2 = el("section", "tarjeta");
+    t2.append(el("h2", null, "Cómo funciona"), el("p", null, "Responde pensando en tu negocio y en cómo te gustaría que te perciban, no en cómo crees que «deberías» ser. No hay respuestas buenas ni malas. Primero me cuentas de tu negocio y luego respondes 12 preguntas. Toma unos 4 minutos."));
+    const b = el("button", "btn", "Empezar el test"); b.type = "button"; b.onclick = () => negocio();
+    t2.append(b);
+    const t3 = el("details", "tarjeta");
+    t3.innerHTML = `<summary style="cursor:pointer;font-family:var(--titulo);font-weight:600;font-size:20px">¿En qué se basa este test?</summary><div style="margin-top:12px">${BASE.replace("<h2>¿En qué se basa este test?</h2>", "")}</div>`;
+    app.append(t1, t2, t3);
+  }
+
+  function pregunta() {
+    app.replaceChildren();
+    const t = el("section", "tarjeta");
+    const av = el("div", "avance", "<div></div>");
+    t.append(av, el("p", "contador", `Paso 2 de 2 · Pregunta ${i + 1} de ${P.length} · Mide: ${P[i].d}`), el("p", "pregunta", P[i].q));
+    const ops = el("div", "ops"); ops.setAttribute("role", "group"); ops.setAttribute("aria-label", "Opciones");
+    P[i].o.forEach((o, j) => {
+      const b = el("button", "op" + (resp[i] === j ? " elegida" : ""), o[0]); b.type = "button";
+      b.setAttribute("aria-pressed", String(resp[i] === j));
+      b.onclick = () => { resp[i] = j; if (i < P.length - 1) { i++; pregunta(); } else { resultado(); } };
+      ops.append(b);
+    });
+    t.append(ops);
+    const nav = el("div", "nav");
+    const at = el("button", "link", i > 0 ? "← Pregunta anterior" : "← Volver a mi negocio"); at.type = "button"; at.onclick = () => { if (i > 0) { i--; pregunta(); } else { negocio(); } }; nav.append(at);
+    t.append(nav);
+    app.append(t);
+    requestAnimationFrame(() => { av.firstChild.style.width = `${(i / P.length) * 100}%`; });
+    ops.firstChild.focus({ preventScroll: true });
+  }
+
+  function resultado() {
+    const pts = {}; Object.keys(A).forEach(k => pts[k] = 0);
+    resp.forEach((j, q) => { if (j != null) P[q].o[j][1].forEach(k => pts[k]++); });
+    const orden = Object.keys(A).map(k => ({ k, v: pts[k] / maximo[k] })).sort((a, b) => b.v - a.v);
+    const top = orden.slice(0, 3), suma = top.reduce((s, x) => s + x.v, 0) || 1;
+    const pct = top.map(x => Math.round((x.v / suma) * 100)); pct[0] += 100 - pct.reduce((a, b) => a + b, 0);
+    const [a1, a2, a3] = top.map(x => A[x.k]);
+    app.replaceChildren();
+
+    const mezcla = el("section", "tarjeta");
+    mezcla.append(el("p", "etq", "Tu mezcla"), el("h2", null, `${a1.n} + ${a2.n} + ${a3.n}`));
+    top.forEach((x, n) => {
+      const f = el("div", "barra"); f.innerHTML = `<span>${A[x.k].n}</span><div class="riel"><div style="width:${pct[n]}%;background:${A[x.k].c}"></div></div><b>${pct[n]}%</b>`;
+      mezcla.append(f);
+    });
+    mezcla.append(el("p", null, `<br>Tu base es <strong>${a1.n}</strong>, y la acompañan <strong>${a2.n}</strong> y <strong>${a3.n}</strong>. Así funcionan las marcas personales: un arquetipo marca el rumbo y los otros le dan sabor.`));
+
+    const pr = el("section", "tarjeta principal");
+    pr.append(el("p", "etq", "Tu arquetipo principal"), el("h2", null, a1.n), el("p", "lema", `“${a1.lema}”`),
+      el("p", null, `<strong style="color:#fff">Tu motivación de fondo:</strong> ${GRUPO[top[0].k]}`),
+      el("p", null, `<strong style="color:#fff">Lo que buscas en tu audiencia:</strong> ${a1.deseo}`),
+      el("p", null, `<strong style="color:#fff">Cómo suena tu mensaje:</strong> ${a1.habla}`),
+      el("p", "etq", "Palabras que te quedan bien"), el("div", "chips", a1.palabras.map(p => `<span>${p}</span>`).join("")),
+      el("p", "etq", "Así podría sonar un post tuyo"), el("p", "frase", a1.frase));
+
+    const sec = el("section", "tarjeta");
+    sec.append(el("p", "etq", "Lo que suman tus otros arquetipos"),
+      el("div", "dos", [a2, a3].map(a => `<div class="mini"><h3 style="color:${a.c}">${a.n}</h3><p>${a.habla}</p><p style="margin-top:8px"><em>“${a.frase}”</em></p></div>`).join("")));
+
+    const cui = el("section", "tarjeta");
+    cui.append(el("h2", null, "Para cuidar tu mensaje"), el("div", "cuidado", `<p><strong>${a1.n}:</strong> ${a1.cuidado}</p>`),
+      el("p", null, "<br>Tu mensaje de marca personal se arma con tres preguntas: ¿a quién le hablas?, ¿qué cambio le prometes? y ¿cómo lo dices? Los arquetipos responden a la tercera: el tono, las palabras y la energía con la que tu audiencia te reconoce."));
+
+    const k1 = top[0].k, k2 = top[1].k, k3 = top[2].k;
+    const nicho = N.nicho || "tu profesión", quien = N.quien || "las personas que acompañas", cambio = N.cambio || "vivir con más calma y propósito";
+    const llenar = t => t.replace(/{nicho}/g, nicho).replace(/{quien}/g, quien).replace(/{cambio}/g, cambio);
+    const cap = t => t.charAt(0).toUpperCase() + t.slice(1);
+    const fraseMarca = `Ayudo a ${quien} a ${cambio}, ${EXTRA[k1][0]}.`;
+    const cta = N.canal === "WhatsApp" ? "Escríbeme por WhatsApp ↓" : "Escríbeme «QUIERO» por mensaje ↓";
+    const bio = `${cap(nicho)}\nAyudo a ${quien} a ${cambio}\n${A[k1].palabras[0]} · ${A[k2].palabras[0]} · ${A[k3].palabras[0]}\n${cta}`;
+    const post = `${A[k1].frase}\n\nSi eres parte de ${quien} y quieres ${cambio}, esto es para ti. Lo trabajo ${EXTRA[k1][0]}.\n\n${N.canal === "WhatsApp" ? "Escríbeme y te cuento cómo trabajo." : "Guárdalo y escríbeme si quieres que te acompañe."}`;
+    const ideas = [...EXTRA[k1][1].slice(0, 2), EXTRA[k2][1][0]].map(llenar);
+    const msj = el("section", "tarjeta");
+    msj.append(el("p", "etq", `Tu mensaje como ${esc(nicho)}`), el("h2", null, "Tu frase de marca"), el("p", "copiable", esc(fraseMarca)),
+      el("h3", null, `Tu bio para ${esc(N.canal)}`), el("p", "copiable", esc(bio)),
+      el("h3", null, "3 ideas de contenido con tu mezcla"), el("ol", "ideas", ideas.map(x => `<li>${esc(x)}</li>`).join("")),
+      el("h3", null, "Un post escrito con tu tono"), el("p", "copiable", esc(post)),
+      el("p", "chico", "Ajusta las palabras para que suenen 100 % a ti. Puedes pegarlas en el CLAUDE.md de tu marca."));
+    const acc = el("div", "nav");
+    const otra = el("button", "btn sec", "Hacer el test otra vez"); otra.type = "button"; otra.onclick = () => { resp.fill(null); intro(); window.scrollTo(0, 0); };
+    acc.append(otra);
+    const base = el("section", "tarjeta"); base.innerHTML = BASE;
+    app.append(mezcla, pr, msj, sec, cui, base, acc);
+    window.scrollTo(0, 0);
+  }
+  intro();
+})();
+</script>
+
+</body>
+</html>

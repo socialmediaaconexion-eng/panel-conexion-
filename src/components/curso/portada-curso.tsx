@@ -5,6 +5,7 @@ import type { LeccionPlano, ModuloPlano } from "@/lib/curso-alumno";
 import { TusBonos } from "./tus-bonos";
 import { Clinica } from "./clinica";
 import { TarjetaCierre } from "./tarjeta-cierre";
+import { Instalar } from "@/components/workshop/instalar";
 
 type Props = {
   titulo: string;
@@ -41,7 +42,10 @@ export function PortadaCurso(p: Props) {
       {p.volver && <Link href={p.volver.href} className="alu-volver">← {p.volver.texto}</Link>}
       <div className={`alu-portada-wrap${p.area ? " con-area" : ""}`}>
         <header className="alu-portada">
-          {p.area && <p className="eyebrow" style={{ margin: 0 }}>Tu curso</p>}
+          {p.area && (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src="/llamah/logo.svg" alt="LLAMAH" className="alu-portada-logo" />
+          )}
           <h1 className="alu-h1">{p.titulo}</h1>
           {(p.area?.promesa || p.descripcion) && <p className="alu-promesa">{p.area?.promesa ?? p.descripcion}</p>}
           {p.area && p.total > 0 && (
@@ -78,6 +82,8 @@ export function PortadaCurso(p: Props) {
           </div>
         )}
       </div>
+
+      {p.activa && !p.demo && <Instalar tarjeta />}
 
       {p.activa && p.area && p.hechas === 0 && (
         <section className="alu-card alu-bienvenida" aria-label="Bienvenida">

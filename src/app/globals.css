@@ -1966,3 +1966,36 @@ a.stat-link:hover { border-color: var(--cx-acento); }
   .pr-det dl { grid-template-columns: 1fr; }
   .pr-det dt { margin-top: 6px; }
 }
+
+/* ───────── LLAMAH: portada, cabecera e ingreso de la app con el volcán (oscuro) y el logo dorado ───────── */
+.alma .alu-top { background: #140b0a; border-bottom-color: #3a221a; }
+.alma .alu-marca img { width: 118px; }
+.alma .alu-marca-txt { color: #e9d9c3; border-left-color: #5a3a2c; }
+.alma .alu-top .alu-menu summary::after { color: #e9d9c3; }
+.alma .alu-top .alu-menu[open] summary, .alma .alu-top .alu-menu summary:hover { background: #2c1a15; }
+.alma .alu-portada-wrap.con-area .alu-portada { border-color: #3a221a; padding: 150px 22px 26px; background: linear-gradient(180deg, rgba(20,11,10,0) 0%, rgba(20,11,10,.42) 48%, rgba(20,11,10,.88) 84%), #140b0a url(/llamah/portada-movil.jpg) center 22% / cover no-repeat; }
+.alma .alu-portada-wrap.con-area .alu-portada::after { display: none; }
+.alu-portada-logo { width: min(210px, 58%); height: auto; }
+.alma .alu-portada-wrap.con-area .alu-h1 { color: #fff7e8; font-size: clamp(38px, 10vw, 58px); }
+.alma .alu-portada-wrap.con-area .alu-promesa { color: #f3e6d3; }
+.alma .alu-portada-wrap.con-area .alu-datos li { background: rgba(20,11,10,.6); border-color: rgba(246,220,149,.4); color: #f3e6d3; }
+.alma .alu-portada-wrap.con-area .alu-datos strong { color: #f6dc95; }
+.alu-app { display: flex; align-items: center; gap: 16px; padding: 18px 20px; }
+.alu-app img { width: 60px; height: 60px; border-radius: 15px; flex: none; }
+.alu-app div { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.alu-app p { margin: 0; font-size: 14px; line-height: 1.45; color: var(--muted); }
+.alu-app p strong { color: var(--fg); }
+.alma .alu-app button { align-self: flex-start; margin-top: 6px; min-height: 46px; padding: 0 22px; border-radius: 14px; font-weight: 600; background: linear-gradient(135deg, #d9b45e, #b8924a); color: #1b1a17; border: 0; box-shadow: none; }
+.alma:has(> .alu-login:not(.hoysi)) { background: linear-gradient(180deg, rgba(20,11,10,.1), rgba(20,11,10,.72) 60%, #140b0a), #140b0a url(/llamah/portada-movil.jpg) center top / cover no-repeat fixed; }
+.alma .alu-login-col > .alu-login-logo { width: 210px; align-self: center; margin: 26px 0 24px; }
+.alma .alu-login:not(.hoysi) .alu-login-pie { color: #e9d9c3; }
+.alma .alu-login:not(.hoysi) .alu-login-pie a { color: #f6dc95; }
+@media (min-width: 900px) {
+  .alma:has(> .alu-login:not(.hoysi)) { background: linear-gradient(90deg, rgba(20,11,10,.25), rgba(20,11,10,.8)), #140b0a url(/llamah/portada.jpg) center / cover no-repeat fixed; }
+  .alma .alu-login-col > .alu-login-logo { display: none; }
+  .alma .alu-login-lado { background: linear-gradient(180deg, rgba(20,11,10,.2), rgba(20,11,10,.72)); border-color: rgba(246,220,149,.28); box-shadow: none; }
+  .alma .alu-login-lado h2, .alma .alu-login-lado li { color: #fff7e8; }
+  .alma .alu-login-lado li::before { background: #f6dc95; color: #1b1a17; }
+  .alma .alu-login .alu-login-lado-logo { width: 260px; }
+  .alma .alu-portada-wrap.con-area .alu-portada { padding: 190px 40px 40px; background-image: linear-gradient(180deg, rgba(20,11,10,0) 0%, rgba(20,11,10,.4) 50%, rgba(20,11,10,.86) 88%), url(/llamah/portada.jpg); background-position: center, center 30%; }
+}

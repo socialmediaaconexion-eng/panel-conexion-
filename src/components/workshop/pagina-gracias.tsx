@@ -41,6 +41,7 @@ export async function PaginaGracias({ cfg, i, tx }: { cfg: ConfigCurso; i?: stri
         <h1 className="lp-h2">¡Listo! Ya tienes acceso</h1>
         <p className="lp-lead">Tu pago quedó confirmado. Tu usuario es <strong>{ocultar(email)}</strong> y tu contraseña te llega por correo o por WhatsApp. Si en unos minutos no la tienes, revisa spam o promociones y escríbenos.</p>
         <Link href={login} className="btn btn-big">Entrar a mi curso</Link>
+        <p className="muted small">Ábrelo en tu celular y toca «Instalar en mi celular»: queda como una app en tu pantalla de inicio.</p>
         {soporte && <p className="muted small">¿No te llegó tu contraseña? <a href={soporte}>Escríbenos por WhatsApp</a> y te la enviamos.</p>}
       </main>
     );

@@ -5,6 +5,7 @@ import { cursoDelAlumno } from "@/lib/curso-alumno";
 import { configCurso } from "@/lib/cursos-embudo";
 import { areaAlumno, recursosDeLeccion } from "@/lib/area-alumno";
 import { fuenteVideo, recursosDe } from "@/lib/video";
+import { firmar, firmarRecursos } from "@/lib/privado";
 import { VistaLeccion } from "@/components/curso/vista-leccion";
 import { TarjetaCierre } from "@/components/curso/tarjeta-cierre";
 import { marcarLeccion } from "./actions";
@@ -42,7 +43,7 @@ export default async function LeccionPage({ params }: Props) {
   const pos = accesibles.findIndex((l) => l.id === leccion);
   const anterior = pos > 0 ? accesibles[pos - 1] : null;
   const siguiente = pos < accesibles.length - 1 ? accesibles[pos + 1] : null;
-  const fuente = fuenteVideo(detalle.video_url);
+  const fuente = fuenteVideo(await firmar(detalle.video_url));
 
   return (
     <VistaLeccion
@@ -53,8 +54,8 @@ export default async function LeccionPage({ params }: Props) {
       titulo={detalle.titulo}
       descripcion={detalle.descripcion}
       prompt={detalle.prompt}
-      recursos={recursosDeLeccion(area, actual.moduloOrden, actual.orden, recursosDe(detalle.recursos))}
-      recursosUrl={area?.recursosUrl ?? null}
+      recursos={await firmarRecursos(recursosDeLeccion(area, actual.moduloOrden, actual.orden, recursosDe(detalle.recursos)))}
+      recursosUrl={area?.recursosUrl || null}
       vista={actual.vista}
       marcar={{ action: marcarLeccion.bind(null, slug, leccion, !actual.vista) }}
       anterior={anterior ? `${base}/${anterior.id}` : null}

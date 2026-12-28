@@ -18,12 +18,12 @@ const AVISOS: Record<string, { tipo: "ok" | "error"; texto: string }> = {
   "sin-curso": { tipo: "error", texto: "Esta cuenta no tiene un curso activo. Entra con el correo con el que compraste." },
 };
 
-// Lo que encuentra adentro (solo lo que promete la landing de ALMA, src/lib/workshop.ts). Se ve en computador.
+// Lo que encuentra adentro. Se ve en computador.
 const ADENTRO = [
   "Lecciones cortas que ves a tu ritmo, también desde el celular",
-  "Una plantilla por módulo y tus asistentes listos para usar",
+  "Asistentes y estilos listos para descargar",
   "Tu avance se guarda solo: retomas donde quedaste",
-  "Una clínica en vivo cada mes para resolver tus dudas",
+  "Un solo usuario para todos tus cursos de LLAMAH",
 ];
 
 export default async function LoginCurso({ searchParams }: Props) {
@@ -70,8 +70,9 @@ export default async function LoginCurso({ searchParams }: Props) {
         </section>
       )}
       <div className="alu-login-col">
+        {alma && <MarcaCurso cfg={cfg} className="alu-login-logo" />}
         <div className="public-card">
-          <MarcaCurso cfg={cfg} className={cfg.logo ? "alu-login-logo" : "embudo-logo"} />
+          {!alma && <MarcaCurso cfg={cfg} className="embudo-logo" />}
           <LoginCursoForm avisos={avisos} />
           <Instalar />
           {soporte && (

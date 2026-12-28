@@ -46,7 +46,7 @@ export function recursosDe(v: unknown): Recurso[] {
   if (!Array.isArray(v)) return [];
   return v
     .map((r) => ({ nombre: String((r as Recurso)?.nombre ?? "").trim(), url: String((r as Recurso)?.url ?? "").trim() }))
-    .filter((r) => r.url && /^(https?:\/\/|\/)/.test(r.url))
+    .filter((r) => r.url && /^(https?:\/\/|\/|privado:)/.test(r.url))
     .map((r) => ({ ...r, nombre: r.nombre || "Descargar recurso" }));
 }
 

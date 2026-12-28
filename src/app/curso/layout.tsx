@@ -7,12 +7,12 @@ export const metadata: Metadata = {
   title: "LLAMAH — Mis cursos",
   manifest: "/curso/manifest.webmanifest",
   icons: { icon: "/llamah/icon-192.png", apple: "/llamah/icon-192.png" },
-  appleWebApp: { capable: true, title: "LLAMAH", statusBarStyle: "default" },
+  appleWebApp: { capable: true, title: "LLAMAH", statusBarStyle: "black" },
   robots: { index: false },
 };
 
-// Barra del celular en el crema de ALMA (--bg de .alma), también con la app instalada.
-export const viewport: Viewport = { themeColor: "#FFFDF8", colorScheme: "light" };
+// Barra del celular en el oscuro de la cabecera, también con la app instalada.
+export const viewport: Viewport = { themeColor: "#140B0A", colorScheme: "light" };
 
 export default function CursoLayout({ children }: { children: React.ReactNode }) {
   // Las fuentes de HOY SÍ se cargan aquí para que sus cursos (clase .hoysi dentro del área) usen su propia marca.

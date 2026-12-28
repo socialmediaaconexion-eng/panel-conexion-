@@ -16,6 +16,7 @@ export type AreaAlumno = {
   recursosUrl: string;
   // "orden del módulo.orden de la lección" → archivos públicos de esa lección (se suman a lecciones.recursos).
   recursosPorLeccion: Record<string, Recurso[]>;
+  conRecursos?: string[];  // lecciones con descargas guardadas en la base (muestra la etiqueta «Recursos» en el temario)
   cierre: TarjetaCierre;
   demo: boolean; // /curso/demo: recorrido de muestra sin iniciar sesión
 };
@@ -65,6 +66,23 @@ const AREAS: Record<string, AreaAlumno> = {
     cierre: WORKSHOP.siguientePaso,
     demo: false,
   },
+  // LLAMAH · Machine Content (28-dic-2026). Videos y descargas en el bucket privado `llamah`.
+  "machine-content": {
+    slug: "machine-content",
+    promesa: "Ordena, edita, revisa y publica tu contenido con tu propio equipo de asistentes.",
+    bienvenida: "Ve las lecciones en orden y a tu ritmo. Cada módulo termina con algo tuyo funcionando.",
+    recursosUrl: "",
+    recursosPorLeccion: { "3.1": [{ nombre: "Haz el test de arquetipo", url: "/llamah/arquetipo.html" }] },
+    conRecursos: ["2.1", "3.2", "5.2"],
+    cierre: {
+      titulo: "¿Quieres que lo instalemos contigo?",
+      subtitulo: "Conexión te lo deja funcionando",
+      texto: "Si prefieres compañía, el equipo de Conexión instala tu Machine Content contigo.",
+      cta: "Escribir por WhatsApp",
+      href: `https://wa.me/${WORKSHOP.soporteWhatsapp}?text=${encodeURIComponent("Hola, quiero que me ayuden a instalar mi Machine Content.")}`,
+    },
+    demo: false,
+  },
 };
 
 export const areaAlumno = (slug?: string | null): AreaAlumno | null => (slug && AREAS[slug]) || null;
@@ -77,7 +95,7 @@ export function recursosDeLeccion(area: AreaAlumno | null, moduloOrden: number, 
 }
 
 export const tieneRecursos = (area: AreaAlumno | null, moduloOrden: number, leccionOrden: number) =>
-  Boolean(area?.recursosPorLeccion[`${moduloOrden}.${leccionOrden}`]?.length);
+  Boolean(area?.recursosPorLeccion[`${moduloOrden}.${leccionOrden}`]?.length || area?.conRecursos?.includes(`${moduloOrden}.${leccionOrden}`));
 
 // «Tus bonos» (los 3 de la oferta). `base` es la ruta del curso (/curso/alma o /curso/demo); `conVideo` = false en la
 // demo: la clase del CRM es contenido pago y no se enlaza.
