@@ -27,6 +27,7 @@ function Resumen({ lecciones, meses }: { lecciones: number; meses: number | null
         {[
           `${lecciones} lecciones cortas, clic por clic`,
           "5 asistentes para descargar: ordenar, editar, animar, revisar y publicar",
+          "Tu guía de marca en PDF: colores, letras y texturas",
           "6 estilos de diseño y 4 de subtítulos",
           "El test para descubrir tu arquetipo",
           "Los mensajes listos para pegarle a Claude",

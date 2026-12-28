@@ -30,7 +30,7 @@ select m.id, v.orden, v.titulo, v.descripcion from (values
   ('machine-content', 1, 1, 'Elige tu plan de Claude', 'Pro o Max: cuál te sirve según cómo trabajas.'),
   ('machine-content', 1, 2, 'Instala Claude y conéctalo con Visual Studio Code', 'Paso a paso, desde cero.'),
   ('machine-content', 3, 1, 'Descubre tu arquetipo', 'Haz el test y úsalo para que tu contenido suene a ti.'),
-  ('machine-content', 3, 2, 'Elige tu estilo', 'Seis estilos de carruseles y cuatro de subtítulos para descargar.'),
+  ('machine-content', 3, 2, 'Elige tu estilo', 'Haz tu guía de marca en PDF (colores, letras y texturas) y elige entre seis estilos de carruseles y cuatro de subtítulos.'),
   ('machine-content', 2, 1, 'Conoce a tu equipo', 'Descarga tus cinco asistentes: ordenar, editar, animar, revisar y publicar.'),
   ('machine-content', 2, 2, 'Organiza tus videos', 'Tu material en orden y tu semana armada.'),
   ('machine-content', 4, 1, 'Edita tu primer video', 'Cortes, subtítulos y música, pidiéndolo con tus palabras.'),
