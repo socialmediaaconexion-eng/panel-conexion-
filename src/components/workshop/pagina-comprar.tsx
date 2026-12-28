@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { precioTexto, totalLeccionesOferta } from "@/lib/workshop";
-import { temarioPublico } from "@/lib/cursos";
+import { WORKSHOP, precioTexto, totalLeccionesOferta } from "@/lib/workshop";
+import { leccionesTotales, temarioPublico } from "@/lib/cursos";
 import { evento, type ConfigCurso } from "@/lib/cursos-embudo";
 import { ComprarForm } from "./comprar-form";
 import { MarcaCurso } from "./marca";
@@ -29,7 +29,7 @@ export async function PaginaComprar({ cfg, accion, moneda, cerrado, resumen }: {
           <p className="embudo-lead">Déjanos tus datos para crear tu acceso. Después pagas en línea y te llega el usuario y la contraseña a tu correo.</p>
           {resumen ? (
             <div className="ws-compra-grid">
-              {resumen({ lecciones: totalLeccionesOferta(t?.modulos ?? []), meses: t?.curso.meses_acceso ?? null })}
+              {resumen({ lecciones: cfg.slug === WORKSHOP.slug ? totalLeccionesOferta(t?.modulos ?? []) : leccionesTotales(t?.modulos ?? []), meses: t?.curso.meses_acceso ?? null })}
               <ComprarForm accion={accion} cop={cop} usd={usd} paises={cfg.paises} inicial={moneda === "USD" ? "Otro país" : "Colombia"} notaCop={cfg.notaCop} />
             </div>
           ) : <ComprarForm accion={accion} cop={cop} usd={usd} paises={cfg.paises} inicial={moneda === "USD" ? "Otro país" : "Colombia"} notaCop={cfg.notaCop} />}

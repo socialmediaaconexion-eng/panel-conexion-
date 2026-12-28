@@ -30,6 +30,8 @@ export function pixel(evento: string, datos?: Record<string, unknown>, eventID?:
 }
 
 const CONTENIDO = { content_name: "ALMA", content_ids: ["alma"], content_type: "product" };
+const LLAMAH = { content_name: "Machine Content", content_ids: ["machine-content"], content_type: "product" };
+const contenido = () => (window.location.pathname.startsWith("/llamah") ? LLAMAH : CONTENIDO);
 
 export function PixelMeta() {
   const ruta = usePathname();
@@ -41,7 +43,7 @@ export function PixelMeta() {
   }, [ruta]);
   useEffect(() => {
     const enviar = (e: SubmitEvent) => {
-      if ((e.target as HTMLElement)?.matches?.("form.ws-compra")) pixel("InitiateCheckout", CONTENIDO);
+      if ((e.target as HTMLElement)?.matches?.("form.ws-compra")) pixel("InitiateCheckout", contenido());
     };
     document.addEventListener("submit", enviar, true);
     return () => document.removeEventListener("submit", enviar, true);
@@ -58,7 +60,7 @@ export function PixelCompra({ id, valor, moneda }: { id: string; valor: number; 
     const t = setInterval(() => {
       if (window.fbq || ++n > 20) {
         clearInterval(t);
-        pixel("Purchase", { ...CONTENIDO, value: valor, currency: moneda }, `compra-${id}`);
+        pixel("Purchase", { ...contenido(), value: valor, currency: moneda }, `compra-${id}`);
         try { localStorage.setItem(k, "1"); } catch {}
       }
     }, 250);

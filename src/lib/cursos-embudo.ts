@@ -21,6 +21,7 @@ export type ConfigCurso = {
   garantia: string;
   soporteWhatsapp: string;
   ventaAbierta: boolean;   // false = checkout cerrado (lista de espera)
+  wompi?: boolean;         // true = en pesos se cobra con Wompi (si están las llaves); si no, con Bold
   avisoCerrado?: string;   // lo que se dice con la venta cerrada (por defecto: «todavía no están abiertas»)
 };
 
@@ -32,6 +33,15 @@ export const CURSOS_EMBUDO: Record<string, ConfigCurso> = {
     // Se calcula en cada lectura: abierta hasta el 31-dic-2026, 23:59 hora Colombia (WORKSHOP.cierreVenta).
     get ventaAbierta() { return ventaAlmaAbierta(); },
     avisoCerrado: WORKSHOP.ventaCerradaTexto,
+  },
+  // LLAMAH · Machine Content (Fer, 28-dic-2026): USD 29, garantía de 3 días, pago con Wompi en pesos.
+  // La venta se abre sola cuando las 3 llaves de Wompi están en Vercel; sin ellas el checkout dice que aún no abre.
+  "machine-content": {
+    slug: "machine-content", nombre: "Machine Content", marca: "LLAMAH · Machine Content", ruta: "/llamah", embudo: "llamah", prefijo: "workshop", // la base solo acepta eventos workshop_* (ALMA ya no los usa); se separan por embudo
+    tema: "alma", logo: "/llamah/logo.svg", refBold: "CXLL", paises: WORKSHOP.paises, notaCop: WORKSHOP.notaCop,
+    garantia: "Garantía de 3 días: si no es para ti, te devolvemos el 100 %.", soporteWhatsapp: WORKSHOP.soporteWhatsapp, wompi: true,
+    get ventaAbierta() { return Boolean(process.env.WOMPI_PUBLIC_KEY?.trim() && process.env.WOMPI_INTEGRITY_SECRET?.trim() && process.env.WOMPI_EVENTS_SECRET?.trim()); },
+    avisoCerrado: "Las inscripciones de Machine Content todavía no están abiertas. Vuelve pronto.",
   },
   [HOYSI.slug]: {
     slug: HOYSI.slug, nombre: HOYSI.nombre, marca: HOYSI.marca, ruta: HOYSI.ruta, embudo: HOYSI.embudo, prefijo: "hoysi",

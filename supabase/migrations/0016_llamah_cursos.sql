@@ -14,7 +14,7 @@ insert into modulos (curso_id, orden, titulo, entregable)
 select c.id, v.orden, v.titulo, v.entregable from (values
   ('machine-content', 1, 'Prepara tu Claude', 'Tu Claude instalado y conectado con Visual Studio Code.'),
   ('machine-content', 3, 'Tu marca', 'Tu arquetipo y tu estilo, escritos en tu ficha de marca.'),
-  ('machine-content', 2, 'Tu equipo de asistentes', 'Tu carpeta lista, con cuatro asistentes y tus videos en orden.'),
+  ('machine-content', 2, 'Tu equipo de asistentes', 'Tu carpeta lista, con cinco asistentes y tus videos en orden.'),
   ('machine-content', 4, 'Edita tu contenido', 'Tu primer video y tu primer carrusel terminados.'),
   ('machine-content', 5, 'Aprueba, programa y publica', 'Tu página para aprobar y tu rutina semanal.'),
   ('machine-embudo', 1, 'Tu página', 'Tu página publicada con enlace propio.'),
@@ -31,7 +31,7 @@ select m.id, v.orden, v.titulo, v.descripcion from (values
   ('machine-content', 1, 2, 'Instala Claude y conéctalo con Visual Studio Code', 'Paso a paso, desde cero.'),
   ('machine-content', 3, 1, 'Descubre tu arquetipo', 'Haz el test y úsalo para que tu contenido suene a ti.'),
   ('machine-content', 3, 2, 'Elige tu estilo', 'Seis estilos de carruseles y cuatro de subtítulos para descargar.'),
-  ('machine-content', 2, 1, 'Conoce a tu equipo', 'Descarga tus cuatro asistentes: ordenar, editar, revisar y publicar.'),
+  ('machine-content', 2, 1, 'Conoce a tu equipo', 'Descarga tus cinco asistentes: ordenar, editar, animar, revisar y publicar.'),
   ('machine-content', 2, 2, 'Organiza tus videos', 'Tu material en orden y tu semana armada.'),
   ('machine-content', 4, 1, 'Edita tu primer video', 'Cortes, subtítulos y música, pidiéndolo con tus palabras.'),
   ('machine-content', 4, 2, 'Haz tus carruseles y frases', 'De una idea a un carrusel con tu estilo.'),
