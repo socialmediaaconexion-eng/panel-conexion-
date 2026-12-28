@@ -22,7 +22,7 @@ export async function PaginaComprar({ cfg, accion, moneda, cerrado, resumen }: {
     <main className={`embudo ws-pagina${abierto && resumen ? " ws-pagina-resumen" : ""}`}>
       {abierto && <VistaUnaVez evento={evento(cfg, "comprar")} />}
       <Link href={cfg.ruta} aria-label={`Volver a ${cfg.nombre}`}><MarcaCurso cfg={cfg} decorativa /></Link>
-      <p className="eyebrow">{abierto ? "Último paso" : cerradaPorFecha ? "Venta cerrada" : "Próximamente"}</p>
+      <p className="eyebrow">{abierto ? "Último paso" : cerradaPorFecha ? "Muy pronto" : "Próximamente"}</p>
       <h1 className="embudo-h1">Entra a <em>{t?.curso.titulo || cfg.nombre}</em></h1>
       {abierto ? (
         <>

@@ -25,6 +25,15 @@ export type ConfigCurso = {
   avisoCerrado?: string;   // lo que se dice con la venta cerrada (por defecto: «todavía no están abiertas»)
 };
 
+// En el sitio público nunca abre con llaves de prueba (cualquiera entraría con una tarjeta de prueba) ni sin el correo
+// configurado (la persona pagaría y no recibiría su acceso).
+function ventaWompiLista() {
+  const v = (k: string) => process.env[k]?.trim() ?? "";
+  if (!v("WOMPI_PUBLIC_KEY") || !v("WOMPI_INTEGRITY_SECRET") || !v("WOMPI_EVENTS_SECRET")) return false;
+  if (process.env.NODE_ENV !== "production") return true;
+  return v("WOMPI_PUBLIC_KEY").startsWith("pub_prod_") && Boolean(v("RESEND_API_KEY") && v("EMAIL_REMITENTE"));
+}
+
 export const CURSOS_EMBUDO: Record<string, ConfigCurso> = {
   [WORKSHOP.slug]: {
     slug: WORKSHOP.slug, nombre: WORKSHOP.nombre, marca: WORKSHOP.marca, ruta: "/workshop", embudo: WORKSHOP.embudo, prefijo: "workshop",
@@ -35,12 +44,12 @@ export const CURSOS_EMBUDO: Record<string, ConfigCurso> = {
     avisoCerrado: WORKSHOP.ventaCerradaTexto,
   },
   // LLAMAH · Machine Content (Fer, 28-dic-2026): USD 29, garantía de 3 días, pago con Wompi en pesos.
-  // La venta se abre sola cuando las 3 llaves de Wompi están en Vercel; sin ellas el checkout dice que aún no abre.
+  // La venta se abre sola cuando están en Vercel las 3 llaves de Wompi de PRODUCCIÓN y el correo que entrega el acceso.
   "machine-content": {
     slug: "machine-content", nombre: "Machine Content", marca: "LLAMAH · Machine Content", ruta: "/llamah", embudo: "llamah", prefijo: "workshop", // la base solo acepta eventos workshop_* (ALMA ya no los usa); se separan por embudo
     tema: "alma", logo: "/llamah/logo.svg", refBold: "CXLL", paises: WORKSHOP.paises, notaCop: WORKSHOP.notaCop,
     garantia: "Garantía de 3 días: si no es para ti, te devolvemos el 100 %.", soporteWhatsapp: WORKSHOP.soporteWhatsapp, wompi: true,
-    get ventaAbierta() { return Boolean(process.env.WOMPI_PUBLIC_KEY?.trim() && process.env.WOMPI_INTEGRITY_SECRET?.trim() && process.env.WOMPI_EVENTS_SECRET?.trim()); },
+    get ventaAbierta() { return ventaWompiLista(); },
     avisoCerrado: "Las inscripciones de Machine Content todavía no están abiertas. Vuelve pronto.",
   },
   [HOYSI.slug]: {

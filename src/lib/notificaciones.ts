@@ -105,6 +105,8 @@ function generarIcs(cita: CitaCompleta, cancelar: boolean, secuencia: number) {
   ].filter(Boolean).join("\r\n");
 }
 
+export const correoConfigurado = () => Boolean(process.env.RESEND_API_KEY?.trim() && process.env.EMAIL_REMITENTE?.trim());
+
 export async function enviarEmail(para: string, asunto: string, html: string, ics?: string): Promise<Resultado> {
   const key = process.env.RESEND_API_KEY;
   const from = process.env.EMAIL_REMITENTE;

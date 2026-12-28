@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { activarInscripcion } from "@/lib/workshop-acceso";
+import { activarPorCobro } from "@/lib/workshop-acceso";
 import { avisoValido, cobroDeReferencia, ESTADO_WOMPI, llavesWompi, type EventoWompi } from "@/lib/wompi";
 
 // Avisos de Wompi (transaction.updated). Se registra en Wompi → Desarrolladores → URL de eventos:
@@ -38,8 +38,12 @@ export async function POST(req: Request) {
   if (r.error) return NextResponse.json({ error: "No se pudo guardar" }, { status: 500 });
   // Si el cobro es de un curso (ALMA…), la inscripción se activa y el acceso sale ya, sin esperar al cron.
   if (estado === "pagado") {
-    const { data: ins } = await admin.from("inscripciones").select("id").eq("cobro_id", id).eq("estado", "pendiente_pago");
-    for (const i of ins ?? []) await activarInscripcion(i.id, admin).catch((err) => console.error("[wompi] activar", i.id, err));
+    try {
+      await activarPorCobro(id, admin);
+    } catch (err) {
+      console.error("[wompi] activar", id, err);
+      return NextResponse.json({ error: "No se pudo activar" }, { status: 500 }); // Wompi reintenta
+    }
   }
   return NextResponse.json({ ok: true });
 }

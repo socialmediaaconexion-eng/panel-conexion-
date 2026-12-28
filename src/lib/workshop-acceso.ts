@@ -3,9 +3,9 @@ import { randomInt } from "node:crypto";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { estadoLinkBold } from "@/lib/bold";
 import { estadoTransaccionWompi } from "@/lib/wompi";
-import { enviarEmail } from "@/lib/notificaciones";
+import { correoConfigurado, enviarEmail } from "@/lib/notificaciones";
 import { WORKSHOP, siteUrl } from "@/lib/workshop";
-import { configCurso, evento as eventoDe, type PasoEmbudo } from "@/lib/cursos-embudo";
+import { CURSOS_EMBUDO, configCurso, evento as eventoDe, type PasoEmbudo } from "@/lib/cursos-embudo";
 
 // Accesos del workshop: activar inscripciones pagadas, crear el usuario del alumno en Supabase Auth
 // (separado del equipo) y enviar el correo de acceso. Todo con la clave de servicio: solo se llama desde
@@ -158,6 +158,33 @@ export async function activarInscripcion(id: string, admin: Admin = createAdminC
   return entregarAcceso(admin, id);
 }
 
+// Un cobro de curso quedó pagado: activa la inscripción que le corresponde. Si la persona abrió el pago dos veces, la
+// inscripción apunta al cobro más nuevo; cuando se aprueba el primero se busca por el correo y la marca del cobro,
+// para que nadie pague y se quede sin acceso. Si ya tenía acceso por otro pago, el cobro queda marcado para devolución.
+export async function activarPorCobro(cobroId: string, admin: Admin = createAdminClient()) {
+  const { data: directas, error } = await admin.from("inscripciones").select("id, estado").eq("cobro_id", cobroId);
+  if (error) throw new Error(error.message);
+  if (directas?.length) {
+    for (const i of directas) if (i.estado === "pendiente_pago") await activarInscripcion(i.id, admin);
+    return;
+  }
+  const { data: cobro } = await admin.from("cobros").select("cliente_email, concepto").eq("id", cobroId).maybeSingle();
+  const cfg = Object.values(CURSOS_EMBUDO).find((c) => cobro?.concepto?.startsWith(c.marca));
+  if (!cobro?.cliente_email || !cfg) return; // cobro normal de la agencia
+  const [{ data: alumno }, { data: curso }] = await Promise.all([
+    admin.from("alumnos").select("id").eq("email", cobro.cliente_email).maybeSingle(),
+    admin.from("cursos").select("id").eq("slug", cfg.slug).maybeSingle(),
+  ]);
+  if (!alumno || !curso) return;
+  const { data: insc } = await admin.from("inscripciones").select("id, estado").eq("alumno_id", alumno.id).eq("curso_id", curso.id).maybeSingle();
+  if (insc?.estado === "pendiente_pago") {
+    await admin.from("inscripciones").update({ cobro_id: cobroId }).eq("id", insc.id).eq("estado", "pendiente_pago");
+    await activarInscripcion(insc.id, admin);
+  } else {
+    await admin.from("cobros").update({ error: "Pago repetido: la persona ya tenía otra compra de este curso. Revisar si hay que devolverlo." }).eq("id", cobroId);
+  }
+}
+
 // Consulta en Bold el link de una inscripción pendiente y la activa si ya está pagado.
 // Con Wompi, el estado lo escribe el webhook en el cobro; si llega txWompi (Wompi lo agrega al volver), se consulta directo.
 export async function verificarInscripcion(id: string, admin: Admin = createAdminClient(), txWompi?: string) {
@@ -200,7 +227,25 @@ export async function activarPendientes() {
     const r = await verificarInscripcion(i.id, admin);
     if (r?.estado === "activa") activadas++;
   }
-  return { revisadas: data?.length ?? 0, activadas };
+  return { revisadas: data?.length ?? 0, activadas, reenviados: await reintentarAccesos(admin) };
+}
+
+// Compras activas cuyo correo de acceso no salió (falló el correo o la creación del usuario): se reintenta durante 24 horas.
+// Solo si el correo está configurado y la persona nunca ha entrado; si ya es alumna de otro curso, conserva su contraseña.
+async function reintentarAccesos(admin: Admin) {
+  if (!correoConfigurado()) return 0;
+  const hace = (min: number) => new Date(Date.now() - min * 60_000).toISOString();
+  const { data } = await admin.from("inscripciones").select("id, alumno_id")
+    .eq("estado", "activa").eq("origen", "pago_bold").is("acceso_enviado_at", null).is("primer_acceso_at", null)
+    .gte("activada_at", hace(24 * 60)).lte("activada_at", hace(3)).limit(10);
+  let enviados = 0;
+  for (const i of data ?? []) {
+    const { count } = await admin.from("inscripciones").select("id", { count: "exact", head: true })
+      .eq("alumno_id", i.alumno_id).neq("id", i.id).or("acceso_enviado_at.not.is.null,primer_acceso_at.not.is.null");
+    const r = await entregarAcceso(admin, i.id, count ? undefined : generarClave());
+    if (r.ok && r.credenciales.envio === "enviado") enviados++;
+  }
+  return enviados;
 }
 
 // Panel: acceso manual con correo y contraseña (crea alumno, usuario e inscripción activa).
