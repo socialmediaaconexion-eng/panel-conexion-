@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { redirect } from "next/navigation";
 import { requireAlumno } from "@/lib/alumno";
 import { cursoDelAlumno } from "@/lib/curso-alumno";
 import { fecha } from "@/lib/format";
@@ -9,17 +8,21 @@ import { MarcaCurso } from "@/components/workshop/marca";
 // Cursos con marca propia (HOY SÍ) se ven con su tema dentro de la lista.
 const hoySi = (slug: string) => esCursoConocido(slug) && configCurso(slug).tema === "hoysi";
 
+// Los próximos cursos de LLAMAH: se ven, pero todavía no se abren (Fer, 29-dic-2026). Al activar uno en `cursos`, quitarlo de aquí.
+const PROXIMOS = [
+  { slug: "machine-embudo", titulo: "Tu Embudo", descripcion: "Tu página, tu pago y tus anuncios conectados." },
+  { slug: "machine-crm", titulo: "El CRM de tus sueños", descripcion: "Todos tus contactos y tu seguimiento en un solo lugar." },
+];
+
 type Insc = { id: string; estado: string; cursos: { slug: string; titulo: string; descripcion: string | null } | { slug: string; titulo: string; descripcion: string | null }[] | null };
 
-// Mis cursos. Con un solo curso activo (lo normal: quien compró ALMA), entra directo a su portada.
+// Mis cursos: los que la persona tiene y, debajo, los próximos deshabilitados. Un curso apagado en `cursos` (ALMA) no aparece.
 export default async function MisCursos() {
   const { alumno, supabase } = await requireAlumno();
   const { data } = await supabase.from("inscripciones").select("id, estado, cursos(slug, titulo, descripcion)").eq("alumno_id", alumno.id).order("created_at");
   const lista = ((data ?? []) as Insc[]).map((i) => ({ ...i, curso: Array.isArray(i.cursos) ? i.cursos[0] : i.cursos })).filter((i) => i.curso);
-  const activas = await Promise.all(lista.filter((i) => i.estado === "activa").map(async (i) => ({ i, c: await cursoDelAlumno(supabase, alumno.id, i.curso!.slug) })));
+  const activas = (await Promise.all(lista.filter((i) => i.estado === "activa").map(async (i) => ({ i, c: await cursoDelAlumno(supabase, alumno.id, i.curso!.slug) })))).filter(({ c }) => c);
   const pendientes = lista.filter((i) => i.estado === "pendiente_pago");
-  const vigentes = activas.filter(({ c }) => c?.activa);
-  if (vigentes.length === 1 && activas.length === 1 && !pendientes.length) redirect(`/curso/${vigentes[0].c!.curso.slug}`);
 
   return (
     <>
@@ -30,7 +33,7 @@ export default async function MisCursos() {
         <div className="alu-card alu-vacio">
           <strong>Todavía no tienes cursos activos</strong>
           <p className="muted">{pendientes.length ? "Estamos confirmando tu pago. Apenas se confirme, el curso aparece aquí y te llega un correo." : "Cuando compres un curso, aparece aquí."}</p>
-          {!pendientes.length && <Link href="/workshop" className="btn">Ver el taller</Link>}
+          {!pendientes.length && <Link href="/llamah" className="btn">Conocer LLAMAH</Link>}
         </div>
       )}
 
@@ -56,6 +59,13 @@ export default async function MisCursos() {
             </article>
           );
         })}
+        {PROXIMOS.map((p) => (
+          <article key={p.slug} className="alu-card alu-curso alu-proximo">
+            <span className="alu-tag">Muy pronto</span>
+            <h2>{p.titulo}</h2>
+            <p className="muted">{p.descripcion}</p>
+          </article>
+        ))}
       </div>
     </>
   );

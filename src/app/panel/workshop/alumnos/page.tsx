@@ -1,6 +1,5 @@
 import { requireGestor } from "@/lib/auth";
 import { fecha } from "@/lib/format";
-import { WORKSHOP } from "@/lib/workshop";
 import { CredForm } from "../ui";
 import { darAcceso } from "../actions";
 import { AccionesInscripcion, ESTADO_INSC } from "../acciones";
@@ -25,7 +24,7 @@ export default async function AlumnosWorkshop({ searchParams }: Props) {
 
   const [{ data: alumnosData }, { data: cursos }, { data: modsData }] = await Promise.all([
     consulta,
-    supabase.from("cursos").select("id, titulo, slug").order("created_at"),
+    supabase.from("cursos").select("id, titulo, slug, activo").order("created_at"),
     supabase.from("modulos").select("id, orden, letra, numerado, titulo, curso_id, lecciones(id)").order("orden"),
   ]);
   const alumnos = (alumnosData ?? []) as AlumnoFila[];
@@ -39,7 +38,9 @@ export default async function AlumnosWorkshop({ searchParams }: Props) {
     vistas.get(p.alumno_id)!.add(p.leccion_id);
   }
   const tituloCurso = new Map((cursos ?? []).map((c) => [c.id, c.titulo]));
-  const cursoPorDefecto = (cursos ?? []).find((c) => c.slug === WORKSHOP.slug)?.id ?? cursos?.[0]?.id;
+// Solo se da acceso a cursos encendidos: uno apagado no abre en el celular del alumno.
+  const abiertos = (cursos ?? []).filter((c) => c.activo);
+  const cursoPorDefecto = (abiertos.find((c) => c.slug === "machine-content") ?? abiertos[0])?.id;
 
   return (
     <>
@@ -54,7 +55,7 @@ export default async function AlumnosWorkshop({ searchParams }: Props) {
             <label>Contraseña (opcional)<input name="clave" type="text" minLength={8} autoComplete="off" placeholder="Vacía = se genera" /></label>
             <label>Curso
               <select name="curso_id" defaultValue={cursoPorDefecto} required>
-                {(cursos ?? []).map((c) => <option key={c.id} value={c.id}>{c.titulo}</option>)}
+                {abiertos.map((c) => <option key={c.id} value={c.id}>{c.titulo}</option>)}
               </select>
             </label>
           </div>

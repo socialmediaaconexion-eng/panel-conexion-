@@ -12,10 +12,7 @@ type Props = { params: Promise<{ slug: string }> };
 export default async function CursoPage({ params }: Props) {
   const { slug } = await params;
   const { alumno, supabase } = await requireAlumno();
-  const [c, { count }] = await Promise.all([
-    cursoDelAlumno(supabase, alumno.id, slug),
-    supabase.from("inscripciones").select("id", { count: "exact", head: true }).eq("alumno_id", alumno.id).eq("estado", "activa"),
-  ]);
+  const c = await cursoDelAlumno(supabase, alumno.id, slug);
   if (!c) notFound();
   const area = areaAlumno(slug);
   const base = `/curso/${slug}`;
@@ -36,8 +33,7 @@ export default async function CursoPage({ params }: Props) {
       modulos={c.modulos}
       hrefLeccion={(l) => `${base}/${l.id}`}
       rutaLanding={configCurso(slug).ruta}
-      // «← Mis cursos» solo con más de un curso: con uno, /curso vuelve a esta misma portada.
-      volver={(count ?? 0) > 1 ? { href: "/curso", texto: "Mis cursos" } : null}
+      volver={{ href: "/curso", texto: "Mis cursos" }}
     />
   );
 }
