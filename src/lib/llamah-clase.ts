@@ -39,7 +39,7 @@ export function correoClase(f: Fila) {
 <p style="margin:0 0 16px">Aquí está tu clase. Son 11 minutos para ver cómo usar Claude y crear algo tuyo, con tus palabras y sin programar.</p>
 <p style="margin:26px 0;text-align:center"><a href="${esc(url)}" style="display:inline-block;background:#ff8a2b;color:#1a0d06;text-decoration:none;font-weight:bold;padding:16px 30px;border-radius:999px;font-family:Arial,sans-serif">Ver la clase</a></p>
 <p style="margin:0 0 16px">Busca un rato tranquilo y ten a la mano esa idea que no te suelta.</p>
-<p style="margin:0">Claude es la fragua. La chispa eres tú.<br>Fernanda Conde</p></div>
+<p style="margin:0">Esa idea tuya ya puede ser real.<br>Fernanda Conde</p></div>
 <p style="max-width:520px;margin:18px auto 0;text-align:center;color:#a08d78;font:13px/1.6 Arial,sans-serif">Recibes este correo porque te registraste a la clase en conexionteam.app.<br><a href="${esc(baja)}" style="color:#c2ae95">No quiero recibir más correos</a></p></body></html>`;
   return { asunto: "Tu clase de 11 minutos", html, cabeceras: { "List-Unsubscribe": `<${siteUrl()}/api/llamah/baja?r=${f.id}>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" } };
 }

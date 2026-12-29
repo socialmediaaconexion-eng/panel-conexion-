@@ -4,7 +4,7 @@ export const REGISTRO = {
   seoTitulo: "Clase gratis de 11 minutos: crea con Claude | LLAMAH",
   seoDescripcion: "Te muestro cómo usar Claude para crear algo tuyo, con tus palabras y sin programar. La clase llega a tu correo.",
   antetitulo: "Clase gratis · 11 minutos · Llega a tu correo",
-  titular: { antes: "Claude es la fragua.", resaltado: "La chispa eres tú." },
+  titular: { antes: "Esa idea tuya", resaltado: "ya puede ser real." },
   bajada: "En 11 minutos te muestro cómo usar Claude para crear algo tuyo, con tus palabras y sin programar.",
   boton: "Enviarme la clase",
   micro: "Gratis. Si no la ves, revisa spam o promociones.",
