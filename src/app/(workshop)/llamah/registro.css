@@ -1,0 +1,155 @@
+/* ───────── Marca LLAMAH: negro brasa, oro y fuego. Va encima de los tokens de .alma (globals.css) ───────── */
+.alma.llamah, .alma.llamah .lp, .alma.llamah .ws-pagina {
+  --bg: #0b0706; --surface: #17100c; --surface-2: #1f150f; --line: #35241a; --line-hover: #56391f;
+  --fg: #f3e7d3; --strong: #fff6e6; --muted: #c2ae95; --placeholder: #8f7d69;
+  --cx-acento: #e8b75c; --cx-acento-hover: #f6dc95; --cx-acento-tint: rgba(255,138,43,.13);
+  --cx-texto-acento: #f0a24a;
+  --red: #ff8a2b; --red-btn: #ff8a2b; --red-deep: #f6c272; --red-tint: rgba(255,138,43,.13);
+  --ripple: #ff8a2b; --ring: 0 0 0 4px rgba(255,138,43,.32);
+  --shadow: 0 24px 50px -28px rgba(0,0,0,.9);
+  --alma-oscuro: #1f120b; --alma-oro-claro: #f6cf7d;
+  color-scheme: dark;
+}
+html:has(.llamah) { background: #0b0706; }
+.alma.llamah { background: #0b0706; color: #f3e7d3; min-height: 100dvh; }
+.llamah .lp { background: #0b0706; }
+/* Estos bloques usan --bg como color de texto sobre fondo oscuro */
+.llamah .lp .ws-cuenta, .llamah .lp .ws-alma li { --bg: #fff3df; }
+.llamah .eyebrow { color: #f0a24a; }
+.llamah .rojo { background: linear-gradient(0deg, #ffd27a, #ff8a2b 55%, #e8532a); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.llamah .btn:not(.ghost-btn), .llamah .btn-big, .llamah button[type="submit"]:not(.ghost) { background: linear-gradient(135deg, #ffc766, #ff8a2b); color: #1a0d06; box-shadow: 0 14px 34px -14px rgba(255,138,43,.75); }
+.llamah .btn:not(.ghost-btn):hover, .llamah .btn-big:hover, .llamah button[type="submit"]:not(.ghost):hover { background: linear-gradient(135deg, #ffd98f, #ff9d4a); color: #1a0d06; }
+.llamah a:focus-visible, .llamah button:focus-visible, .llamah summary:focus-visible { outline: 3px solid #ffc766; outline-offset: 3px; }
+.llamah ::selection { background: rgba(255,138,43,.45); }
+
+.llamah .typ .ghost-btn, .llamah .ghost-btn { background: transparent; color: #ffd08a; border: 1px solid rgba(246,207,125,.5); box-shadow: none; }
+.llamah .ghost-btn:hover { background: rgba(255,138,43,.12); color: #ffe6bd; }
+
+/* Barra de arriba y logo */
+.llamah .lp-top { background: rgba(11,7,6,.78); border-bottom-color: rgba(246,207,125,.14); }
+.llamah .lp-top-logo { width: 132px; }
+.llamah .embudo-logo { width: 190px; }
+.llamah .lp-foot img { width: 96px; }
+
+/* Portada */
+.llamah .lp-hero.ll-hero { position: relative; isolation: isolate; width: 100%; max-width: none; margin: 0; display: flex; flex-direction: column; align-items: center; text-align: center; min-height: min(860px, calc(100svh - 60px)); justify-content: flex-end; padding-top: clamp(150px, 26vh, 260px); padding-bottom: 40px; overflow: hidden; }
+@media (min-width: 900px) { .llamah .lp-hero.ll-hero { align-items: flex-start; text-align: left; padding-inline: max(16px, calc((100% - 1080px) / 2)); } .llamah .ll-hero > * { justify-self: auto; } }
+.ll-fondo { position: absolute; inset: 0; z-index: -2; }
+.ll-fondo img { width: 100%; height: 100%; object-fit: cover; object-position: 30% 30%; display: block; filter: brightness(1.3) saturate(1.15); }
+@media (min-width: 900px) { .ll-fondo img { transform: scaleX(-1); } } /* el volcán queda a la derecha, libre del texto */
+.ll-fondo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11,7,6,0) 0%, rgba(11,7,6,.22) 38%, rgba(11,7,6,.74) 70%, #0b0706 100%); }
+.ll-brasas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+.llamah .ll-hero .lp-h1 { max-width: 15ch; text-shadow: 0 2px 30px rgba(0,0,0,.6); }
+.ll-subtitular { margin: 0; max-width: 34ch; font-family: var(--display); font-size: clamp(19px, 2.6vw, 27px); line-height: 1.3; color: #ffe6bd; text-wrap: balance; }
+.llamah .ll-hero .lp-lead { color: #e2d2ba; }
+.llamah .ll-hero .ws-datos { margin-top: 18px; }
+
+/* Manifiesto */
+.ll-manifiesto { max-width: 1080px; margin: 0 auto; padding: 96px 16px 40px; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(24px, 5vw, 64px); align-items: center; }
+.ll-manifiesto figure { margin: 0; }
+.ll-manifiesto img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 20%; border-radius: 6px; display: block; }
+.ll-manifiesto figcaption, .ll-mito small { margin-top: 8px; font-size: 12px; color: #a08d78; }
+.ll-manifiesto h2.eyebrow { margin: 0 0 18px; font-family: inherit; }
+.ll-manifiesto p { margin: 0 0 18px; max-width: 44ch; font-family: var(--display); font-weight: 600; font-size: clamp(19px, 2.1vw, 24px); line-height: 1.45; color: #f3e7d3; }
+.ll-manifiesto .ll-presento { margin: 26px 0 0; font-size: clamp(24px, 3.2vw, 36px); line-height: 1.2; color: #fff6e6; }
+.ll-presento strong { color: #ffa24d; }
+
+.ll-tallado { max-width: 1080px; margin: 0 auto; padding: 40px 16px 24px; }
+.ll-tallado img { width: 100%; display: block; }
+
+/* Mito */
+.ll-mito { position: relative; isolation: isolate; margin-top: 56px; overflow: hidden; }
+.ll-mito > img { position: absolute; inset: 0 0 0 auto; z-index: -1; width: 62%; height: 100%; object-fit: cover; object-position: 50% 78%; -webkit-mask-image: linear-gradient(90deg, transparent, #000 55%); mask-image: linear-gradient(90deg, transparent, #000 55%); }
+.ll-mito-in { max-width: 1080px; margin: 0 auto; padding: 96px 16px; }
+.ll-mito-in > * { max-width: 46ch; }
+.ll-mito-in .lp-h2 { max-width: 15ch; margin: 8px 0 20px; }
+.ll-mito-in p { color: #e2d2ba; font-size: 17px; line-height: 1.65; margin: 0 0 14px; }
+.ll-mito-in p.eyebrow { font-size: 12px; margin: 0; }
+.ll-mito-in .ll-pregunta { max-width: 17em; margin: 26px 0; font-family: var(--display); font-size: clamp(22px, 2.8vw, 30px); line-height: 1.3; color: #ffd08a; }
+.ll-mito-in .ll-puente { color: #fff6e6; font-weight: 600; }
+.ll-mito small { display: block; margin-top: 28px; }
+
+/* Las seis letras */
+.llamah .ws-alma { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.llamah .ws-alma li { box-shadow: inset 0 -3px 0 #ff8a2b; }
+@media (max-width: 980px) { .llamah .ws-alma { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .llamah .ws-alma { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Cierre con el volcán */
+.llamah .ll-final { max-width: none; padding-block: 130px; background: linear-gradient(180deg, #0b0706, rgba(11,7,6,.55) 45%, #0b0706), url("/llamah/vesubio.jpg") 40% 30% / cover; }
+
+@media (max-width: 760px) {
+  .llamah .lp-top-logo { width: 112px; }
+  .llamah .lp-hero.ll-hero { padding-top: 190px; }
+  .ll-fondo img { height: 62%; object-position: 50% 0; }
+  .ll-fondo::after { background: linear-gradient(180deg, rgba(11,7,6,0) 0%, rgba(11,7,6,.3) 20%, rgba(11,7,6,.72) 34%, rgba(11,7,6,.9) 48%, #0b0706 62%); }
+  .ll-manifiesto { grid-template-columns: 1fr; padding-top: 56px; }
+  .ll-manifiesto img { aspect-ratio: 1; }
+  .ll-mito > img { inset: 0 0 auto 0; width: 100%; height: 340px; -webkit-mask-image: linear-gradient(180deg, #000 45%, transparent); mask-image: linear-gradient(180deg, #000 45%, transparent); }
+  .ll-mito-in { padding: 280px 16px 40px; }
+}
+
+/* ───── Registro a la clase (/llamah) ───── */
+.ll-reg-hero { position: relative; isolation: isolate; overflow: hidden; padding: 28px 16px 36px; display: grid; gap: 20px; justify-items: center; text-align: center; }
+.ll-reg-texto { display: grid; gap: 12px; justify-items: center; }
+.ll-reg-logo { width: min(230px, 60vw); margin-bottom: 92px; }
+.ll-reg .ll-reg-hero .lp-h1 { margin: 0; font-size: clamp(38px, 10.5vw, 68px); line-height: 1.04; max-width: 11ch; text-shadow: 0 2px 30px rgba(0,0,0,.7); }
+.ll-reg .ll-reg-hero .rojo { display: block; }
+.ll-reg .ll-reg-hero .eyebrow { margin: 0; color: #ffd08a; }
+.ll-reg .ll-reg-hero .lp-lead { margin: 0; max-width: 34ch; font-size: 17px; line-height: 1.5; color: #f0e1c9; }
+.ll-registro, .ll-listo { width: 100%; max-width: 420px; display: grid; gap: 10px; text-align: left; }
+.ll-registro input:not([type="checkbox"]):not(.sr-only) { width: 100%; height: 52px; padding: 0 16px; font-size: 16px; color: #fff6e6; background: rgba(23,16,12,.92); border: 1px solid #6b4a2a; border-radius: 10px; }
+.ll-registro input::placeholder { color: #bfa88c; }
+.ll-registro input:focus-visible { outline: 3px solid #ffc766; outline-offset: 1px; }
+.ll-registro .ll-acepto { display: flex; flex-direction: row; gap: 10px; align-items: flex-start; font-size: 13px; line-height: 1.45; color: #dcc9ae; font-weight: 400; }
+.ll-acepto input { width: 22px; height: 22px; flex: none; margin: 0; accent-color: #ff8a2b; }
+.ll-acepto a { color: #ffd08a; text-decoration: underline; }
+.ll-registro button { width: 100%; min-height: 54px; }
+.ll-registro small { text-align: center; font-size: 13px; color: #c2ae95; }
+.ll-error { margin: 0; color: #ffb49a; font-size: 14px; }
+.ll-listo { padding: 24px; background: rgba(23,16,12,.94); border: 1px solid #6b4a2a; border-radius: 10px; }
+.ll-listo strong { font-family: var(--display); font-size: 28px; line-height: 1.15; color: #ffd08a; }
+.ll-listo p { margin: 0; color: #f3e7d3; }
+.ll-listo small { color: #c2ae95; }
+.ll-listo .ll-prueba { color: #ffb49a; }
+.ll-reg-dos { max-width: 1080px; margin: 0 auto; padding: 32px 16px; display: grid; gap: 32px; }
+.ll-reg-dos h2 { margin: 0 0 14px; font-family: var(--display); font-size: clamp(24px, 3vw, 32px); line-height: 1.2; color: #fff6e6; }
+.ll-reg-dos ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.ll-reg-dos li { position: relative; padding-left: 26px; font-size: 17px; line-height: 1.45; color: #f3e7d3; }
+.ll-reg-dos li::before { content: ""; position: absolute; left: 0; top: 4px; width: 11px; height: 17px; background: linear-gradient(0deg, #ffd27a, #ff6a1f); border-radius: 50% 50% 50% 50% / 72% 72% 30% 30%; clip-path: polygon(50% 0, 88% 45%, 100% 72%, 78% 100%, 22% 100%, 0 72%, 12% 45%); }
+.ll-reg-dos blockquote { margin: 0; align-self: center; max-width: 24em; font-family: var(--display); font-weight: 600; font-size: clamp(20px, 2.4vw, 27px); line-height: 1.4; color: #ffd9a0; }
+.ll-reg-bio { max-width: 720px; margin: 0 auto; padding: 8px 16px 32px; display: flex; gap: 18px; align-items: center; }
+.ll-reg-bio img { width: 92px; height: 92px; flex: none; border-radius: 50%; object-fit: cover; object-position: 50% 20%; }
+.ll-reg-bio p { margin: 0; font-size: 16px; line-height: 1.5; color: #e2d2ba; }
+.ll-reg-faq { max-width: 720px; margin: 0 auto; padding: 0 16px 48px; display: grid; gap: 10px; }
+.ll-reg-faq .btn { justify-self: center; margin-top: 18px; }
+.ll-reg-pie { padding: 20px 16px 36px; text-align: center; font-size: 12px; line-height: 1.5; color: #a08d78; }
+.ll-reg-pie p { max-width: 62ch; margin: 0 auto 6px; }
+.ll-reg-pie a { color: #c2ae95; text-decoration: underline; }
+@media (min-width: 900px) {
+  .ll-reg-hero { min-height: min(720px, 100svh); padding: 56px max(16px, calc((100% - 1080px) / 2)); grid-template-columns: minmax(0, 1.25fr) minmax(0, 420px); gap: 56px; align-items: center; text-align: left; }
+  .ll-reg-texto { justify-items: start; }
+  .ll-reg-logo { margin-bottom: 40px; width: 300px; }
+  .ll-reg-dos { grid-template-columns: 1fr 1fr; gap: 64px; padding-block: 56px; }
+}
+@media (max-width: 899px) { .ll-reg .ll-fondo img { height: 420px; object-position: 50% 0; } .ll-reg .ll-fondo::after { background: linear-gradient(180deg, rgba(11,7,6,.1) 0, rgba(11,7,6,.25) 120px, rgba(11,7,6,.8) 300px, #0b0706 420px); } }
+
+/* Lo que incluye el precio (/workshop) */
+.ll-incluye { list-style: none; margin: 8px auto 4px; padding: 0; display: grid; gap: 10px; text-align: left; width: fit-content; max-width: 100%; }
+.ll-incluye li { display: flex; gap: 10px; align-items: flex-start; color: #f3e7d3; }
+.ll-incluye svg { flex: none; margin-top: 2px; color: #ff9d4a; }
+.ll-reg h2, .llamah .lp-h2, .ll-reg .lp-h1 { font-variant-numeric: lining-nums; }
+
+/* ───── Clase y baja ───── */
+.ll-clase { max-width: 960px; margin: 0 auto; padding: 32px 16px 40px; display: grid; gap: 22px; justify-items: center; text-align: center; color: #f3e7d3; }
+.ll-clase-logo { width: min(220px, 55vw); }
+.ll-clase .lp-h1 { margin: 0; font-size: clamp(34px, 7vw, 56px); line-height: 1.08; }
+.ll-clase-video { width: 100%; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; border: 1px solid #6b4a2a; background: #0a0301 url(/llamah/vesubio.jpg) center 30% / cover; }
+.ll-clase-video video, .ll-clase-video iframe { width: 100%; height: 100%; border: 0; display: block; background: #000; }
+.llamah .ll-clase-play { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; cursor: pointer; font: 600 20px/1.2 inherit; font-family: inherit; color: #fff6e6; box-shadow: inset 0 0 0 999px rgba(11,7,6,.5); }
+.ll-clase-play span { width: 76px; height: 76px; border-radius: 50%; display: grid; place-items: center; padding-left: 5px; font-size: 28px; color: #1a0d06; background: linear-gradient(135deg, #ffc766, #ff8a2b); }
+.ll-clase-vacia { display: grid; place-items: center; padding: 20px; box-shadow: inset 0 0 0 999px rgba(11,7,6,.6); } .ll-clase-vacia p { margin: 0; font-size: 19px; color: #fff6e6; }
+.ll-clase-sigue { display: grid; gap: 14px; justify-items: center; max-width: 34em; padding-top: 18px; }
+.ll-clase-sigue h2, .ll-baja h1 { margin: 0; font-family: var(--display); font-size: clamp(26px, 4vw, 36px); line-height: 1.2; color: #fff6e6; }
+.ll-clase-sigue p, .ll-baja p { margin: 0; font-size: 18px; line-height: 1.55; } .ll-clase-sigue small { color: #c2ae95; }
+.ll-baja { min-height: 100dvh; align-content: center; max-width: 620px; }

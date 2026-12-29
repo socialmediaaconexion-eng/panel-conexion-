@@ -21,8 +21,11 @@ export default async function EmbudoWorkshop({ searchParams }: Props) {
   const curso = sp.curso ?? WORKSHOP.slug;
   const cfg = configCurso(esCursoConocido(curso) ? curso : WORKSHOP.slug);
   // Pasos en orden: visita, play, CTA, formulario de compra, link de Bold, pago, gracias, primer ingreso al curso.
-  const PASOS = PASOS_EMBUDO.map(([p, nombre]) => [evento(cfg, p), nombre] as const);
-  const iPago = PASOS_EMBUDO.findIndex(([p]) => p === "pago");
+  const PASOS: (readonly [string, string])[] = PASOS_EMBUDO.map(([p, nombre]) => [evento(cfg, p), nombre] as const);
+  // LLAMAH: videos → registro → clase de 11 minutos → compra. El registro va entre la visita y el play.
+  const llamah = cfg.embudo === "llamah";
+  if (llamah) PASOS.splice(1, 2, [evento(cfg, "espera"), "Se registraron a la clase"], [evento(cfg, "video_play"), "Le dieron play a la clase"]);
+  const iPago = PASOS.findIndex(([ev]) => ev === evento(cfg, "pago"));
   const url = (q: Record<string, string | number>) => `/panel/workshop/embudo?${new URLSearchParams({ dias: String(n), por: dim, curso: cfg.slug, ...Object.fromEntries(Object.entries(q).map(([k, v]) => [k, String(v)])) })}`;
 
   const desde = new Date(Date.now() - n * 86400_000).toISOString();
@@ -30,7 +33,7 @@ export default async function EmbudoWorkshop({ searchParams }: Props) {
   const [{ data: evs }, { data: insc }, { count: enEspera }] = await Promise.all([
     supabase.from("embudo_eventos").select("evento, sesion, utm_source, utm_campaign, utm_content, dispositivo").eq("embudo", cfg.embudo).gte("created_at", desde).limit(50000),
     supabase.from("inscripciones").select("estado, origen, activada_at, alumnos(email), cursos!inner(slug)").eq("estado", "activa").eq("cursos.slug", cfg.slug).gte("activada_at", desde),
-    supabase.from("lista_espera").select("id", { count: "exact", head: true }).eq("curso_slug", cfg.slug),
+    supabase.from("lista_espera").select("id", { count: "exact", head: true }).eq("curso_slug", cfg.slug === "machine-content" ? "llamah-clase" : cfg.slug),
   ]);
   const E = (evs ?? []) as Ev[];
   const ses = (ev: string, filtro?: (e: Ev) => boolean) => new Set(E.filter((e) => e.evento === ev && (!filtro || filtro(e))).map((e) => e.sesion)).size;
@@ -113,9 +116,9 @@ export default async function EmbudoWorkshop({ searchParams }: Props) {
         {Object.entries(DIMENSIONES).map(([k, l]) => <a key={k} href={url({ por: k })} className={`pill ${dim === k ? "red" : ""}`} aria-current={dim === k ? "page" : undefined}>{l}</a>)}
       </div>
       <div className="table-wrap"><table>
-        <thead><tr><th>{DIMENSIONES[dim]}</th><th>Visitas</th><th>Play</th><th>CTA</th><th>Formulario</th><th>Link Bold</th><th>Pagos</th><th>Gracias</th><th>Acceso</th><th>Visita → pago</th></tr></thead>
+        <thead><tr><th>{DIMENSIONES[dim]}</th><th>Visitas</th>{llamah && <th>Registros</th>}<th>Play</th><th>CTA</th><th>Formulario</th><th>Link Bold</th><th>Pagos</th><th>Gracias</th><th>Acceso</th><th>Visita → pago</th></tr></thead>
         <tbody>
-          {filas.length === 0 && <tr><td colSpan={10} className="muted">Sin datos en este periodo.</td></tr>}
+          {filas.length === 0 && <tr><td colSpan={11} className="muted">Sin datos en este periodo.</td></tr>}
           {filas.map((f) => (
             <tr key={f.v}><td>{f.v}</td>{f.pasos.map((x, i) => <td key={i} className="num">{x}</td>)}<td className="num">{pct(f.pasos[iPago], f.pasos[0])}</td></tr>
           ))}

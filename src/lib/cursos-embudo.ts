@@ -25,13 +25,11 @@ export type ConfigCurso = {
   avisoCerrado?: string;   // lo que se dice con la venta cerrada (por defecto: «todavía no están abiertas»)
 };
 
-// En el sitio público nunca abre con llaves de prueba (cualquiera entraría con una tarjeta de prueba) ni sin el correo
+// LLAMAH cobra con Bold (Fer, 29-dic-2026). En el sitio público no abre sin la llave de Bold ni sin el correo
 // configurado (la persona pagaría y no recibiría su acceso).
-function ventaWompiLista() {
-  const v = (k: string) => process.env[k]?.trim() ?? "";
-  if (!v("WOMPI_PUBLIC_KEY") || !v("WOMPI_INTEGRITY_SECRET") || !v("WOMPI_EVENTS_SECRET")) return false;
+function ventaLlamahLista() {
   if (process.env.NODE_ENV !== "production") return true;
-  return v("WOMPI_PUBLIC_KEY").startsWith("pub_prod_") && Boolean(v("RESEND_API_KEY") && v("EMAIL_REMITENTE"));
+  return ["BOLD_API_KEY", "RESEND_API_KEY", "EMAIL_REMITENTE"].every((k) => Boolean(process.env[k]?.trim()));
 }
 
 export const CURSOS_EMBUDO: Record<string, ConfigCurso> = {
@@ -43,13 +41,13 @@ export const CURSOS_EMBUDO: Record<string, ConfigCurso> = {
     get ventaAbierta() { return ventaAlmaAbierta(); },
     avisoCerrado: WORKSHOP.ventaCerradaTexto,
   },
-  // LLAMAH · Machine Content (Fer, 28-dic-2026): USD 29, garantía de 3 días, pago con Wompi en pesos.
-  // La venta se abre sola cuando están en Vercel las 3 llaves de Wompi de PRODUCCIÓN y el correo que entrega el acceso.
+  // LLAMAH · Machine Content (Fer, 28-dic-2026): USD 29, garantía de 3 días. Pago con Bold, en pesos y en dólares (Fer, 29-dic-2026).
+  // La venta se abre sola cuando está en Vercel el correo que entrega el acceso (la llave de Bold ya está).
   "machine-content": {
     slug: "machine-content", nombre: "Machine Content", marca: "LLAMAH · Machine Content", ruta: "/llamah", embudo: "llamah", prefijo: "workshop", // la base solo acepta eventos workshop_* (ALMA ya no los usa); se separan por embudo
     tema: "alma", logo: "/llamah/logo.svg", refBold: "CXLL", paises: WORKSHOP.paises, notaCop: WORKSHOP.notaCop,
-    garantia: "Garantía de 3 días: si no es para ti, te devolvemos el 100 %.", soporteWhatsapp: WORKSHOP.soporteWhatsapp, wompi: true,
-    get ventaAbierta() { return ventaWompiLista(); },
+    garantia: "Garantía de 3 días: si no es para ti, te devolvemos el 100 %.", soporteWhatsapp: WORKSHOP.soporteWhatsapp,
+    get ventaAbierta() { return ventaLlamahLista(); },
     avisoCerrado: "Las inscripciones de Machine Content todavía no están abiertas. Vuelve pronto.",
   },
   [HOYSI.slug]: {

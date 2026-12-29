@@ -107,7 +107,7 @@ function generarIcs(cita: CitaCompleta, cancelar: boolean, secuencia: number) {
 
 export const correoConfigurado = () => Boolean(process.env.RESEND_API_KEY?.trim() && process.env.EMAIL_REMITENTE?.trim());
 
-export async function enviarEmail(para: string, asunto: string, html: string, ics?: string): Promise<Resultado> {
+export async function enviarEmail(para: string, asunto: string, html: string, ics?: string, cabeceras?: Record<string, string>): Promise<Resultado> {
   const key = process.env.RESEND_API_KEY;
   const from = process.env.EMAIL_REMITENTE;
   if (!key || !from) return { estado: "omitido", detalle: "Correo todavía no está configurado" };
@@ -115,7 +115,7 @@ export async function enviarEmail(para: string, asunto: string, html: string, ic
     method: "POST",
     headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
     body: JSON.stringify({
-      from, to: [para], subject: asunto, html,
+      from, to: [para], subject: asunto, html, headers: cabeceras,
       attachments: ics ? [{ filename: "llamada-conexion.ics", content: Buffer.from(ics).toString("base64"), content_type: "text/calendar; method=REQUEST" }] : undefined,
     }),
   });
